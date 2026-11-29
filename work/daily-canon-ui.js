@@ -46,7 +46,7 @@
     const url = new URL('html/' + card.bookId + '.html', location.href);
     url.searchParams.set('from', mode);
     if (mode === 'daily-canon') url.searchParams.set('day', day);
-    else url.searchParams.set('gameTab', 'kept');
+    if (mode !== 'daily-canon' || history.state?.earthCanonFromCalendar) url.searchParams.set('gameTab', 'kept');
     const anchor = {start:card.start, end:card.start + card.text.length, exact:card.text,
       prefix:card.prefix, suffix:card.suffix};
     url.hash = 'clip=' + encodeURIComponent(JSON.stringify([card.bookId, card.section, anchor]));
@@ -62,7 +62,14 @@
     link.replaceChildren('《' + quiz.books[card.bookId] + '》 · ' + card.title + ' ', action);
     return link;
   }
-  window.EarthDailyCanonPage = Object.freeze({sourceLink, savedRounds: () => rounds.values(),
+  function openFromCalendar(date) {
+    if (!quiz.isDay(date) || date > quiz.today()) return;
+    const marker = {earthCanonDay:date, earthCanonFromCalendar:true};
+    try { history.pushState(marker, '', datedURL(date)); }
+    catch { history.pushState(marker, '', '#daily-canon'); }
+    open(date, false);
+  }
+  window.EarthDailyCanonPage = Object.freeze({sourceLink, openFromCalendar, savedRounds: () => rounds.values(),
     imported: saved => { for (const round of saved) if (rounds.has(round.day)) rounds.set(round.day, round); persistent = true; }});
   function shareText() {
     return quiz.share(state) + '\n' + datedURL(day, true);
@@ -180,6 +187,7 @@
     day = date;
     questions = quiz.questions(day);
     state = read(day);
+    get('calendar-link').textContent = history.state?.earthCanonFromCalendar ? '返回日历' : '日历';
     get('date').textContent = day + ' · 北京时间';
     get('notice').textContent = invalid ? '链接日期无效，已打开今日题目。' : '';
     get('notice').hidden = !invalid;
@@ -211,7 +219,7 @@
     open(date, false);
   });
   function close() {
-    if (history.state?.earthCanonFromEntry) { history.back(); return; }
+    if (history.state?.earthCanonFromEntry || history.state?.earthCanonFromCalendar) { history.back(); return; }
     const url = new URL(location.href);
     url.searchParams.delete('day');
     url.hash = 'expedition';

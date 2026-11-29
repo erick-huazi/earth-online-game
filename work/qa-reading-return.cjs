@@ -96,6 +96,14 @@ async function main() {
           await page.goto(root + reader + '#recall');
           const link = page.getByRole('link', {name:'复习我的错题（新标签页）'});
           assert.equal(new URL(await link.getAttribute('href'), page.url()).href, root + game + '#canon-practice');
+          const calendar = page.getByRole('link', {name:'打开辨典日历（新标签页）'});
+          const opening = page.waitForEvent('popup');
+          await calendar.click();
+          const diary = await opening;
+          await diary.getByRole('dialog', {name:'辨典日历'}).waitFor();
+          assert.equal(new URL(diary.url()).hash, '#canon-calendar');
+          assert.equal(new URL(diary.url()).pathname, new URL(root + game).pathname);
+          await diary.close();
         }
       }
     });

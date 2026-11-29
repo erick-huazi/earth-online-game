@@ -126,16 +126,16 @@
 
 /* The daily quiz reads like a compact leaf from the accompanying books. */
 #canon-entry{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) [hidden]{display:none!important}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) [hidden]{display:none!important}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
 :is(#canon-date,#practice-date),.canon-track{margin:0 0 4px;color:#526147;font-size:13px;letter-spacing:.03em}
-:is(#canon-close,#practice-close,#transfer-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
-:is(#canon-close,#practice-close,#transfer-close){font-size:14px;padding:4px 12px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close){font-size:14px;padding:4px 12px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #canon-marks{display:flex;gap:4px}
 #canon-marks i{width:14px;height:5px;background:#c7c9b6}
 #canon-marks .right{background:#41664b}
@@ -146,20 +146,20 @@
 :is(#canon-options,#practice-options){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 :is(#canon-options,#practice-options) button{display:flex;align-items:center;gap:5px;padding:8px;font-size:15px;justify-content:center;font-weight:600;line-height:1.55}
 :is(#canon-options,#practice-options) button span{font-size:12px;color:#5b624e;font-weight:400}
-:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close):hover{background:#dedfc9;color:#263728}
+:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close,#calendar-close):hover{background:#dedfc9;color:#263728}
 :is(#canon-options,#practice-options) button:disabled{opacity:1;background:#eae7da;color:#555c4b;cursor:default}
 :is(#canon-options,#practice-options) button.right{background:#d6e1ce;border:2px solid #486344;color:#243e25}
 :is(#canon-options,#practice-options) button.wrong{background:#eadcd2;border-color:#9b6143;color:#70422f}
 :is(#canon-verdict,#practice-verdict){margin-top:17px;padding-top:12px;border-top:1px solid #bbbba5}
 :is(#canon-feedback,#practice-feedback){margin:0 0 3px;color:#293e29;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-primary:hover{background:#26422c;color:#fff}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary:hover{background:#26422c;color:#fff}
 :is(#canon-next,#practice-next){margin-top:13px}
 :is(#canon-summary,#practice-summary){margin:2px 0 20px;font:600 clamp(25px,5vw,34px)/1.5 "Songti SC",SimSun,serif;color:#263728}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
 #canon-share-text{box-sizing:border-box;width:100%;padding:8px;background:#fcfaf2;color:#29382a;font-family:inherit;font-size:14px;line-height:1.6}
 #canon-answers{padding-inline-start:1.6rem;margin:0}
 #canon-answers li{margin:.8rem 0 1rem}
@@ -167,7 +167,7 @@
 #canon-answers p,#canon-copy-status,:is(#canon-storage,#practice-storage),#canon-notice{color:#514e3c;font-size:14px;line-height:1.5}
 #canon-answers p{margin:0}
 #canon-copy-status:empty{display:none}
-@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog) .canon-heading{padding-top:16px}}
+@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{padding-top:16px}}
 
 .canon-result-actions{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
 #practice-entry,#canon-to-practice,#practice-daily{display:inline-flex;align-items:center;min-height:44px}
@@ -198,6 +198,37 @@
 #transfer-days{max-height:9rem;overflow:auto}
 #transfer-status:empty{display:none}
 @media(max-width:420px){#practice-transfer{display:flex;margin-inline-start:0}}
+
+.calendar-header-actions,.calendar-actions,.calendar-legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.calendar-header-actions{flex-wrap:nowrap;gap:8px}
+#canon-calendar-link,#practice-calendar{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+#calendar-dialog{width:min(475px,calc(100vw - 20px))}
+#calendar-dialog .canon-body{padding:14px clamp(9px,4vw,25px) 20px}
+.calendar-month-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px}
+.calendar-month-nav h3{text-align:center;margin:0;font:600 clamp(20px,5vw,26px)/1.4 "Songti SC",SimSun,serif}
+.calendar-month-nav button,.calendar-actions button{min-height:44px;color:#2b4930;border:1px solid #899375;background:#f7f3e8;border-radius:3px;cursor:pointer;font:inherit}
+.calendar-month-nav button{font:26px/1 Georgia,serif}
+.calendar-month-nav button:disabled{opacity:.45;cursor:default}
+#calendar-stats,.calendar-legend,#calendar-notice{font-size:13px;color:#495740;line-height:1.5}
+#calendar-stats{text-align:center;margin:8px 0 16px}
+#calendar-grid{width:100%;border-spacing:2px;table-layout:fixed;text-align:center}
+#calendar-grid th{font-weight:500;color:#4b5941;font-size:13px;padding-bottom:6px}
+#calendar-grid td{padding:0}
+#calendar-grid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-width:0;min-height:44px;padding:2px 0;background:#f8f5eb;border:1px solid #c3c2ae;border-radius:3px;color:#28382a;line-height:1.1;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+#calendar-grid button[data-status="partial"]{background:#eee0c4;border-color:#a88b58;color:#614714}
+#calendar-grid button[data-status="finished"]{background:#dce6d2;border-color:#93aa84;color:#28472b}
+#calendar-grid button[aria-current="date"]{box-shadow:inset 0 0 0 2px #526b45}
+#calendar-grid button:disabled{background:transparent;border-color:transparent;color:#69735f;cursor:default}
+#calendar-grid button:focus-visible{outline-offset:0;position:relative;z-index:1}
+.calendar-day-mark{font:11px/1.1 system-ui;min-height:12px}
+.calendar-legend{justify-content:center;gap:12px;margin:10px 0 18px}
+.calendar-legend i{font-style:normal;margin-right:3px}
+.calendar-actions{border-top:1px solid #c2beaa;padding-top:12px}
+.calendar-actions button{padding:6px 10px;font-size:14px}
+#calendar-resume{background:#355239;color:white;border-color:#355239}
+
+#calendar-jump-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:#46563d;font-size:13px}
+#calendar-jump{max-width:100%;padding:6px;min-height:44px;color:#2b4930;background:#faf6ed;border:1px solid #9a9b84;border-radius:3px;font:inherit}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#ede9d9;background:#141e1a">山河远征需要启用 JavaScript 才能游玩；典籍手册的正文仍可直接阅读。</p></noscript>
@@ -220,7 +251,7 @@
    <div id="exp-play" hidden><div class="exp-board-top"><span id="exp-run-name"></span><div class="exp-toolbar"><button id="exp-export" class="exp-small-button">导出续局</button><button id="exp-new" class="exp-small-button">另开一局</button></div></div><div id="exp-track" class="exp-track" aria-label="远征进度"></div><div id="exp-resources" class="exp-resources" aria-label="当前资源"></div><div id="exp-relic-strip" class="exp-relic-strip" aria-label="已得书印"></div><div id="exp-stage"></div></div>
    <div class="exp-board-foot"><span>资源归零则归营 · 走完十二站结算</span><button id="exp-rules-open" class="exp-small-button">玩法与计分</button></div>
   </div>
-  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.10.html" class="exp-report-link">这次升级，融合了什么？ ↗</a></aside>
+  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.11.html" class="exp-report-link">这次升级，融合了什么？ ↗</a></aside>
  </div>
  <p id="exp-status" class="exp-status" role="status" aria-live="polite"></p>
 </section>
@@ -244,7 +275,7 @@
 <dialog id="exp-share-dialog" aria-labelledby="exp-share-title"><div class="reset-body"><div class="exp-share-head"><h2 id="exp-share-title">把山河，寄给一个朋友。</h2><button id="exp-share-close" class="icon-button" aria-label="关闭分享">×</button></div><canvas id="exp-share-canvas" width="900" height="1200" aria-label="本局远征战报图片"></canvas><div class="result-actions"><button id="exp-download-card" class="primary">下载战报 PNG ↓</button><button id="exp-copy-link" class="outline">复制同图挑战链接</button><button id="exp-native-share" class="outline" hidden>用系统分享…</button></div><details class="exp-replay-share"><summary>分享本局逐站回放</summary><label for="exp-replay-link" class="exp-link-label">回放链接</label><textarea id="exp-replay-link" readonly rows="2"></textarea><button id="exp-copy-replay" class="outline">复制回放链接</button></details><label for="exp-share-link" class="exp-link-label">挑战链接（也可选中手动复制）</label><textarea id="exp-share-link" readonly rows="3"></textarea><p id="exp-share-status" role="status"></p><details id="exp-qr" class="exp-qr"><summary>用手机扫码打开</summary><label for="exp-qr-kind">二维码用途</label><select id="exp-qr-kind"><option value="replay">观看这局回放</option><option value="challenge">挑战同一开局</option></select><p id="exp-qr-message" role="status"></p><canvas id="exp-qr-image" aria-label="所选分享链接的二维码" hidden></canvas><a id="exp-qr-save" hidden>保存二维码 PNG</a></details><p class="exp-share-note">同图挑战分享种子和角色。回放还会分享这局的路线、选择与书印。</p></div></dialog>
 
 <dialog id="canon-dialog" aria-labelledby="canon-title">
-  <header class="canon-heading"><div><p id="canon-date"></p><h2 id="canon-title">每日辨典</h2></div><button type="button" id="canon-close" aria-label="关闭每日辨典">关闭</button></header>
+  <header class="canon-heading"><div><p id="canon-date"></p><h2 id="canon-title">每日辨典</h2></div><div class="calendar-header-actions"><a id="canon-calendar-link" href="#canon-calendar" aria-haspopup="dialog" aria-label="辨典日历">日历</a><button type="button" id="canon-close" aria-label="关闭每日辨典">关闭</button></div></header>
   <div class="canon-body">
     <p id="canon-notice" hidden></p>
     <p id="canon-storage" hidden>浏览器存储不可用，本次进度暂存在此页。</p>
@@ -279,6 +310,7 @@
       <p id="practice-schedule"></p>
       <button type="button" class="canon-primary" id="practice-start">开始重练</button>
       <a id="practice-daily" href="#daily-canon">去答每日五题 →</a>
+      <a id="practice-calendar" href="#canon-calendar" aria-haspopup="dialog">辨典日历 →</a>
       <a id="practice-transfer" href="#canon-transfer" aria-haspopup="dialog">导出或导入辨典存档 →</a>
       <details id="practice-rules"><summary>复习如何安排？</summary><p>每日辨典的错题会记到这里。每轮最多五题，答对后依次间隔 1、3、7 天再练，第四次到期答对即掌握。答错的题可以今天再练。重练单独记录，每日首答战绩保留。</p></details>
     </section>
@@ -312,7 +344,20 @@
       <div class="transfer-actions"><button id="transfer-apply" class="canon-primary" type="button">确认合并</button><button id="transfer-cancel" type="button">取消</button></div>
     </section>
     <p id="transfer-status" role="status" tabindex="-1"></p>
-    <div id="transfer-result" class="transfer-actions" hidden><a id="transfer-resume" href="#daily-canon">打开每日辨典</a><a id="transfer-practice" href="#canon-practice">查看错题复习 →</a></div>
+    <div id="transfer-result" class="transfer-actions" hidden><a id="transfer-resume" href="#daily-canon">打开每日辨典</a><a id="transfer-practice" href="#canon-practice">查看错题复习 →</a><a id="transfer-calendar" href="#canon-calendar" aria-haspopup="dialog">在日历查看 →</a></div>
+  </div>
+</dialog>
+
+<dialog id="calendar-dialog" aria-labelledby="calendar-title">
+  <header class="canon-heading"><div><p class="canon-track">每日辨典 · 北京时间</p><h2 id="calendar-title">辨典日历</h2></div><button id="calendar-close" type="button" aria-label="关闭辨典日历">关闭</button></header>
+  <div class="canon-body">
+    <div class="calendar-month-nav"><button id="calendar-previous" type="button" aria-label="上个月">‹</button><h3 id="calendar-month" aria-live="polite"></h3><button id="calendar-next" type="button" aria-label="下个月">›</button></div>
+    <p id="calendar-stats"></p>
+    <table id="calendar-grid" role="grid" aria-labelledby="calendar-month"><thead><tr><th scope="col" abbr="星期一">一</th><th scope="col" abbr="星期二">二</th><th scope="col" abbr="星期三">三</th><th scope="col" abbr="星期四">四</th><th scope="col" abbr="星期五">五</th><th scope="col" abbr="星期六">六</th><th scope="col" abbr="星期日">日</th></tr></thead><tbody></tbody></table>
+    <p class="calendar-legend"><span><i aria-hidden="true">○</i>未玩</span><span><i aria-hidden="true">◐</i>进行中</span><span><i aria-hidden="true">✓</i>完成</span></p>
+    <div class="calendar-actions"><button id="calendar-today" type="button">回到今天</button><button id="calendar-resume" type="button" hidden></button></div>
+    <label id="calendar-jump-label" hidden>跳到有记录的月份<select id="calendar-jump"><option value="">选择月份</option></select></label>
+    <p id="calendar-notice" hidden></p>
   </div>
 </dialog>
 
@@ -4059,7 +4104,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
  renderWorld();
  const destination = location.hash;
  const resumeClassic = destination === '#classic-story' ||
-   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer'].includes(destination) && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
+   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer', '#canon-calendar'].includes(destination) && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
  if (state.current && resumeClassic) showQuest();
 })();
 </script><script>/* Local same-start records and the station review for completed expeditions. */
@@ -5325,7 +5370,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     const url = new URL('html/' + card.bookId + '.html', location.href);
     url.searchParams.set('from', mode);
     if (mode === 'daily-canon') url.searchParams.set('day', day);
-    else url.searchParams.set('gameTab', 'kept');
+    if (mode !== 'daily-canon' || history.state?.earthCanonFromCalendar) url.searchParams.set('gameTab', 'kept');
     const anchor = {start:card.start, end:card.start + card.text.length, exact:card.text,
       prefix:card.prefix, suffix:card.suffix};
     url.hash = 'clip=' + encodeURIComponent(JSON.stringify([card.bookId, card.section, anchor]));
@@ -5341,7 +5386,14 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     link.replaceChildren('《' + quiz.books[card.bookId] + '》 · ' + card.title + ' ', action);
     return link;
   }
-  window.EarthDailyCanonPage = Object.freeze({sourceLink, savedRounds: () => rounds.values(),
+  function openFromCalendar(date) {
+    if (!quiz.isDay(date) || date > quiz.today()) return;
+    const marker = {earthCanonDay:date, earthCanonFromCalendar:true};
+    try { history.pushState(marker, '', datedURL(date)); }
+    catch { history.pushState(marker, '', '#daily-canon'); }
+    open(date, false);
+  }
+  window.EarthDailyCanonPage = Object.freeze({sourceLink, openFromCalendar, savedRounds: () => rounds.values(),
     imported: saved => { for (const round of saved) if (rounds.has(round.day)) rounds.set(round.day, round); persistent = true; }});
   function shareText() {
     return quiz.share(state) + '\n' + datedURL(day, true);
@@ -5459,6 +5511,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     day = date;
     questions = quiz.questions(day);
     state = read(day);
+    get('calendar-link').textContent = history.state?.earthCanonFromCalendar ? '返回日历' : '日历';
     get('date').textContent = day + ' · 北京时间';
     get('notice').textContent = invalid ? '链接日期无效，已打开今日题目。' : '';
     get('notice').hidden = !invalid;
@@ -5490,7 +5543,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     open(date, false);
   });
   function close() {
-    if (history.state?.earthCanonFromEntry) { history.back(); return; }
+    if (history.state?.earthCanonFromEntry || history.state?.earthCanonFromCalendar) { history.back(); return; }
     const url = new URL(location.href);
     url.searchParams.delete('day');
     url.hash = 'expedition';
@@ -6198,6 +6251,294 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   }
   window.addEventListener('hashchange',route);
   window.addEventListener('popstate',route);
+  route();
+})();
+
+// One calendar reads the same per-day saves as the daily game. All date
+// arithmetic is on Gregorian date labels, after the caller obtains Beijing today.
+(() => {
+  'use strict';
+  const commonJS = typeof module === 'object' && module.exports;
+  const quiz = commonJS ? require('./daily-canon.js') : globalThis.EarthDailyCanon;
+
+  function isMonth(month) {
+    return typeof month === 'string' && quiz.isDay(month + '-01');
+  }
+
+  function shiftMonth(month, step) {
+    if (!isMonth(month) || !Number.isInteger(step)) return null;
+    // Parsing the ISO label also handles years 0001–0099, where the numeric
+    // Date.UTC(year, ...) constructor would add 1900.
+    const date = new Date(month + '-01T00:00:00Z');
+    date.setUTCMonth(date.getUTCMonth() + step);
+    if (!(date.getUTCFullYear() >= 1 && date.getUTCFullYear() <= 9999)) return null;
+    return date.toISOString().slice(0, 7);
+  }
+
+  function decode(raw) {
+    if (typeof raw !== 'string') return raw;
+    try { return JSON.parse(raw); }
+    catch { return null; }
+  }
+
+  function describe(day, readDay, partialOnly = false) {
+    const candidates = (readDay(day) || []).filter(value => value != null).map(decode);
+    // Most old papers are finished. Only generate the seeded deck when at
+    // least one candidate could actually be the unfinished paper we seek.
+    if (partialOnly && !candidates.some(p => p?.day === day && Array.isArray(p.answers) &&
+        p.answers.length && quiz.phase(p) !== 'finished')) return null;
+    let best;
+    let progress = -1;
+    for (const candidate of candidates) {
+      const saved = quiz.restore(candidate, day);
+      if (!saved) continue;
+      const position = saved.index + saved.answers.length;
+      // The disk record comes first and wins ties, as in the daily game.
+      if (position > progress) {
+        progress = position;
+        best = saved;
+      }
+    }
+    if (!best) return {day, status:candidates.length ? 'invalid' : 'empty', answered:0, correct:0};
+    const answered = best.answers.length;
+    const status = quiz.phase(best) === 'finished' ? 'finished' : answered ? 'partial' : 'empty';
+    return {day, status, answered, correct:answered ? quiz.score(best) : 0};
+  }
+
+  function monthView(month, today, readDay) {
+    if (!isMonth(month) || !quiz.isDay(today)) throw new RangeError('Invalid calendar date');
+    const date = new Date(month + '-01T00:00:00Z');
+    const offset = (date.getUTCDay() + 6) % 7;
+    date.setUTCMonth(date.getUTCMonth() + 1, 0);
+    const days = [];
+    const stats = {partial:0, finished:0, answered:0, correct:0, invalid:0};
+    for (let n = 1; n <= date.getUTCDate(); n++) {
+      const day = month + '-' + String(n).padStart(2, '0');
+      const entry = day > today ? {day, status:'future', answered:0, correct:0} : describe(day, readDay);
+      days.push(entry);
+      if (['partial','finished','invalid'].includes(entry.status)) stats[entry.status]++;
+      stats.answered += entry.answered;
+      stats.correct += entry.correct;
+    }
+    const next = month < today.slice(0, 7) ? shiftMonth(month, 1) : null;
+    return {month, previous:shiftMonth(month, -1), next, offset, days, stats};
+  }
+
+  function recentPartial(today, candidateDays, readDay) {
+    if (!quiz.isDay(today)) throw new RangeError('Invalid calendar date');
+    const days = [...new Set(candidateDays)].filter(day => quiz.isDay(day) && day <= today).sort();
+    for (let i = days.length - 1; i >= 0; i--) {
+      if (describe(days[i], readDay, true)?.status === 'partial') return days[i];
+    }
+    return null;
+  }
+
+  const api = Object.freeze({isMonth, shiftMonth, monthView, recentPartial});
+  if (commonJS) module.exports = api;
+  else globalThis.EarthCanonCalendar = api;
+})();
+
+(() => {
+  'use strict';
+  const calendar = window.EarthCanonCalendar;
+  const quiz = window.EarthDailyCanon;
+  const daily = window.EarthDailyCanonPage;
+  const get = id => document.getElementById('calendar-' + id);
+  const dialog = get('dialog');
+  const body = get('grid').tBodies[0];
+  const prefix = 'earth-online-daily-canon-v1:';
+  const entries = ['canon-calendar-link','practice-calendar','transfer-calendar'];
+  const labels = {empty:'未玩', partial:'进行中', finished:'已完成', future:'尚未开放', invalid:'记录异常'};
+  const symbols = {empty:'○', partial:'◐', finished:'✓', future:'', invalid:'!'};
+  let month, selected, today, view, recent, opener, timer, refreshFrame;
+  let held = new Map(), available = true;
+
+  function remember() {
+    history.replaceState({...history.state, calendarMonth:month, calendarDay:selected, calendarOpener:opener}, '');
+  }
+  function loadDay(date) {
+    let disk;
+    if (available) {
+      try { disk = localStorage.getItem(prefix + date); }
+      catch { available = false; }
+    }
+    return [disk, held.get(date)];
+  }
+  function index() {
+    held = new Map(Array.from(daily.savedRounds(), round=>[round.day,round]));
+    available = true;
+    const dates = new Set(held.keys());
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith(prefix)) dates.add(key.slice(prefix.length));
+      }
+    } catch { available = false; }
+    recent = calendar.recentPartial(today, dates, loadDay);
+    const months = [...new Set([...dates].filter(date=>quiz.isDay(date) && date<=today).map(date=>date.slice(0,7)))].sort().reverse();
+    const jump = get('jump');
+    jump.replaceChildren(new Option('选择月份',''), ...months.map(m=>new Option(m,m)));
+    get('jump-label').hidden = !months.length;
+  }
+  function cell(date) { return body.querySelector('[data-calendar-day="'+date+'"]'); }
+  function activate(date, focus) {
+    const button = cell(date);
+    if (!button || button.disabled) return;
+    const previous = body.querySelector('[tabindex="0"]');
+    if (previous) previous.tabIndex = -1;
+    selected = date;
+    button.tabIndex = 0;
+    remember();
+    if (focus) button.focus();
+  }
+  function render(focus) {
+    view = calendar.monthView(month, today, loadDay);
+    const [year,number] = month.split('-');
+    get('month').textContent = year + ' 年 ' + Number(number) + ' 月';
+    get('previous').disabled = !view.previous;
+    get('next').disabled = !view.next;
+    const s = view.stats;
+    get('stats').textContent = '完成 ' + s.finished + ' 天 · 进行中 ' + s.partial + ' 天 · 首答 ' + s.correct + ' / ' + s.answered + ' 题正确';
+    const rows = [];
+    const count = Math.ceil((view.offset+view.days.length)/7)*7;
+    for (let i=0; i<count; i++) {
+      if (i % 7 === 0) rows.push(document.createElement('tr'));
+      const td = rows.at(-1).insertCell();
+      const item = view.days[i-view.offset];
+      if (!item) continue;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.tabIndex = -1;
+      button.disabled = item.status === 'future';
+      if (item.status === 'invalid') button.setAttribute('aria-disabled','true');
+      button.dataset.calendarDay = item.day;
+      button.dataset.status = item.status;
+      const score = item.answered ? '，已答 ' + item.answered + ' 题，答对 ' + item.correct + ' 题' : '';
+      button.setAttribute('aria-label', year + ' 年 ' + Number(number) + ' 月 ' + Number(item.day.slice(-2)) + ' 日，' + labels[item.status] + score);
+      if (item.day === today) button.setAttribute('aria-current','date');
+      const mark = document.createElement('span');
+      mark.className='calendar-day-mark';
+      mark.setAttribute('aria-hidden','true');
+      mark.textContent=symbols[item.status];
+      button.append(String(Number(item.day.slice(-2))),mark);
+      td.append(button);
+    }
+    body.replaceChildren(...rows);
+    get('jump').value = [...get('jump').options].some(option=>option.value===month) ? month : '';
+    get('resume').hidden = !recent;
+    if (recent) get('resume').textContent = '继续 '+recent+' 的日卷 →';
+    const notes = [];
+    if (!available) notes.push('浏览器存储不可用，仅显示当前页保留的记录。');
+    if (s.invalid) notes.push('本月有 '+s.invalid+' 天的记录无法读取，已标为 !。');
+    get('notice').textContent=notes.join(' ');
+    get('notice').hidden=!notes.length;
+    activate(selected,focus);
+  }
+  function showMonth(target, wanted, focus=true) {
+    if (!calendar.isMonth(target)) return;
+    month = target>today.slice(0,7) ? today.slice(0,7) : target;
+    const last = new Date(month+'-01T00:00:00Z');
+    last.setUTCMonth(last.getUTCMonth()+1,0);
+    const day = Math.min(wanted, last.getUTCDate(), month === today.slice(0,7) ? Number(today.slice(-2)) : 31);
+    selected = month+'-'+String(day).padStart(2,'0');
+    render(focus);
+  }
+  function play(date) {
+    if (!quiz.isDay(date) || date>quiz.today()) return;
+    if (date.slice(0,7) !== month) showMonth(date.slice(0,7),Number(date.slice(-2)),false);
+    else activate(date,false);
+    dialog.close();
+    daily.openFromCalendar(date);
+  }
+  function addDays(date,delta) {
+    const d = new Date(date+'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate()+delta);
+    const key = d.toISOString().slice(0,10);
+    return quiz.isDay(key) && key<=today ? key : null;
+  }
+  body.addEventListener('click',e=>{
+    const node=e.target.closest('[data-calendar-day]');
+    if(node && !node.disabled && node.dataset.status !== 'invalid') play(node.dataset.calendarDay);
+  });
+  body.addEventListener('keydown',e=>{
+    const node=e.target.closest('[data-calendar-day]');
+    if (!node || e.altKey || e.metaKey || e.ctrlKey) return;
+    const date=node.dataset.calendarDay;
+    const dayNum=Number(date.slice(-2));
+    const weekday=(view.offset+dayNum-1)%7;
+    const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7,Home:-weekday,End:6-weekday};
+    if (e.key==='PageUp' || e.key==='PageDown') {
+      e.preventDefault();
+      const target=calendar.shiftMonth(month,(e.key==='PageUp'?-1:1)*(e.shiftKey?12:1));
+      if (target && target<=today.slice(0,7)) showMonth(target,dayNum);
+    } else if (Object.hasOwn(offsets,e.key)) {
+      e.preventDefault();
+      let target=addDays(date,offsets[e.key]);
+      if (!target && e.key==='End') target=today;
+      if (!target) return;
+      if (target.slice(0,7)!==month) showMonth(target.slice(0,7),Number(target.slice(-2)));
+      else activate(target,true);
+    }
+  });
+  get('previous').addEventListener('click',()=>showMonth(view.previous,Number(selected.slice(-2))));
+  get('next').addEventListener('click',()=>showMonth(view.next,Number(selected.slice(-2))));
+  get('today').addEventListener('click',()=>showMonth(today.slice(0,7),Number(today.slice(-2))));
+  get('jump').addEventListener('change',()=>showMonth(get('jump').value,1));
+  get('resume').addEventListener('click',()=>play(recent));
+  function refresh() {
+    if (!dialog.open) return;
+    today=quiz.today();
+    index();
+    showMonth(month,Number(selected.slice(-2)),body.contains(document.activeElement));
+    clearTimeout(timer);
+    timer=setTimeout(refresh,Math.max(1,Date.parse(today+'T16:00:00Z')+50-Date.now()));
+  }
+  function queueRefresh() {
+    if (!dialog.open || refreshFrame) return;
+    refreshFrame=requestAnimationFrame(()=>{refreshFrame=0; refresh();});
+  }
+  window.addEventListener('storage',e=>{if (!e.key || e.key.startsWith(prefix)) queueRefresh();});
+  window.addEventListener('focus',queueRefresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) queueRefresh();});
+  dialog.addEventListener('close',()=>{clearTimeout(timer);});
+  for (const id of entries) {
+    document.getElementById(id).addEventListener('click',e=>{
+      if(e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
+      if (id==='canon-calendar-link' && history.state?.earthCanonFromCalendar) {
+        e.preventDefault(); history.back(); return;
+      }
+      opener=id;
+    });
+  }
+  function close() {
+    if (opener) { history.back(); return; }
+    location.replace('#expedition');
+  }
+  get('close').addEventListener('click',close);
+  dialog.addEventListener('cancel',e=>{e.preventDefault(); close();});
+  function route() {
+    if (location.hash!=='#canon-calendar') {
+      if(dialog.open) {
+        dialog.close();
+        const source=document.getElementById(opener);
+        if(source?.getClientRects().length) source.focus({preventScroll:true});
+        opener=null;
+      }
+      return;
+    }
+    if(dialog.open) return;
+    today=quiz.today();
+    const state=history.state || {};
+    opener=entries.includes(state.calendarOpener)?state.calendarOpener:opener;
+    const dated = new URL(location.href).searchParams.get('day');
+    const requested=quiz.isDay(state.calendarDay)?state.calendarDay:quiz.isDay(dated)?dated:today;
+    month=calendar.isMonth(state.calendarMonth)?state.calendarMonth:requested.slice(0,7);
+    selected=requested;
+    dialog.showModal();
+    refresh();
+    cell(selected)?.focus();
+  }
+  window.addEventListener('popstate',route);
+  window.addEventListener('hashchange',route);
   route();
 })();
 </script></body></html>

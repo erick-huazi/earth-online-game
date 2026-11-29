@@ -1415,6 +1415,7 @@ function createEarthRecall(panel, adapter, readEntries, matches) {
   const gamePath = (document.body.classList.contains('earth-full-book') ? '../' : '') + 'earth-online-game.html';
   for (const [hash, label, key] of [
     ['daily-canon', '参加每日五题', 'dailyCanonLink'],
+    ['canon-calendar', '打开辨典日历', 'canonCalendarLink'],
     ['canon-practice', '复习我的错题', 'canonPracticeLink']
   ]) {
     const link = document.createElement('a');
