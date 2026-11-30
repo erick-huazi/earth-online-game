@@ -92,6 +92,16 @@ try{
  await test('路线预览/实际delta一致且双击不重复结算',async page=>{await sharedStart(page);await page.locator('[data-route]').first().click();const before=await getRun(page),expected=await page.evaluate(k=>EarthExpedition.getEvent(JSON.parse(localStorage.getItem(k)).run).options[0].delta,key);await page.locator('[data-option="0"]').evaluate(b=>{b.click();b.click();});const after=await getRun(page);assert.equal(after.turn,1);assert.equal(after.phase,'feedback');for(const k of Object.keys(expected))assert.equal(after.resources[k],before.resources[k]+expected[k]);assert.equal(after.history.length,1);});
  await test('复盘在手机上可试算两种选择，结算成绩与存档保持一致', async page => {
   await sharedStart(page, 'qa-alternate');
+  // A stationary pointer at the card edge must not move the button in and
+  // out of its own hit area. Compare against its parent to ignore page scroll.
+  const firstRoute = page.locator('[data-route]').first();
+  await firstRoute.evaluate(button => button.scrollIntoView({block:'center',behavior:'instant'}));
+  await page.mouse.move(0,0);
+  const relativeTop = () => firstRoute.evaluate(button =>
+    button.getBoundingClientRect().top - button.parentElement.getBoundingClientRect().top);
+  const restingTop = await relativeTop();
+  await firstRoute.hover();
+  assert.equal(await relativeTop(),restingTop,'hover must preserve the route button hit area');
   const run = await finish(page);
   const saved = await page.evaluate(k => localStorage.getItem(k), key);
   await page.locator('.exp-recap > summary').click();
