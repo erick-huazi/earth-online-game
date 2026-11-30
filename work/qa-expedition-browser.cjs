@@ -108,7 +108,9 @@ try{
   const station = page.locator('.exp-recap-station').last();
   await station.locator('.exp-alternate summary').click();
   const select = station.getByRole('combobox');
-  const options = await select.locator('option').evaluateAll(items => items.map(o => o.value));
+  // The native details toggle builds a fully populated select on its next
+  // event. Resolve the accessible control itself before reading its options.
+  const options = await select.evaluate(control => Array.from(control.options, option => option.value));
   assert.equal(options.length, 2);
   const actual = run.history.at(-1);
   assert(!options.includes(String(actual.choice)));
