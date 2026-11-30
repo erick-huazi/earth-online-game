@@ -154,6 +154,35 @@
     <section id="order-finished" aria-labelledby="order-score" hidden>
       <h3 id="order-score" tabindex="-1"></h3>
       <p id="order-breakdown"></p>
+      <section id="order-results" aria-labelledby="order-results-title">
+        <h4 id="order-results-title">同卷成绩对照</h4>
+        <p>和做完同一卷的朋友交换回执，就能逐题比一比。</p>
+        <label for="order-receipt">你的成绩回执</label>
+        <div class="order-receipt-actions">
+          <input id="order-receipt" type="text" readonly spellcheck="false">
+          <button id="order-receipt-copy" type="button">复制回执</button>
+        </div>
+        <span id="order-receipt-copy-status" role="status"></span>
+        <form id="order-receipt-form">
+          <label for="order-peer-receipt">朋友的成绩回执</label>
+          <div class="order-receipt-actions">
+            <input id="order-peer-receipt" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="粘贴或输入 PR1 回执" aria-describedby="order-receipt-error" required>
+            <button id="order-compare" type="submit" class="canon-primary">对照成绩</button>
+          </div>
+          <p id="order-receipt-error" role="alert" hidden></p>
+        </form>
+        <span id="order-duel-sync" role="status"></span>
+        <div id="order-duel" hidden>
+          <table>
+            <caption tabindex="-1" id="order-duel-title">三题成绩对照</caption>
+            <thead><tr><th scope="col">题目</th><th scope="col">你</th><th scope="col">朋友</th></tr></thead>
+            <tbody id="order-duel-rows"></tbody>
+            <tfoot><tr><th scope="row">共排对</th><td id="order-duel-own"></td><td id="order-duel-peer"></td></tr></tfoot>
+          </table>
+          <button id="order-duel-clear" type="button">撤下对照</button>
+        </div>
+        <p id="order-duel-storage" hidden>浏览器暂时无法更新保存的对照。</p>
+      </section>
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
     </section>

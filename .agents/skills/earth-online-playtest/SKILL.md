@@ -29,6 +29,8 @@ description: 验收地球 Online 的远征、每日辨典、摘录挑战和阅�
 
 改动涉及共享引擎或保存逻辑时，运行 `npm test`。若浏览器验收失败，保留输入、界面状态和失败断言，核对成品是否重建，再判断是选择器失效还是玩家操作被打断。反馈中区分已在本机验证和已在公网验证的结果。
 
+同卷成绩用 `npm run test:order-results` 验收。让两位玩家用不同方式做完同一卷，互换从结算页实际取得的回执。用作答时观察到的结果逐格核对双方，再试异卷、刷新和撤下；保存前后比较原局记录。协议的 27 种结果组合交给规则测试覆盖。[E2E Testing Patterns 技能](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md)
+
 改动涉及路线重演或文本锚点时，运行 `npm run test:properties`。用正向游戏过程记录的入站状态校验回放重建，用已知文本偏移校验引文定位。失败后将 fast-check 输出的种子和收缩路径填入 `FC_SEED`、`FC_PATH`，并把 `FC_CASE` 设为失败的用例名再运行。工具与设计来源见[项目评估](../../../outputs/github-review-v2.5.html)。
 
 浏览器验收采用 Playwright Test Planner 的场景规划方法及 webapp-testing 的浏览器侦察方法。[Playwright Test Agents](https://github.com/microsoft/playwright/blob/main/docs/src/test-agents-js.md) · [webapp-testing](https://github.com/anthropics/skills/tree/main/skills/webapp-testing)

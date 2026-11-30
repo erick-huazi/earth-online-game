@@ -228,9 +228,95 @@ function mistypedChallenges() {
   console.log('PASS all payload digit substitutions and adjacent transpositions, changed checksums and malformed codes are rejected');
 }
 
+function finishWith(seed, results, varyWrong = false) {
+  let state = order.create(seed);
+  for (const result of results) {
+    const hand = order.rounds(seed)[state.index];
+    if (result !== 'wrong') state = edit(state,hand.solution);
+    else if (varyWrong) {
+      const otherWrong = ranks.map(row => row.map(i => hand.solution[i])).find(ids =>
+        !order.isCorrect(seed,state.index,ids) && ids.some((id,i) => id !== state.order[i]));
+      state = edit(state,otherWrong);
+    }
+    if (result === 'assisted' || (result === 'wrong' && varyWrong)) state = order.useHint(state);
+    state = order.next(order.submit(state));
+  }
+  return state;
+}
+
+function resultPairs() {
+  const values = ['wrong','assisted','independent'];
+  for (const seed of [0,42,0x7fffffff,0x80000000,0xffffffff]) {
+    const fixtures = [];
+    for (const first of values) for (const second of values) for (const last of values) {
+      const expected = [first,second,last];
+      const state = finishWith(seed,expected);
+      const code = order.encodeReceipt(state);
+      assert.deepEqual(order.decodeReceipt(code),{seed,results:expected});
+      assert.equal(order.decodeChallenge(code),null);
+      assert.equal(order.encodeReceipt(finishWith(seed,expected,true)),code);
+      assert.equal(order.summary(state).independent,expected.filter(v => v==='independent').length);
+      assert.equal(order.summary(state).assisted,expected.filter(v => v==='assisted').length);
+      fixtures.push({expected,state,code});
+    }
+    assert.equal(new Set(fixtures.map(row => row.code)).size,27);
+    for (const own of fixtures) {
+      const before = JSON.stringify(own.state);
+      for (const peer of fixtures) {
+        assert.deepEqual(order.compareReceipt(own.state,peer.code),{status:'ok',own:own.expected,peer:peer.expected});
+      }
+      assert.equal(JSON.stringify(own.state),before);
+    }
+  }
+  console.log('PASS all 27 result patterns for both players across five seeds preserve scores and hide individual wrong guesses and hint use on misses');
+}
+
+function receiptContract() {
+  const fixtures = [
+    [0,['wrong','wrong','wrong'],'PR1-00000000-98'],
+    [42,['independent','assisted','wrong'],'PR1-000001AN-77'],
+    [42,['wrong','assisted','independent'],'PR1-000001A5-28'],
+    [0x7fffffff,['assisted','assisted','assisted'],'PR1-1ZZZZZZD-27'],
+    [0x80000000,['independent','independent','independent'],'PR1-2000000T-86'],
+    [0xffffffff,['independent','independent','independent'],'PR1-3ZZZZZZT-54']
+  ];
+  for (const [seed,results,code] of fixtures) {
+    assert.equal(order.encodeReceipt(finishWith(seed,results)),code);
+    assert.deepEqual(order.decodeReceipt(code),{seed,results});
+    for (let i=4; i<12; i++) {
+      for (const other of '0123456789ABCDEFGHJKMNPQRSTVWXYZ') {
+        if (other !== code[i]) assert.equal(order.decodeReceipt(code.slice(0,i)+other+code.slice(i+1)),null);
+      }
+      if (i<11 && code[i]!==code[i+1]) {
+        assert.equal(order.decodeReceipt(code.slice(0,i)+code[i+1]+code[i]+code.slice(i+2)),null);
+      }
+    }
+    for (let check=0; check<100; check++) {
+      const changed = code.slice(0,-2) + String(check).padStart(2,'0');
+      if (changed !== code) assert.equal(order.decodeReceipt(changed),null);
+    }
+  }
+  const code = fixtures[1][2];
+  const completed = finishWith(42,fixtures[1][1]);
+  const third = finishWith(42,['wrong','wrong']);
+  for (const partial of [null,{},order.create(42),third,order.submit(third),{...completed,deck:''}]) {
+    assert.equal(order.encodeReceipt(partial),null);
+    assert.deepEqual(order.compareReceipt(partial,code),{status:'unfinished'});
+  }
+  for (const invalid of [order.encodeChallenge(42),'PR2-000001AN-77','PR1-0000000V-17','PR1-40000000-36',
+    code.toLowerCase(),code+'\n',' '+code,code.replace('1A','1Ａ'),code+code,'x'.repeat(65536),null,42,{},[code]]) {
+    assert.equal(order.decodeReceipt(invalid),null);
+    assert.deepEqual(order.compareReceipt(completed,invalid),{status:'invalid'});
+  }
+  assert.deepEqual(order.compareReceipt(completed,fixtures[0][2]),{status:'different'});
+  console.log('PASS frozen PR1 receipts verify all payload and checksum positions, reject invitations and other deals, and require a completed valid run');
+}
+
 decks();
 paths();
 corrupted();
 webContract();
 challengeCompatibility();
 mistypedChallenges();
+resultPairs();
+receiptContract();

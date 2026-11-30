@@ -270,6 +270,25 @@
 #order-qr-image[hidden] {display:none}
 #order-invite-title {margin:0;font-size:24px}
 #order-invite-error,#order-join-error {color:#812e27}
+
+#order-results {margin:14px 0 20px;padding:14px 0;border-block:1px solid #b7b49b;color:#263728;font:15px/1.55 system-ui,sans-serif}
+#order-results h4 {margin:0;font:600 20px/1.4 "Songti SC",SimSun,serif}
+#order-results p {margin:4px 0 10px}
+#order-results label {display:block;margin:12px 0 4px;font-weight:600}
+.order-receipt-actions {display:flex;align-items:center;gap:6px}
+.order-receipt-actions input {width:0;flex:1;min-width:0;min-height:44px;border:1px solid #81846c;border-radius:3px;background:#fffdf5;color:#263728;padding:7px 9px;font:16px/1.4 ui-monospace,monospace}
+.order-receipt-actions input[readonly] {background:#edeadf}
+.order-receipt-actions button {flex:none}
+#order-receipt-error {color:#812e27}
+#order-results table {width:100%;margin:12px 0 8px;border-collapse:collapse;color:#263728;font-size:15px}
+#order-results caption {padding:8px 0;text-align:left;font-weight:700}
+#order-results th,#order-results td {padding:8px 4px;text-align:left;border-bottom:1px solid #c4c2ab;line-height:1.45}
+#order-results thead,#order-results tfoot {background:#e5e7d8}
+#order-duel-rows th span {display:block;color:#555d49;font-size:12px}
+#order-duel-rows td[data-outcome="independent"] {color:#25482c;font-weight:650}
+#order-duel-rows td[data-outcome="assisted"] {color:#685022}
+#order-duel-rows td[data-outcome="wrong"] {color:#713d31}
+@media(max-width:380px){.order-receipt-actions input{padding-inline:6px;font-size:15px}#order-results th,#order-results td{padding-inline:3px}}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#ede9d9;background:#141e1a">山河远征需要启用 JavaScript 才能游玩；典籍手册的正文仍可直接阅读。</p></noscript>
@@ -432,6 +451,35 @@
     <section id="order-finished" aria-labelledby="order-score" hidden>
       <h3 id="order-score" tabindex="-1"></h3>
       <p id="order-breakdown"></p>
+      <section id="order-results" aria-labelledby="order-results-title">
+        <h4 id="order-results-title">同卷成绩对照</h4>
+        <p>和做完同一卷的朋友交换回执，就能逐题比一比。</p>
+        <label for="order-receipt">你的成绩回执</label>
+        <div class="order-receipt-actions">
+          <input id="order-receipt" type="text" readonly spellcheck="false">
+          <button id="order-receipt-copy" type="button">复制回执</button>
+        </div>
+        <span id="order-receipt-copy-status" role="status"></span>
+        <form id="order-receipt-form">
+          <label for="order-peer-receipt">朋友的成绩回执</label>
+          <div class="order-receipt-actions">
+            <input id="order-peer-receipt" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="粘贴或输入 PR1 回执" aria-describedby="order-receipt-error" required>
+            <button id="order-compare" type="submit" class="canon-primary">对照成绩</button>
+          </div>
+          <p id="order-receipt-error" role="alert" hidden></p>
+        </form>
+        <span id="order-duel-sync" role="status"></span>
+        <div id="order-duel" hidden>
+          <table>
+            <caption tabindex="-1" id="order-duel-title">三题成绩对照</caption>
+            <thead><tr><th scope="col">题目</th><th scope="col">你</th><th scope="col">朋友</th></tr></thead>
+            <tbody id="order-duel-rows"></tbody>
+            <tfoot><tr><th scope="row">共排对</th><td id="order-duel-own"></td><td id="order-duel-peer"></td></tr></tfoot>
+          </table>
+          <button id="order-duel-clear" type="button">撤下对照</button>
+        </div>
+        <p id="order-duel-storage" hidden>浏览器暂时无法更新保存的对照。</p>
+      </section>
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
     </section>
@@ -6669,30 +6717,38 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   // PJ1 identifies the canon-order-v1 deal with the original 36-card bank.
   // The compatibility fixtures pin the deck order, texts and source anchors.
   const challengeDigits = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  function challengeChecksum(seed) {
-    // The seed followed by the two decimal check digits is 1 modulo 97.
-    // All 32-bit seeds multiplied by 100 still fit exactly in a JS Number.
-    return String(98 - (seed * 100) % 97).padStart(2,'0');
+  function checkDigits(value) {
+    // Appending the two decimal digits produces a value congruent to 1 mod 97.
+    // Both PJ1 (32 bits) and PR1 (37 bits) remain exact after scaling by 100.
+    return String(98 - (value * 100) % 97).padStart(2,'0');
   }
-  function encodeChallenge(seed) {
-    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
-    let remaining = seed;
+  function encodeCode(prefix, value, width) {
+    let remaining = value;
     let payload = '';
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < width; i++) {
       payload = challengeDigits[remaining % 32] + payload;
       remaining = Math.floor(remaining / 32);
     }
-    return 'PJ1-' + payload + '-' + challengeChecksum(seed);
+    return prefix + '-' + payload + '-' + checkDigits(value);
   }
-  function decodeChallenge(code) {
-    if (typeof code !== 'string' || code.length !== 14 || !code.startsWith('PJ1-') || code[11] !== '-') return null;
-    let seed = 0;
-    for (const character of code.slice(4,11)) {
+  function decodeCode(code, prefix, width) {
+    const end = prefix.length + 1 + width;
+    if (typeof code !== 'string' || code.length !== end + 3 || !code.startsWith(prefix + '-') || code[end] !== '-') return null;
+    let value = 0;
+    for (const character of code.slice(prefix.length + 1,end)) {
       const digit = challengeDigits.indexOf(character);
       if (digit < 0) return null;
-      seed = seed * 32 + digit;
+      value = value * 32 + digit;
     }
-    return validSeed(seed) && code.slice(12) === challengeChecksum(seed) ? seed : null;
+    return code.slice(end + 1) === checkDigits(value) ? value : null;
+  }
+  function encodeChallenge(seed) {
+    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
+    return encodeCode('PJ1',seed,7);
+  }
+  function decodeChallenge(code) {
+    const seed = decodeCode(code,'PJ1',7);
+    return validSeed(seed) ? seed : null;
   }
   function shuffled(items, random) {
     const copy = items.slice();
@@ -6804,17 +6860,53 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     const hand = rounds(state.seed)[index];
     return snapshot(state.seed,index,hand ? initial(hand) : [],false,state.answers);
   }
+  function roundResult(state,index) {
+    const answer = state.answers[index];
+    if (!isCorrect(state.seed,index,answer.order)) return 'wrong';
+    return answer.hinted ? 'assisted' : 'independent';
+  }
   function summary(state) {
     let independent = 0, assisted = 0;
-    state.answers.forEach((answer,index) => {
-      if (!isCorrect(state.seed,index,answer.order)) return;
-      if (answer.hinted) assisted++;
-      else independent++;
-    });
+    for (let i = 0; i < state.answers.length; i++) {
+      const result = roundResult(state,i);
+      if (result === 'independent') independent++;
+      if (result === 'assisted') assisted++;
+    }
     return {correct:independent+assisted, independent, assisted, attempted:state.answers.length};
   }
+  // PR1 binds a result to the same deal as PJ1. The low five bits encode
+  // three base-three outcomes, first round first. Values 27..31 are reserved.
+  const outcomes = ['wrong','assisted','independent'];
+  function finishedResults(raw) {
+    const state = restore(raw);
+    if (!state || phase(state) !== 'finished') return null;
+    return state.answers.map((_,index) => roundResult(state,index));
+  }
+  function encodeReceipt(state) {
+    const results = finishedResults(state);
+    if (!results) return null;
+    const rank = results.reduce((value,result) => value * 3 + outcomes.indexOf(result),0);
+    return encodeCode('PR1',state.seed * 32 + rank,8);
+  }
+  function decodeReceipt(code) {
+    const value = decodeCode(code,'PR1',8);
+    if (value === null) return null;
+    const seed = Math.floor(value / 32);
+    const rank = value % 32;
+    if (!validSeed(seed) || rank >= 27) return null;
+    const results = [outcomes[Math.floor(rank / 9)], outcomes[Math.floor(rank / 3) % 3], outcomes[rank % 3]];
+    return {seed,results};
+  }
+  function compareReceipt(state,code) {
+    const own = finishedResults(state);
+    if (!own) return {status:'unfinished'};
+    const receipt = decodeReceipt(code);
+    if (!receipt) return {status:'invalid'};
+    if (receipt.seed !== state.seed) return {status:'different'};
+    return {status:'ok',own,peer:receipt.results};
+  }
   const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect,
-    encodeChallenge,decodeChallenge});
+    encodeChallenge,decodeChallenge,encodeReceipt,decodeReceipt,compareReceipt});
   if (node) module.exports = api;
   else globalThis.EarthCanonOrder = api;
 })();
@@ -6837,6 +6929,9 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   let offeredAgainst = null;
   let generation = 0;
   let busy = false;
+  const peerCache = new Map();
+  let displayedPeer = '';
+  const outcomeLabels = {independent:'独立排对', assisted:'借线索排对', wrong:'顺序有误'};
 
   function fresh() {
     let seed = crypto.getRandomValues(new Uint32Array(1))[0];
@@ -6921,6 +7016,69 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     get('clue').textContent=state.hinted
       ? '线索：'+slipName(round,round.hint[0])+'所在章节早于'+slipName(round,round.hint[1])+'。' : '';
   }
+  function readPeer() {
+    const key=slot+':peer';
+    if (!temporary.has(key)) {
+      try {
+        const code=localStorage.getItem(key);
+        peerCache.set(key,code?.length===15 ? code : '');
+      } catch { temporary.add(key); }
+    }
+    return peerCache.get(key) || '';
+  }
+  function writePeer(code) {
+    const key=slot+':peer';
+    peerCache.set(key,code);
+    if (temporary.has(key)) return;
+    try {
+      if (code) localStorage.setItem(key,code);
+      else localStorage.removeItem(key);
+    } catch { temporary.add(key); }
+  }
+  function renderDuel(code) {
+    const data=engine.compareReceipt(state,code);
+    const ok=data.status==='ok';
+    displayedPeer=ok ? code : '';
+    get('duel').hidden=!ok;
+    get('duel-storage').hidden=!temporary.has(slot+':peer');
+    get('duel-rows').replaceChildren();
+    get('compare').textContent=ok?'更新对照':'对照成绩';
+    if (!ok) return;
+    engine.rounds(state.seed).forEach((round,index)=>{
+      const row=document.createElement('tr'), heading=document.createElement('th');
+      const number=document.createElement('span');
+      number.textContent='第 '+(index+1)+' 题';
+      heading.scope='row';
+      heading.append(number,'《'+bookName(round.bookId)+'》');
+      row.append(heading);
+      for (const result of [data.own[index],data.peer[index]]) {
+        const cell=document.createElement('td');
+        cell.dataset.outcome=result;
+        cell.textContent=outcomeLabels[result];
+        row.append(cell);
+      }
+      get('duel-rows').append(row);
+    });
+    for (const side of ['own','peer']) {
+      get('duel-'+side).textContent=data[side].filter(result=>result!=='wrong').length+' / 3 题';
+    }
+  }
+  function clearReceiptForm() {
+    get('receipt-form').reset();
+    get('peer-receipt').removeAttribute('aria-invalid');
+    get('receipt-error').hidden=true;
+  }
+  function resetResults() {
+    displayedPeer='';
+    get('duel-sync').textContent='';
+    clearReceiptForm();
+    get('receipt').value='';
+    get('receipt-copy-status').textContent='';
+    get('duel').hidden=true;
+    get('duel-rows').replaceChildren();
+    get('duel-own').textContent='';
+    get('duel-peer').textContent='';
+  }
   function render(focus) {
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
@@ -6937,6 +7095,8 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     get('edit').hidden=phase!=='arrange';
     get('reveal').hidden=phase!=='reveal';
     if (phase==='finished') {
+      get('receipt').value=engine.encodeReceipt(state);
+      renderDuel(readPeer());
       const summary=engine.summary(state);
       get('score').textContent='三题排对 '+summary.correct+' 题';
       get('breakdown').textContent='独立排对 '+summary.independent+' 题 · 借线索排对 '+summary.assisted+' 题';
@@ -6951,6 +7111,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (focus) get('score').focus();
       return;
     }
+    if (get('receipt').value) resetResults();
     const round=rounds[state.index];
     get('heading').textContent='第 '+(state.index+1)+' / 3 题 · 《'+bookName(round.bookId)+'》';
     if (phase==='arrange') {
@@ -6966,7 +7127,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (focus) get('verdict').focus();
     }
   }
-  function mutate(action,after) {
+  function withCurrent(action) {
     if (!dialog.open || busy || !state) return;
     busy=true;
     const view=generation;
@@ -6979,11 +7140,16 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (JSON.stringify(current)!==expected) {
         state=current; render(true); get('live').textContent='已显示另一标签页的最新进度。'; return;
       }
+      action(current);
+    })).finally(()=>{if (view===generation) busy=false;});
+  }
+  function mutate(action,after) {
+    withCurrent(current=>{
       const next=action(current);
       if (next===current) return;
       save(next); render(!after);
       if (after) after();
-    })).finally(()=>{if (view===generation) busy=false;});
+    });
   }
   function move(button,delta) {
     const id=button.closest('[data-slip]').dataset.slip;
@@ -7009,6 +7175,55 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   get('submit').addEventListener('click',()=>mutate(engine.submit));
   get('next').addEventListener('click',()=>mutate(engine.next));
   get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  function withCurrentPeer(action) {
+    const expected=displayedPeer;
+    withCurrent(current=>{
+      if (engine.phase(current)!=='finished') return;
+      const code=readPeer();
+      const latest=engine.decodeReceipt(code)?.seed===current.seed ? code : '';
+      if (latest!==expected) {
+        renderDuel(latest);
+        get('duel-sync').textContent='另一标签页已更新对照。请核对后再操作。';
+        if (!latest) get('peer-receipt').focus();
+        return;
+      }
+      get('duel-sync').textContent='';
+      action(current);
+    });
+  }
+  get('receipt-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const field=get('peer-receipt');
+    const code=field.value.trim().replace(/[a-z]/g,letter=>letter.toUpperCase());
+    withCurrentPeer(current=>{
+      const comparison=engine.compareReceipt(current,code);
+      if (comparison.status!=='ok') {
+        const error=get('receipt-error');
+        error.textContent=comparison.status==='different'
+          ? '这份回执来自另一卷。请向朋友核对同卷口令。'
+          : '回执无效。请粘贴朋友结算页上的完整 PR1 回执。';
+        error.hidden=false;
+        field.setAttribute('aria-invalid','true');
+        field.focus();
+        return;
+      }
+      writePeer(code);
+      clearReceiptForm();
+      renderDuel(code);
+      get('duel-title').focus();
+    });
+  });
+  get('peer-receipt').addEventListener('input',()=>{
+    get('peer-receipt').removeAttribute('aria-invalid');
+    get('receipt-error').hidden=true;
+  });
+  get('duel-clear').addEventListener('click',()=>withCurrentPeer(()=>{
+    writePeer('');
+    renderDuel('');
+    clearReceiptForm();
+    get('peer-receipt').focus();
+    get('live').textContent='已撤下朋友的成绩。';
+  }));
   function setShare(seed) {
     const code=engine.encodeChallenge(seed);
     if (get('code').value===code) return;
@@ -7041,18 +7256,21 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       get('qr-error').hidden=false;
     }
   });
-  get('copy').addEventListener('click',async()=>{
-    const field=get('share-url').value ? get('share-url') : get('code');
+  async function copyField(field,status) {
     const value=field.value;
+    const view=generation;
+    if (!value) return;
     try {
       await navigator.clipboard.writeText(value);
-      if (state && field.value===value) get('copy-status').textContent='已复制。';
+      if (state && view===generation && field.value===value) status.textContent='已复制。';
     } catch {
-      if (!state || field.value!==value || !dialog.open) return;
+      if (!state || view!==generation || field.value!==value || !dialog.open) return;
       field.focus(); field.select();
-      get('copy-status').textContent='已选中文字，可手动复制。';
+      status.textContent='已选中文字，可手动复制。';
     }
-  });
+  }
+  get('copy').addEventListener('click',()=>copyField(get('share-url').value ? get('share-url') : get('code'),get('copy-status')));
+  get('receipt-copy').addEventListener('click',()=>copyField(get('receipt'),get('receipt-copy-status')));
   function visit(hash) {
     history.replaceState(history.state,'',hash);
     route();
@@ -7087,6 +7305,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   function showInvite(saved) {
+    resetResults();
     state=null;
     offeredAgainst=saved?.seed ?? null;
     get('title').textContent='原典排简';
@@ -7125,6 +7344,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     const view=++generation;
     busy=false;
     state=null;
+    resetResults();
     if (hash!=='#canon-order' && !hash.startsWith(invitePrefix)) {
       if(dialog.open) {dialog.close();get('entry').focus({preventScroll:true});}
       return;
@@ -7154,6 +7374,9 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     });
   }
   window.addEventListener('storage',event=>{
+    if (dialog.open && state && engine.phase(state)==='finished' && (!event.key || event.key===slot+':peer')) {
+      renderDuel(readPeer());
+    }
     if (!dialog.open || busy || temporary.has(slot) || (event.key && event.key!==slot)) return;
     if (slot===challengeKey && inviteSeed===null) return;
     const latest=read();

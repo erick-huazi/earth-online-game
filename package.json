@@ -1,12 +1,13 @@
 {
   "name": "earth-online-game",
-  "version": "2.13.0",
+  "version": "2.14.0",
   "private": true,
   "description": "地球 Online · 山河远征：短局资源策略、同图挑战与完整典籍阅读",
   "scripts": {
     "build": "node work/build.cjs && node work/build-game.cjs",
     "build:game": "node work/build-game.cjs",
-    "test": "node work/qa-earth-game.cjs && node work/qa-expedition-engine.cjs && node work/qa-expedition-browser.cjs && node work/qa-reading-return.cjs && npm run test:search && npm run test:a11y && npm run test:sharing && npm run test:occurrence && npm run test:practice && npm run test:clippings && npm run test:properties && npm run test:compare && npm run test:quote-export && npm run test:history && npm run test:recall && npm run test:daily-canon && npm run test:canon-practice && npm run test:canon-transfer && npm run test:canon-calendar && npm run test:canon-order && npm run test:order-challenge",
+    "test": "node work/qa-earth-game.cjs && node work/qa-expedition-engine.cjs && node work/qa-expedition-browser.cjs && node work/qa-reading-return.cjs && npm run test:search && npm run test:a11y && npm run test:sharing && npm run test:occurrence && npm run test:practice && npm run test:clippings && npm run test:properties && npm run test:compare && npm run test:quote-export && npm run test:history && npm run test:recall && npm run test:daily-canon && npm run test:canon-practice && npm run test:canon-transfer && npm run test:canon-calendar && npm run test:canon-order && npm run test:order-challenge && npm run test:order-results",
+    "test:order-results": "node work/qa-order-results-ui.cjs && node work/qa-order-peer-race.cjs",
     "test:order-challenge": "node work/qa-order-challenge-ui.cjs && node work/qa-order-challenge-qr.cjs",
     "test:canon-order": "node work/qa-canon-order.cjs && node work/qa-canon-order-ui.cjs",
     "test:canon-calendar": "node work/qa-canon-calendar.cjs && node work/qa-canon-calendar-ui.cjs",

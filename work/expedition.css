@@ -263,3 +263,22 @@
 #order-qr-image[hidden] {display:none}
 #order-invite-title {margin:0;font-size:24px}
 #order-invite-error,#order-join-error {color:#812e27}
+
+#order-results {margin:14px 0 20px;padding:14px 0;border-block:1px solid #b7b49b;color:#263728;font:15px/1.55 system-ui,sans-serif}
+#order-results h4 {margin:0;font:600 20px/1.4 "Songti SC",SimSun,serif}
+#order-results p {margin:4px 0 10px}
+#order-results label {display:block;margin:12px 0 4px;font-weight:600}
+.order-receipt-actions {display:flex;align-items:center;gap:6px}
+.order-receipt-actions input {width:0;flex:1;min-width:0;min-height:44px;border:1px solid #81846c;border-radius:3px;background:#fffdf5;color:#263728;padding:7px 9px;font:16px/1.4 ui-monospace,monospace}
+.order-receipt-actions input[readonly] {background:#edeadf}
+.order-receipt-actions button {flex:none}
+#order-receipt-error {color:#812e27}
+#order-results table {width:100%;margin:12px 0 8px;border-collapse:collapse;color:#263728;font-size:15px}
+#order-results caption {padding:8px 0;text-align:left;font-weight:700}
+#order-results th,#order-results td {padding:8px 4px;text-align:left;border-bottom:1px solid #c4c2ab;line-height:1.45}
+#order-results thead,#order-results tfoot {background:#e5e7d8}
+#order-duel-rows th span {display:block;color:#555d49;font-size:12px}
+#order-duel-rows td[data-outcome="independent"] {color:#25482c;font-weight:650}
+#order-duel-rows td[data-outcome="assisted"] {color:#685022}
+#order-duel-rows td[data-outcome="wrong"] {color:#713d31}
+@media(max-width:380px){.order-receipt-actions input{padding-inline:6px;font-size:15px}#order-results th,#order-results td{padding-inline:3px}}

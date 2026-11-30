@@ -20,30 +20,38 @@
   // PJ1 identifies the canon-order-v1 deal with the original 36-card bank.
   // The compatibility fixtures pin the deck order, texts and source anchors.
   const challengeDigits = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  function challengeChecksum(seed) {
-    // The seed followed by the two decimal check digits is 1 modulo 97.
-    // All 32-bit seeds multiplied by 100 still fit exactly in a JS Number.
-    return String(98 - (seed * 100) % 97).padStart(2,'0');
+  function checkDigits(value) {
+    // Appending the two decimal digits produces a value congruent to 1 mod 97.
+    // Both PJ1 (32 bits) and PR1 (37 bits) remain exact after scaling by 100.
+    return String(98 - (value * 100) % 97).padStart(2,'0');
   }
-  function encodeChallenge(seed) {
-    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
-    let remaining = seed;
+  function encodeCode(prefix, value, width) {
+    let remaining = value;
     let payload = '';
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < width; i++) {
       payload = challengeDigits[remaining % 32] + payload;
       remaining = Math.floor(remaining / 32);
     }
-    return 'PJ1-' + payload + '-' + challengeChecksum(seed);
+    return prefix + '-' + payload + '-' + checkDigits(value);
   }
-  function decodeChallenge(code) {
-    if (typeof code !== 'string' || code.length !== 14 || !code.startsWith('PJ1-') || code[11] !== '-') return null;
-    let seed = 0;
-    for (const character of code.slice(4,11)) {
+  function decodeCode(code, prefix, width) {
+    const end = prefix.length + 1 + width;
+    if (typeof code !== 'string' || code.length !== end + 3 || !code.startsWith(prefix + '-') || code[end] !== '-') return null;
+    let value = 0;
+    for (const character of code.slice(prefix.length + 1,end)) {
       const digit = challengeDigits.indexOf(character);
       if (digit < 0) return null;
-      seed = seed * 32 + digit;
+      value = value * 32 + digit;
     }
-    return validSeed(seed) && code.slice(12) === challengeChecksum(seed) ? seed : null;
+    return code.slice(end + 1) === checkDigits(value) ? value : null;
+  }
+  function encodeChallenge(seed) {
+    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
+    return encodeCode('PJ1',seed,7);
+  }
+  function decodeChallenge(code) {
+    const seed = decodeCode(code,'PJ1',7);
+    return validSeed(seed) ? seed : null;
   }
   function shuffled(items, random) {
     const copy = items.slice();
@@ -155,17 +163,53 @@
     const hand = rounds(state.seed)[index];
     return snapshot(state.seed,index,hand ? initial(hand) : [],false,state.answers);
   }
+  function roundResult(state,index) {
+    const answer = state.answers[index];
+    if (!isCorrect(state.seed,index,answer.order)) return 'wrong';
+    return answer.hinted ? 'assisted' : 'independent';
+  }
   function summary(state) {
     let independent = 0, assisted = 0;
-    state.answers.forEach((answer,index) => {
-      if (!isCorrect(state.seed,index,answer.order)) return;
-      if (answer.hinted) assisted++;
-      else independent++;
-    });
+    for (let i = 0; i < state.answers.length; i++) {
+      const result = roundResult(state,i);
+      if (result === 'independent') independent++;
+      if (result === 'assisted') assisted++;
+    }
     return {correct:independent+assisted, independent, assisted, attempted:state.answers.length};
   }
+  // PR1 binds a result to the same deal as PJ1. The low five bits encode
+  // three base-three outcomes, first round first. Values 27..31 are reserved.
+  const outcomes = ['wrong','assisted','independent'];
+  function finishedResults(raw) {
+    const state = restore(raw);
+    if (!state || phase(state) !== 'finished') return null;
+    return state.answers.map((_,index) => roundResult(state,index));
+  }
+  function encodeReceipt(state) {
+    const results = finishedResults(state);
+    if (!results) return null;
+    const rank = results.reduce((value,result) => value * 3 + outcomes.indexOf(result),0);
+    return encodeCode('PR1',state.seed * 32 + rank,8);
+  }
+  function decodeReceipt(code) {
+    const value = decodeCode(code,'PR1',8);
+    if (value === null) return null;
+    const seed = Math.floor(value / 32);
+    const rank = value % 32;
+    if (!validSeed(seed) || rank >= 27) return null;
+    const results = [outcomes[Math.floor(rank / 9)], outcomes[Math.floor(rank / 3) % 3], outcomes[rank % 3]];
+    return {seed,results};
+  }
+  function compareReceipt(state,code) {
+    const own = finishedResults(state);
+    if (!own) return {status:'unfinished'};
+    const receipt = decodeReceipt(code);
+    if (!receipt) return {status:'invalid'};
+    if (receipt.seed !== state.seed) return {status:'different'};
+    return {status:'ok',own,peer:receipt.results};
+  }
   const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect,
-    encodeChallenge,decodeChallenge});
+    encodeChallenge,decodeChallenge,encodeReceipt,decodeReceipt,compareReceipt});
   if (node) module.exports = api;
   else globalThis.EarthCanonOrder = api;
 })();
