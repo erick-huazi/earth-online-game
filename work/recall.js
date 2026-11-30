@@ -17,7 +17,8 @@ function createEarthRecall(panel, adapter, readEntries, matches) {
   for (const [hash, label, key] of [
     ['daily-canon', '参加每日五题', 'dailyCanonLink'],
     ['canon-calendar', '打开辨典日历', 'canonCalendarLink'],
-    ['canon-practice', '复习我的错题', 'canonPracticeLink']
+    ['canon-practice', '复习我的错题', 'canonPracticeLink'],
+    ['canon-order', '玩原典排简', 'canonOrderLink']
   ]) {
     const link = document.createElement('a');
     link.dataset[key] = '';

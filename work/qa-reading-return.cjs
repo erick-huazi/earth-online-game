@@ -83,6 +83,25 @@ async function main() {
       }
     });
 
+    await check(browser, '手册和书页能打开原典排简，馆藏链接保留排简来源', async page => {
+      for (const root of [base,pathToFileURL(output + path.sep).href]) {
+        await page.goto(root+'html/zhuangzi.html?from=canon-order#section-4');
+        assert.equal((await urlOf(page,gameReturn)).href,root+game+'#canon-order');
+        await page.locator(manualReturn).click();
+        assert.equal((await urlOf(page,gameReturn)).hash,'#canon-order');
+        assert.equal((await urlOf(page,'#open-full-book')).searchParams.get('from'),'canon-order');
+        for(const reader of [manual,'html/zhuangzi.html']) {
+          await page.goto(root+reader+'#recall');
+          const opening=page.waitForEvent('popup');
+          await page.getByRole('link',{name:'玩原典排简（新标签页）'}).click();
+          const order=await opening;
+          await order.getByRole('dialog',{name:'原典排简'}).waitFor();
+          assert.equal(new URL(order.url()).hash,'#canon-order');
+          await order.close();
+        }
+      }
+    });
+
     await check(browser, '全书与手册保留错题复习入口，在线和离线都能返回', async page => {
       const offline = pathToFileURL(output + path.sep).href;
       for (const root of [base, offline]) {

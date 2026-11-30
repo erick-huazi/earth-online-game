@@ -736,7 +736,8 @@ function createEarthRecall(panel, adapter, readEntries, matches) {
   for (const [hash, label, key] of [
     ['daily-canon', '参加每日五题', 'dailyCanonLink'],
     ['canon-calendar', '打开辨典日历', 'canonCalendarLink'],
-    ['canon-practice', '复习我的错题', 'canonPracticeLink']
+    ['canon-practice', '复习我的错题', 'canonPracticeLink'],
+    ['canon-order', '玩原典排简', 'canonOrderLink']
   ]) {
     const link = document.createElement('a');
     link.dataset[key] = '';
@@ -1078,7 +1079,7 @@ function createEarthRecall(panel, adapter, readEntries, matches) {
 function createReaderGameNavigation() {
   const params = new URLSearchParams(location.search);
   const from = params.get('from');
-  const mode = ['expedition', 'classic', 'daily-canon', 'canon-practice'].includes(from) ? from : '';
+  const mode = ['expedition', 'classic', 'daily-canon', 'canon-practice', 'canon-order'].includes(from) ? from : '';
   const requestedDay = params.get('day') || '';
   const day = mode === 'daily-canon' && /^\d{4}-\d{2}-\d{2}$/.test(requestedDay) ? requestedDay : '';
   const keptGameTab = Boolean(mode && params.get('gameTab') === 'kept');
@@ -1115,6 +1116,9 @@ function createReaderGameNavigation() {
       gameURL.hash = 'daily-canon';
       link.href = gameURL.href;
       link.textContent = '返回每日辨典';
+    } else if (mode === 'canon-order') {
+      link.hash = 'canon-order';
+      link.textContent = '返回原典排简';
     } else if (mode === 'canon-practice') {
       link.hash = 'canon-practice';
       link.textContent = '返回错题复习';

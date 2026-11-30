@@ -119,16 +119,16 @@
 
 /* The daily quiz reads like a compact leaf from the accompanying books. */
 #canon-entry{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) [hidden]{display:none!important}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) [hidden]{display:none!important}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
 :is(#canon-date,#practice-date),.canon-track{margin:0 0 4px;color:#526147;font-size:13px;letter-spacing:.03em}
-:is(#canon-close,#practice-close,#transfer-close,#calendar-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
-:is(#canon-close,#practice-close,#transfer-close,#calendar-close){font-size:14px;padding:4px 12px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close){font-size:14px;padding:4px 12px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #canon-marks{display:flex;gap:4px}
 #canon-marks i{width:14px;height:5px;background:#c7c9b6}
 #canon-marks .right{background:#41664b}
@@ -139,20 +139,20 @@
 :is(#canon-options,#practice-options){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 :is(#canon-options,#practice-options) button{display:flex;align-items:center;gap:5px;padding:8px;font-size:15px;justify-content:center;font-weight:600;line-height:1.55}
 :is(#canon-options,#practice-options) button span{font-size:12px;color:#5b624e;font-weight:400}
-:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close,#calendar-close):hover{background:#dedfc9;color:#263728}
+:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close):hover{background:#dedfc9;color:#263728}
 :is(#canon-options,#practice-options) button:disabled{opacity:1;background:#eae7da;color:#555c4b;cursor:default}
 :is(#canon-options,#practice-options) button.right{background:#d6e1ce;border:2px solid #486344;color:#243e25}
 :is(#canon-options,#practice-options) button.wrong{background:#eadcd2;border-color:#9b6143;color:#70422f}
 :is(#canon-verdict,#practice-verdict){margin-top:17px;padding-top:12px;border-top:1px solid #bbbba5}
 :is(#canon-feedback,#practice-feedback){margin:0 0 3px;color:#293e29;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary:hover{background:#26422c;color:#fff}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary:hover{background:#26422c;color:#fff}
 :is(#canon-next,#practice-next){margin-top:13px}
 :is(#canon-summary,#practice-summary){margin:2px 0 20px;font:600 clamp(25px,5vw,34px)/1.5 "Songti SC",SimSun,serif;color:#263728}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
 #canon-share-text{box-sizing:border-box;width:100%;padding:8px;background:#fcfaf2;color:#29382a;font-family:inherit;font-size:14px;line-height:1.6}
 #canon-answers{padding-inline-start:1.6rem;margin:0}
 #canon-answers li{margin:.8rem 0 1rem}
@@ -160,7 +160,7 @@
 #canon-answers p,#canon-copy-status,:is(#canon-storage,#practice-storage),#canon-notice{color:#514e3c;font-size:14px;line-height:1.5}
 #canon-answers p{margin:0}
 #canon-copy-status:empty{display:none}
-@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{padding-top:16px}}
+@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-heading{padding-top:16px}}
 
 .canon-result-actions{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
 #practice-entry,#canon-to-practice,#practice-daily{display:inline-flex;align-items:center;min-height:44px}
@@ -222,3 +222,29 @@
 
 #calendar-jump-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:#46563d;font-size:13px}
 #calendar-jump{max-width:100%;padding:6px;min-height:44px;color:#2b4930;background:#faf6ed;border:1px solid #9a9b84;border-radius:3px;font:inherit}
+
+#order-dialog {width:min(620px,calc(100vw - 20px))}
+#order-dialog button {min-height:44px;min-width:44px;border:1px solid #81846c;border-radius:3px;padding:6px 12px;background:#f8f5eb;color:#2d432e;cursor:pointer;font:inherit}
+#order-dialog button.canon-primary {background:#355239;border-color:#355239;color:#fff;font-weight:600}
+#order-dialog button:disabled {opacity:.48;cursor:default}
+#order-heading,#order-score {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
+#order-instructions,#order-pick,#order-breakdown,#order-storage {line-height:1.55;margin:4px 0 14px}
+#order-slips,#order-sources,#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
+#order-slips li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
+#order-dialog blockquote {margin:2px 0 0;font:500 clamp(16px,3vw,20px)/1.55 "Songti SC",SimSun,serif;color:#2a382a}
+.order-slip-label {font:600 13px/1.5 system-ui;color:#625132}
+.order-controls {display:flex;gap:3px}
+#order-slips button {padding:4px;font:600 19px/1 system-ui}
+#order-slips button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
+#order-clue {padding:8px 10px;border-inline-start:3px solid #977c45;background:#ece5d3;color:#50401f;margin:8px 0}
+#order-dialog #order-submit,#order-dialog #order-next {margin-top:12px}
+#order-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
+#order-reveal h4,#order-recap h4 {margin:14px 0 6px}
+#order-sources li,#order-recap li {border-top:1px solid #c6c5ad;padding:8px 0}
+#order-dialog .order-source {display:inline-block;min-height:44px;align-content:center}
+#order-recap p {margin:0}
+.order-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}#order-slips li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
+
+.order-key-help{display:block;font-size:13px;color:#515744}
+@media (pointer:coarse){.order-key-help{display:none}}

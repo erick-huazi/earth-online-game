@@ -126,16 +126,16 @@
 
 /* The daily quiz reads like a compact leaf from the accompanying books. */
 #canon-entry{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) [hidden]{display:none!important}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog){width:min(590px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;background:#f2eddf;color:#28382a;overscroll-behavior:contain}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) [hidden]{display:none!important}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) :focus-visible{outline:3px solid #745724;outline-offset:3px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px clamp(18px,5vw,34px) 16px;border-bottom:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) h2{margin:0;font:600 clamp(27px,5vw,38px)/1.25 "Songti SC",SimSun,serif;color:#273729}
 :is(#canon-date,#practice-date),.canon-track{margin:0 0 4px;color:#526147;font-size:13px;letter-spacing:.03em}
-:is(#canon-close,#practice-close,#transfer-close,#calendar-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
-:is(#canon-close,#practice-close,#transfer-close,#calendar-close){font-size:14px;padding:4px 12px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close),:is(#canon-options,#practice-options) button,:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary{min-height:44px;border:1px solid #81896f;border-radius:3px;background:#f7f3e8;color:#29382a}
+:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close){font-size:14px;padding:4px 12px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-body{padding:18px clamp(18px,5vw,34px) 24px}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-track{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #canon-marks{display:flex;gap:4px}
 #canon-marks i{width:14px;height:5px;background:#c7c9b6}
 #canon-marks .right{background:#41664b}
@@ -146,20 +146,20 @@
 :is(#canon-options,#practice-options){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 :is(#canon-options,#practice-options) button{display:flex;align-items:center;gap:5px;padding:8px;font-size:15px;justify-content:center;font-weight:600;line-height:1.55}
 :is(#canon-options,#practice-options) button span{font-size:12px;color:#5b624e;font-weight:400}
-:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close,#calendar-close):hover{background:#dedfc9;color:#263728}
+:is(#canon-options,#practice-options) button:hover:not(:disabled),:is(#canon-close,#practice-close,#transfer-close,#calendar-close,#order-close):hover{background:#dedfc9;color:#263728}
 :is(#canon-options,#practice-options) button:disabled{opacity:1;background:#eae7da;color:#555c4b;cursor:default}
 :is(#canon-options,#practice-options) button.right{background:#d6e1ce;border:2px solid #486344;color:#243e25}
 :is(#canon-options,#practice-options) button.wrong{background:#eadcd2;border-color:#9b6143;color:#70422f}
 :is(#canon-verdict,#practice-verdict){margin-top:17px;padding-top:12px;border-top:1px solid #bbbba5}
 :is(#canon-feedback,#practice-feedback){margin:0 0 3px;color:#293e29;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-primary:hover{background:#26422c;color:#fff}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) a{color:#3b5435;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-link-action{display:inline-block;white-space:nowrap}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary{display:block;padding:8px 18px;background:#355239;color:#fff;border-color:#355239;font-weight:600}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-primary:hover{background:#26422c;color:#fff}
 :is(#canon-next,#practice-next){margin-top:13px}
 :is(#canon-summary,#practice-summary){margin:2px 0 20px;font:600 clamp(25px,5vw,34px)/1.5 "Songti SC",SimSun,serif;color:#263728}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
-:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) details{margin-top:14px;border-top:1px solid #bbbba5}
+:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) summary{min-height:44px;padding:11px 2px;cursor:pointer;font-weight:600;color:#354532}
 #canon-share-text{box-sizing:border-box;width:100%;padding:8px;background:#fcfaf2;color:#29382a;font-family:inherit;font-size:14px;line-height:1.6}
 #canon-answers{padding-inline-start:1.6rem;margin:0}
 #canon-answers li{margin:.8rem 0 1rem}
@@ -167,7 +167,7 @@
 #canon-answers p,#canon-copy-status,:is(#canon-storage,#practice-storage),#canon-notice{color:#514e3c;font-size:14px;line-height:1.5}
 #canon-answers p{margin:0}
 #canon-copy-status:empty{display:none}
-@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog) .canon-heading{padding-top:16px}}
+@media(max-width:450px){:is(#canon-options,#practice-options){grid-template-columns:1fr}:is(#canon-options,#practice-options) button{justify-content:flex-start;padding-inline:14px;gap:10px}:is(#canon-dialog,#practice-dialog,#transfer-dialog,#calendar-dialog,#order-dialog) .canon-heading{padding-top:16px}}
 
 .canon-result-actions{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
 #practice-entry,#canon-to-practice,#practice-daily{display:inline-flex;align-items:center;min-height:44px}
@@ -229,6 +229,32 @@
 
 #calendar-jump-label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:#46563d;font-size:13px}
 #calendar-jump{max-width:100%;padding:6px;min-height:44px;color:#2b4930;background:#faf6ed;border:1px solid #9a9b84;border-radius:3px;font:inherit}
+
+#order-dialog {width:min(620px,calc(100vw - 20px))}
+#order-dialog button {min-height:44px;min-width:44px;border:1px solid #81846c;border-radius:3px;padding:6px 12px;background:#f8f5eb;color:#2d432e;cursor:pointer;font:inherit}
+#order-dialog button.canon-primary {background:#355239;border-color:#355239;color:#fff;font-weight:600}
+#order-dialog button:disabled {opacity:.48;cursor:default}
+#order-heading,#order-score {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
+#order-instructions,#order-pick,#order-breakdown,#order-storage {line-height:1.55;margin:4px 0 14px}
+#order-slips,#order-sources,#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
+#order-slips li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
+#order-dialog blockquote {margin:2px 0 0;font:500 clamp(16px,3vw,20px)/1.55 "Songti SC",SimSun,serif;color:#2a382a}
+.order-slip-label {font:600 13px/1.5 system-ui;color:#625132}
+.order-controls {display:flex;gap:3px}
+#order-slips button {padding:4px;font:600 19px/1 system-ui}
+#order-slips button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
+#order-clue {padding:8px 10px;border-inline-start:3px solid #977c45;background:#ece5d3;color:#50401f;margin:8px 0}
+#order-dialog #order-submit,#order-dialog #order-next {margin-top:12px}
+#order-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
+#order-reveal h4,#order-recap h4 {margin:14px 0 6px}
+#order-sources li,#order-recap li {border-top:1px solid #c6c5ad;padding:8px 0}
+#order-dialog .order-source {display:inline-block;min-height:44px;align-content:center}
+#order-recap p {margin:0}
+.order-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}#order-slips li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
+
+.order-key-help{display:block;font-size:13px;color:#515744}
+@media (pointer:coarse){.order-key-help{display:none}}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#ede9d9;background:#141e1a">山河远征需要启用 JavaScript 才能游玩；典籍手册的正文仍可直接阅读。</p></noscript>
@@ -236,7 +262,7 @@
 <header class="topbar"><a class="brand" href="#top"><span class="brand-seal">地</span><span>地球 <b>ONLINE</b><small>山河远征 · 单人策略游戏</small></span></a><nav aria-label="游戏导航"><a href="#expedition">山河远征</a><a href="earth-online-manual.html?from=expedition#library">典籍书库 ↗</a><a href="#camp">我的营地</a></nav><span class="local-badge"><i></i> 离线可玩</span></header>
 <main id="top">
 <section class="exp-hero" aria-labelledby="game-heading">
- <div class="exp-hero-copy"><p class="overline">EARTH ONLINE / 山河远征 · 第二季</p><h1 id="game-heading">入世一场。<br><em>这次，你能走多远？</em></h1><p class="exp-lead">一袋行粮，三枚书印，十二站未知山河。<br>没有标准答案。你的取舍，决定这次的归途。</p><div class="exp-hero-actions"><button id="exp-resume" class="primary" hidden>继续上次远征</button><button id="exp-daily-start" class="primary">挑战今日山河 <span>↗</span></button><button id="exp-free-start" class="outline">自由远征</button><a id="canon-entry" href="#daily-canon" class="outline" aria-haspopup="dialog">每日辨典 · 五题</a></div><p class="exp-meta">约 3–5 分钟一局 · 离线可玩 · 自动续局</p><button id="start-game" class="quiet exp-classic-entry">进入经典剧情 · 33 场故事 →</button><a id="practice-entry" class="quiet exp-recall-link" href="#canon-practice" aria-haspopup="dialog">错题复习 →</a><a class="quiet exp-recall-link" href="earth-online-manual.html?from=expedition#recall">用我的摘录辨典 →</a><span id="journey-caption" class="exp-hidden-caption">原旅程存档保留</span></div>
+ <div class="exp-hero-copy"><p class="overline">EARTH ONLINE / 山河远征 · 第二季</p><h1 id="game-heading">入世一场。<br><em>这次，你能走多远？</em></h1><p class="exp-lead">一袋行粮，三枚书印，十二站未知山河。<br>没有标准答案。你的取舍，决定这次的归途。</p><div class="exp-hero-actions"><button id="exp-resume" class="primary" hidden>继续上次远征</button><button id="exp-daily-start" class="primary">挑战今日山河 <span>↗</span></button><button id="exp-free-start" class="outline">自由远征</button><a id="canon-entry" href="#daily-canon" class="outline" aria-haspopup="dialog">每日辨典 · 五题</a><a id="order-entry" href="#canon-order" class="outline" aria-haspopup="dialog">原典排简 · 三题</a></div><p class="exp-meta">约 3–5 分钟一局 · 离线可玩 · 自动续局</p><button id="start-game" class="quiet exp-classic-entry">进入经典剧情 · 33 场故事 →</button><a id="practice-entry" class="quiet exp-recall-link" href="#canon-practice" aria-haspopup="dialog">错题复习 →</a><a class="quiet exp-recall-link" href="earth-online-manual.html?from=expedition#recall">用我的摘录辨典 →</a><span id="journey-caption" class="exp-hidden-caption">原旅程存档保留</span></div>
  <div class="exp-hero-art" aria-hidden="true"><div class="exp-orbit orbit-one"></div><div class="exp-orbit orbit-two"></div><div class="exp-orbit orbit-three"></div><span class="exp-orbit-label">十二站山河 / 一次自己的选择</span><div class="exp-mountain m-back"></div><div class="exp-mountain m-front"></div><span class="exp-sun"></span><div class="exp-art-card card-a"><small>若水 · 从容</small><b>水</b><span>取舍之间<br>另有一条路</span></div><div class="exp-art-card card-b"><small>知行 · 行动</small><b>行</b><span>带着答案<br>去下一站</span></div><div class="exp-art-tag"><i></i> 同一开局，千种归途</div></div>
 </section>
 <section id="expedition" class="exp-section" aria-labelledby="exp-heading" tabindex="-1">
@@ -251,7 +277,7 @@
    <div id="exp-play" hidden><div class="exp-board-top"><span id="exp-run-name"></span><div class="exp-toolbar"><button id="exp-export" class="exp-small-button">导出续局</button><button id="exp-new" class="exp-small-button">另开一局</button></div></div><div id="exp-track" class="exp-track" aria-label="远征进度"></div><div id="exp-resources" class="exp-resources" aria-label="当前资源"></div><div id="exp-relic-strip" class="exp-relic-strip" aria-label="已得书印"></div><div id="exp-stage"></div></div>
    <div class="exp-board-foot"><span>资源归零则归营 · 走完十二站结算</span><button id="exp-rules-open" class="exp-small-button">玩法与计分</button></div>
   </div>
-  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.11.html" class="exp-report-link">这次升级，融合了什么？ ↗</a></aside>
+  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.12.html" class="exp-report-link">这次升级，融合了什么？ ↗</a></aside>
  </div>
  <p id="exp-status" class="exp-status" role="status" aria-live="polite"></p>
 </section>
@@ -358,6 +384,37 @@
     <div class="calendar-actions"><button id="calendar-today" type="button">回到今天</button><button id="calendar-resume" type="button" hidden></button></div>
     <label id="calendar-jump-label" hidden>跳到有记录的月份<select id="calendar-jump"><option value="">选择月份</option></select></label>
     <p id="calendar-notice" hidden></p>
+  </div>
+</dialog>
+
+<dialog id="order-dialog" aria-labelledby="order-title">
+  <header class="canon-heading"><h2 id="order-title">原典排简</h2><button type="button" id="order-close" aria-label="关闭原典排简">关闭</button></header>
+  <div class="canon-body">
+    <p id="order-storage" role="status" hidden>浏览器无法保存进度，本局暂存在当前页。</p>
+    <section id="order-turn" aria-labelledby="order-heading">
+      <h3 id="order-heading" tabindex="-1"></h3>
+      <div id="order-edit">
+        <p id="order-instructions">按本馆版本的章节先后，将三段原句从上到下排列。<span class="order-key-help">聚焦箭头后，可按 Alt + ↑ / ↓ 移位。</span></p>
+        <ol id="order-slips" aria-label="你的排列"></ol>
+        <button id="order-hint" type="button" aria-controls="order-clue">看一条线索</button>
+        <p id="order-clue" tabindex="-1" hidden></p>
+        <button id="order-submit" type="button" class="canon-primary">确认顺序</button>
+      </div>
+      <div id="order-reveal" hidden>
+        <p id="order-verdict" tabindex="-1"></p>
+        <p id="order-pick"></p>
+        <h4>馆藏章节顺序</h4>
+        <ol id="order-sources"></ol>
+        <button id="order-next" type="button" class="canon-primary">下一题</button>
+      </div>
+    </section>
+    <section id="order-finished" aria-labelledby="order-score" hidden>
+      <h3 id="order-score" tabindex="-1"></h3>
+      <p id="order-breakdown"></p>
+      <button id="order-again" type="button" class="canon-primary">再开一局</button>
+      <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
+    </section>
+    <p id="order-live" class="order-sr" aria-live="polite" aria-atomic="true"></p>
   </div>
 </dialog>
 
@@ -4104,7 +4161,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
  renderWorld();
  const destination = location.hash;
  const resumeClassic = destination === '#classic-story' ||
-   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer', '#canon-calendar'].includes(destination) && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
+   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer', '#canon-calendar', '#canon-order'].includes(destination) && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
  if (state.current && resumeClassic) showQuest();
 })();
 </script><script>/* Local same-start records and the station review for completed expeditions. */
@@ -6539,6 +6596,355 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   }
   window.addEventListener('popstate',route);
   window.addEventListener('hashchange',route);
+  route();
+})();
+
+// A seed fixes the three hands, their starting positions and the optional clues.
+(() => {
+  'use strict';
+  const node = typeof module === 'object' && module.exports;
+  const bank = node ? require('./daily-canon-bank.js') : globalThis.EarthDailyCanonBank;
+  const seedrandom = node ? require('./vendor/seedrandom-3.0.5.min.js') : Math.seedrandom;
+  const rules = 'canon-order-v1';
+  const storageKey = 'earth-online-' + rules;
+  const books = ['yijing', 'daodejing', 'zhuangzi'];
+  const pools = books.map(book => bank.filter(card => card.bookId === book));
+  // Sampling these five permutations directly gives each incorrect starting
+  // order equal probability without having to retry an already sorted hand.
+  const starts = [[0,2,1], [1,0,2], [1,2,0], [2,0,1], [2,1,0]];
+  const pairs = [[0,1], [0,2], [1,2]];
+  let lastDeck;
+
+  function validSeed(seed) {
+    return Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
+  }
+  function shuffled(items, random) {
+    const copy = items.slice();
+    for (let end = copy.length - 1; end > 0; end--) {
+      const other = Math.floor(random() * (end + 1));
+      [copy[end], copy[other]] = [copy[other], copy[end]];
+    }
+    return copy;
+  }
+  function getDeck(seed) {
+    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
+    if (lastDeck?.seed === seed) return lastDeck;
+    const random = new seedrandom(rules + '|' + seed);
+    const hands = pools.map(pool => {
+      const chosen = [];
+      for (const card of shuffled(pool, random)) {
+        if (!chosen.some(previous => previous.section === card.section)) chosen.push(card);
+        if (chosen.length === 3) break;
+      }
+      if (chosen.length !== 3) throw new Error('Expected at least three distinct chapters per book');
+      chosen.sort((a,b) => a.section - b.section);
+      const start = starts[Math.floor(random() * starts.length)];
+      const pair = pairs[Math.floor(random() * pairs.length)];
+      return Object.freeze({
+        bookId:chosen[0].bookId,
+        cards:Object.freeze(start.map(i => chosen[i])),
+        solution:Object.freeze(chosen.map(card => card.id)),
+        hint:Object.freeze(pair.map(i => chosen[i].id))
+      });
+    });
+    const rounds = Object.freeze(shuffled(hands,random));
+    // The human-readable signature ties saves to card identity, chapter
+    // order, initial positions and the precise clue the player could see.
+    const signature = JSON.stringify(rounds.map(hand => [
+      hand.cards.map(card => [card.id,card.section]), hand.hint
+    ]));
+    lastDeck = {seed,rounds,signature};
+    return lastDeck;
+  }
+  function rounds(seed) {
+    return getDeck(seed).rounds;
+  }
+  function initial(hand) {
+    return hand.cards.map(card => card.id);
+  }
+  function snapshot(seed, index, order, hinted, answers) {
+    return Object.freeze({rules,seed,deck:getDeck(seed).signature,index,
+      order:Object.freeze(order),hinted,answers:Object.freeze(answers)});
+  }
+  function create(seed) {
+    return snapshot(seed,0,initial(rounds(seed)[0]),false,[]);
+  }
+  function validOrder(order, hand) {
+    return Array.isArray(order) && order.length === 3 && hand.solution.every(id => order.includes(id));
+  }
+  function same(a,b) {
+    return a.length === b.length && a.every((id,i) => id === b[i]);
+  }
+  function isCorrect(seed, index, order) {
+    if (!validSeed(seed) || !Number.isInteger(index) || index < 0 || index >= books.length) return false;
+    return Array.isArray(order) && same(rounds(seed)[index].solution,order);
+  }
+  function submission(order, hinted) {
+    return Object.freeze({order:Object.freeze(order.slice()),hinted});
+  }
+  function restore(raw) {
+    if (!raw || raw.rules !== rules || !validSeed(raw.seed) || typeof raw.hinted !== 'boolean') return null;
+    const {seed,index,order,hinted,answers} = raw;
+    const deck = getDeck(seed);
+    if (raw.deck !== deck.signature || !Number.isInteger(index) || index < 0 || index > books.length ||
+        !Array.isArray(answers) || answers.length < index || answers.length > Math.min(index+1,books.length)) return null;
+    const clean = [];
+    for (let i=0; i<answers.length; i++) {
+      const answer = answers[i];
+      if (!answer || typeof answer.hinted !== 'boolean' || !validOrder(answer.order,deck.rounds[i])) return null;
+      clean.push(submission(answer.order,answer.hinted));
+    }
+    if (index === books.length) {
+      if (!Array.isArray(order) || order.length || hinted) return null;
+    } else if (!validOrder(order,deck.rounds[index])) return null;
+    if (clean[index] && (hinted !== clean[index].hinted || !same(order,clean[index].order))) return null;
+    return snapshot(seed,index,order.slice(),hinted,clean);
+  }
+  function phase(state) {
+    if (state.index === books.length) return 'finished';
+    return state.answers.length > state.index ? 'reveal' : 'arrange';
+  }
+  function move(state, cardId, delta) {
+    if (phase(state) !== 'arrange' || (delta !== -1 && delta !== 1)) return state;
+    const from = state.order.indexOf(cardId);
+    const to = from + delta;
+    if (from < 0 || to < 0 || to >= state.order.length) return state;
+    const order = state.order.slice();
+    [order[from], order[to]] = [order[to], order[from]];
+    return snapshot(state.seed,state.index,order,state.hinted,state.answers);
+  }
+  function useHint(state) {
+    return phase(state) === 'arrange' && !state.hinted
+      ? snapshot(state.seed,state.index,state.order,true,state.answers) : state;
+  }
+  function submit(state) {
+    if (phase(state) !== 'arrange') return state;
+    return snapshot(state.seed,state.index,state.order,state.hinted,
+      state.answers.concat(submission(state.order,state.hinted)));
+  }
+  function next(state) {
+    if (phase(state) !== 'reveal') return state;
+    const index = state.index + 1;
+    const hand = rounds(state.seed)[index];
+    return snapshot(state.seed,index,hand ? initial(hand) : [],false,state.answers);
+  }
+  function summary(state) {
+    let independent = 0, assisted = 0;
+    state.answers.forEach((answer,index) => {
+      if (!isCorrect(state.seed,index,answer.order)) return;
+      if (answer.hinted) assisted++;
+      else independent++;
+    });
+    return {correct:independent+assisted, independent, assisted, attempted:state.answers.length};
+  }
+  const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect});
+  if (node) module.exports = api;
+  else globalThis.EarthCanonOrder = api;
+})();
+
+(() => {
+  'use strict';
+  const engine = window.EarthCanonOrder;
+  const get = name => document.getElementById('order-' + name);
+  const dialog = get('dialog');
+  const names = ['甲简','乙简','丙简'];
+  const bookName = id => window.EarthDailyCanon.books[id];
+  let state = null;
+  let memoryOnly = false;
+  let busy = false;
+
+  function fresh() {
+    let seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    if (seed === state?.seed) seed = (seed + 1) >>> 0;
+    return engine.create(seed);
+  }
+  function read() {
+    if (memoryOnly) return state;
+    try {
+      const raw = localStorage.getItem(engine.storageKey);
+      return raw ? engine.restore(JSON.parse(raw)) : null;
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) memoryOnly = true;
+      return null;
+    }
+  }
+  function save(next) {
+    state = next;
+    if (!memoryOnly) {
+      try { localStorage.setItem(engine.storageKey, JSON.stringify(next)); }
+      catch { memoryOnly = true; }
+    }
+  }
+  function locked(action) {
+    if (!navigator.locks || memoryOnly) return action();
+    let entered = false;
+    return navigator.locks.request(engine.storageKey, () => { entered = true; action(); }).catch(error => {
+      if (entered || error.name !== 'SecurityError') throw error;
+      action();
+    });
+  }
+  function slipName(round, id) { return names[round.cards.findIndex(card => card.id === id)]; }
+  function sequence(round, ids) { return ids.map(id => slipName(round,id)).join(' → '); }
+  function byId(round,id) { return round.cards.find(card => card.id === id); }
+  function answerSummary(item, index, round) {
+    const result = engine.isCorrect(state.seed, index, item.order)
+      ? (item.hinted ? '借线索排对' : '独立排对') : '顺序有误';
+    return result + '。你的排列：' + sequence(round,item.order) + '。';
+  }
+  function sourceRows(round) {
+    return round.solution.map((id,i) => {
+      const card=byId(round,id), li=document.createElement('li');
+      const label=document.createElement('span');
+      label.className='order-slip-label';
+      label.textContent=(i+1)+' · '+slipName(round,id);
+      const quote=document.createElement('blockquote'); quote.textContent=card.text;
+      const link=document.createElement('a');
+      link.className='order-source';
+      window.EarthDailyCanonPage.sourceLink(card,link,'canon-order');
+      li.append(label,quote,link);
+      return li;
+    });
+  }
+  function arrange(round) {
+    const rows=state.order.map((id,index) => {
+      const card=byId(round,id), name=slipName(round,id);
+      const li=document.createElement('li'); li.dataset.slip=id;
+      const text=document.createElement('div'), label=document.createElement('span');
+      label.className='order-slip-label'; label.textContent=(index+1)+' · '+name;
+      const quote=document.createElement('blockquote'); quote.textContent=card.prompt;
+      text.append(label,quote);
+      const controls=document.createElement('div'); controls.className='order-controls';
+      for (const [direction,delta,word] of [['up',-1,'上移'],['down',1,'下移']]) {
+        const button=document.createElement('button'); button.type='button';
+        button.dataset.move=direction; button.textContent=delta===1?'↓':'↑';
+        button.setAttribute('aria-label',word+name+'，当前第 '+(index+1)+' 位');
+        button.setAttribute('aria-keyshortcuts','Alt+ArrowUp Alt+ArrowDown');
+        button.title=word+name+'（Alt + ↑ / ↓）';
+        button.disabled=index+delta<0 || index+delta>=state.order.length;
+        controls.append(button);
+      }
+      li.append(text,controls);
+      return li;
+    });
+    get('slips').replaceChildren(...rows);
+    get('hint').hidden=state.hinted;
+    get('clue').hidden=!state.hinted;
+    get('clue').textContent=state.hinted
+      ? '线索：'+slipName(round,round.hint[0])+'所在章节早于'+slipName(round,round.hint[1])+'。' : '';
+  }
+  function render(focus) {
+    const phase=engine.phase(state);
+    const rounds=engine.rounds(state.seed);
+    get('storage').hidden=!memoryOnly;
+    get('turn').hidden=phase==='finished';
+    get('finished').hidden=phase!=='finished';
+    get('edit').hidden=phase!=='arrange';
+    get('reveal').hidden=phase!=='reveal';
+    if (phase==='finished') {
+      const summary=engine.summary(state);
+      get('score').textContent='三题排对 '+summary.correct+' 题';
+      get('breakdown').textContent='独立排对 '+summary.independent+' 题 · 借线索排对 '+summary.assisted+' 题';
+      const groups=rounds.map((round,index)=>{
+        const section=document.createElement('section'), heading=document.createElement('h4');
+        heading.textContent='第 '+(index+1)+' 题 · 《'+bookName(round.bookId)+'》';
+        const result=document.createElement('p'); result.textContent=answerSummary(state.answers[index],index,round);
+        const list=document.createElement('ol'); list.setAttribute('aria-label','馆藏章节顺序');
+        list.append(...sourceRows(round)); section.append(heading,result,list); return section;
+      });
+      get('recap').replaceChildren(...groups);
+      if (focus) get('score').focus();
+      return;
+    }
+    const round=rounds[state.index];
+    get('heading').textContent='第 '+(state.index+1)+' / 3 题 · 《'+bookName(round.bookId)+'》';
+    if (phase==='arrange') {
+      arrange(round);
+      if (focus) get('heading').focus();
+    } else {
+      const item=state.answers[state.index];
+      get('verdict').textContent=engine.isCorrect(state.seed,state.index,item.order)
+        ? (item.hinted?'借线索排对了。':'独立排对了。') : '顺序有误。';
+      get('pick').textContent='你的排列：'+sequence(round,item.order)+'。';
+      get('sources').replaceChildren(...sourceRows(round));
+      get('next').textContent=state.index===rounds.length-1?'查看成绩':'下一题';
+      if (focus) get('verdict').focus();
+    }
+  }
+  function mutate(action,after) {
+    if (!dialog.open || busy || !state) return;
+    busy=true;
+    const expected=JSON.stringify(state);
+    Promise.resolve(locked(()=>{
+      if (!dialog.open) return;
+      const current=read() || state;
+      if (JSON.stringify(current)!==expected) {
+        state=current; render(true); get('live').textContent='已显示另一标签页的最新进度。'; return;
+      }
+      const next=action(current);
+      if (next===current) return;
+      save(next); render(!after);
+      if (after) after();
+    })).finally(()=>{busy=false;});
+  }
+  function move(button,delta) {
+    const id=button.closest('[data-slip]').dataset.slip;
+    mutate(s=>engine.move(s,id,delta),()=>{
+      const row=Array.from(get('slips').children).find(item=>item.dataset.slip===id);
+      const candidate=row.querySelector('[data-move="'+button.dataset.move+'"]');
+      (candidate.disabled?row.querySelector('button:enabled'):candidate).focus();
+      get('live').textContent=slipName(engine.rounds(state.seed)[state.index],id)+'已移至第 '+(state.order.indexOf(id)+1)+' 位。';
+    });
+  }
+  get('slips').addEventListener('click',event=>{
+    const button=event.target.closest('[data-move]');
+    if (button && !button.disabled) move(button,button.dataset.move==='up'?-1:1);
+  });
+  get('slips').addEventListener('keydown',event=>{
+    const button=event.target.closest('[data-move]');
+    if (!button || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+        !['ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    move(button,event.key==='ArrowUp'?-1:1);
+  });
+  get('hint').addEventListener('click',()=>mutate(engine.useHint,()=>get('clue').focus()));
+  get('submit').addEventListener('click',()=>mutate(engine.submit));
+  get('next').addEventListener('click',()=>mutate(engine.next));
+  get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  get('entry').addEventListener('click',e=>{
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); history.pushState({fromOrderEntry:true},'','#canon-order'); route();
+  });
+  function close() {
+    if (history.state?.fromOrderEntry) history.back();
+    else location.replace('#expedition');
+  }
+  get('close').addEventListener('click',close);
+  dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  function route() {
+    if (location.hash!=='#canon-order') {
+      if(dialog.open) {dialog.close();get('entry').focus({preventScroll:true});}
+      return;
+    }
+    if (dialog.open) return;
+    dialog.showModal();
+    get('review').open=false;
+    locked(()=>{
+      if (!dialog.open) return;
+      const saved=read();
+      if (saved) state=saved;
+      else save(memoryOnly && state ? state : fresh());
+      render(true);
+    });
+  }
+  window.addEventListener('storage',event=>{
+    if (!dialog.open || busy || memoryOnly || (event.key && event.key!==engine.storageKey)) return;
+    const latest=read();
+    if (latest && JSON.stringify(state)!==JSON.stringify(latest)) {
+      state=latest; render(true); get('live').textContent='已显示另一标签页的最新进度。';
+    }
+  });
+  window.addEventListener('hashchange',route);
+  window.addEventListener('popstate',route);
   route();
 })();
 </script></body></html>
