@@ -26,27 +26,10 @@ jobs:
         run: git diff --exit-code -- outputs/
       - name: 安装固定版本的验收依赖
         run: npm ci
-      - name: 验证检索与游戏的无障碍交互
+      - name: 全量规则与浏览器验收
         env:
           PLAYWRIGHT_CHANNEL: chrome
-        run: |
-          npm run test:search
-          npm run test:a11y
-          npm run test:sharing
-          npm run test:occurrence
-          node work/qa-reading-return.cjs
-          npm run test:properties
-          npm run test:practice
-          npm run test:clippings
-          npm run test:compare
-          npm run test:quote-export
-          npm run test:history
-          npm run test:recall
-          npm run test:daily-canon
-          npm run test:canon-practice
-          npm run test:canon-transfer
-          npm run test:canon-calendar
-          npm run test:canon-order
+        run: npm test
       - name: 核对离线包可重复生成
         run: |
           python3 work/package-library.py
