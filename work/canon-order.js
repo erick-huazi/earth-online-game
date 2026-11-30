@@ -17,6 +17,34 @@
   function validSeed(seed) {
     return Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
   }
+  // PJ1 identifies the canon-order-v1 deal with the original 36-card bank.
+  // The compatibility fixtures pin the deck order, texts and source anchors.
+  const challengeDigits = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function challengeChecksum(seed) {
+    // The seed followed by the two decimal check digits is 1 modulo 97.
+    // All 32-bit seeds multiplied by 100 still fit exactly in a JS Number.
+    return String(98 - (seed * 100) % 97).padStart(2,'0');
+  }
+  function encodeChallenge(seed) {
+    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
+    let remaining = seed;
+    let payload = '';
+    for (let i = 0; i < 7; i++) {
+      payload = challengeDigits[remaining % 32] + payload;
+      remaining = Math.floor(remaining / 32);
+    }
+    return 'PJ1-' + payload + '-' + challengeChecksum(seed);
+  }
+  function decodeChallenge(code) {
+    if (typeof code !== 'string' || code.length !== 14 || !code.startsWith('PJ1-') || code[11] !== '-') return null;
+    let seed = 0;
+    for (const character of code.slice(4,11)) {
+      const digit = challengeDigits.indexOf(character);
+      if (digit < 0) return null;
+      seed = seed * 32 + digit;
+    }
+    return validSeed(seed) && code.slice(12) === challengeChecksum(seed) ? seed : null;
+  }
   function shuffled(items, random) {
     const copy = items.slice();
     for (let end = copy.length - 1; end > 0; end--) {
@@ -136,7 +164,8 @@
     });
     return {correct:independent+assisted, independent, assisted, attempted:state.answers.length};
   }
-  const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect});
+  const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect,
+    encodeChallenge,decodeChallenge});
   if (node) module.exports = api;
   else globalThis.EarthCanonOrder = api;
 })();

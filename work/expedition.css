@@ -248,3 +248,18 @@
 
 .order-key-help{display:block;font-size:13px;color:#515744}
 @media (pointer:coarse){.order-key-help{display:none}}
+#order-sharing,#order-qr,#order-review {font-size:15px;line-height:1.6;color:#354532}
+#order-sharing {margin-top:18px;border-top:1px solid #b7b49b}
+#order-sharing label {display:block;font-weight:600;margin:10px 0 4px}
+#order-sharing input {min-height:44px;width:100%;min-width:0;padding:7px 10px;border:1px solid #81846c;border-radius:3px;background:#fffdf5;color:#263728;font:inherit}
+#order-code,#order-join-code {letter-spacing:.06em}
+#order-sharing input[readonly] {background:#edeadf}
+#order-copy,#order-return-normal {margin-top:10px}
+#order-copy-status {line-height:1.5}
+#order-join-form {padding-top:6px;margin-top:10px;border-top:1px solid #c6c5ad}
+.order-input-row {display:flex;align-items:center;gap:6px}
+.order-input-row button {flex:none}
+#order-qr-image {display:block;max-width:260px;width:100%;height:auto;image-rendering:pixelated}
+#order-qr-image[hidden] {display:none}
+#order-invite-title {margin:0;font-size:24px}
+#order-invite-error,#order-join-error {color:#812e27}

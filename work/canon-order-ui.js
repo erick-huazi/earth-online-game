@@ -6,7 +6,15 @@
   const names = ['甲简','乙简','丙简'];
   const bookName = id => window.EarthDailyCanon.books[id];
   let state = null;
-  let memoryOnly = false;
+  const challengeKey = engine.storageKey + ':challenge';
+  const invitePrefix = '#canon-order=';
+  const cache = new Map();
+  const temporary = new Set();
+  let slot = engine.storageKey;
+  let activeHash = null;
+  let inviteSeed = null;
+  let offeredAgainst = null;
+  let generation = 0;
   let busy = false;
 
   function fresh() {
@@ -15,26 +23,30 @@
     return engine.create(seed);
   }
   function read() {
-    if (memoryOnly) return state;
+    if (temporary.has(slot)) return cache.get(slot) || null;
     try {
-      const raw = localStorage.getItem(engine.storageKey);
-      return raw ? engine.restore(JSON.parse(raw)) : null;
+      const raw = localStorage.getItem(slot);
+      const saved = raw ? engine.restore(JSON.parse(raw)) : null;
+      cache.set(slot,saved);
+      return saved;
     } catch (error) {
-      if (!(error instanceof SyntaxError)) memoryOnly = true;
-      return null;
+      if (error instanceof SyntaxError) return null;
+      temporary.add(slot);
+      return cache.get(slot) || null;
     }
   }
   function save(next) {
     state = next;
-    if (!memoryOnly) {
-      try { localStorage.setItem(engine.storageKey, JSON.stringify(next)); }
-      catch { memoryOnly = true; }
+    cache.set(slot,next);
+    if (!temporary.has(slot)) {
+      try { localStorage.setItem(slot, JSON.stringify(next)); }
+      catch { temporary.add(slot); }
     }
   }
   function locked(action) {
-    if (!navigator.locks || memoryOnly) return action();
+    if (!navigator.locks || temporary.has(slot)) return action();
     let entered = false;
-    return navigator.locks.request(engine.storageKey, () => { entered = true; action(); }).catch(error => {
+    return navigator.locks.request(slot, () => { entered = true; action(); }).catch(error => {
       if (entered || error.name !== 'SecurityError') throw error;
       action();
     });
@@ -91,7 +103,14 @@
   function render(focus) {
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
-    get('storage').hidden=!memoryOnly;
+    const challenged = slot === challengeKey;
+    get('title').textContent=challenged?'原典排简 · 同卷挑战':'原典排简';
+    get('storage').hidden=!temporary.has(slot);
+    get('invite').hidden=true;
+    get('sharing').hidden=false;
+    get('again').hidden=challenged;
+    get('return-normal').hidden=!challenged;
+    setShare(state.seed);
     get('turn').hidden=phase==='finished';
     get('finished').hidden=phase!=='finished';
     get('edit').hidden=phase!=='arrange';
@@ -129,10 +148,13 @@
   function mutate(action,after) {
     if (!dialog.open || busy || !state) return;
     busy=true;
+    const view=generation;
     const expected=JSON.stringify(state);
     Promise.resolve(locked(()=>{
-      if (!dialog.open) return;
-      const current=read() || state;
+      if (!dialog.open || view!==generation) return;
+      const saved=read();
+      if (slot===challengeKey && saved?.seed!==inviteSeed) { showInvite(saved); return; }
+      const current=saved || state;
       if (JSON.stringify(current)!==expected) {
         state=current; render(true); get('live').textContent='已显示另一标签页的最新进度。'; return;
       }
@@ -140,7 +162,7 @@
       if (next===current) return;
       save(next); render(!after);
       if (after) after();
-    })).finally(()=>{busy=false;});
+    })).finally(()=>{if (view===generation) busy=false;});
   }
   function move(button,delta) {
     const id=button.closest('[data-slip]').dataset.slip;
@@ -166,6 +188,73 @@
   get('submit').addEventListener('click',()=>mutate(engine.submit));
   get('next').addEventListener('click',()=>mutate(engine.next));
   get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  function setShare(seed) {
+    const code=engine.encodeChallenge(seed);
+    if (get('code').value===code) return;
+    get('code').value=code;
+    const web=location.protocol==='https:' || location.protocol==='http:';
+    let shareURL='';
+    if (web) {
+      const url=new URL(location.href);
+      url.username=''; url.password=''; url.search=''; url.hash=invitePrefix+code;
+      shareURL=url.href;
+    }
+    get('link-field').hidden=!web;
+    get('share-url').value=shareURL;
+    get('copy').textContent=web?'复制挑战链接':'复制本卷口令';
+    get('copy-status').textContent='';
+    get('qr').hidden=!web;
+    get('qr').open=false;
+    get('qr-image').width=0;
+    get('qr-error').hidden=true;
+  }
+  get('qr').addEventListener('toggle',()=>{
+    const url=get('share-url').value;
+    if (!get('qr').open || !url) return;
+    try {
+      window.EarthShareQR.draw(get('qr-image'),url);
+      get('qr-image').hidden=false;
+      get('qr-error').hidden=true;
+    } catch {
+      get('qr-image').hidden=true;
+      get('qr-error').hidden=false;
+    }
+  });
+  get('copy').addEventListener('click',async()=>{
+    const field=get('share-url').value ? get('share-url') : get('code');
+    const value=field.value;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (state && field.value===value) get('copy-status').textContent='已复制。';
+    } catch {
+      if (!state || field.value!==value || !dialog.open) return;
+      field.focus(); field.select();
+      get('copy-status').textContent='已选中文字，可手动复制。';
+    }
+  });
+  function visit(hash) {
+    history.replaceState(history.state,'',hash);
+    route();
+  }
+  get('join-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const field=get('join-code');
+    const code=field.value.trim().replace(/[a-z]/g,letter=>letter.toUpperCase());
+    const seed=engine.decodeChallenge(code);
+    get('join-error').hidden=seed!==null;
+    field.setAttribute('aria-invalid',String(seed===null));
+    if (seed===null) {field.focus(); return;}
+    const hash=invitePrefix+engine.encodeChallenge(seed);
+    if (hash===activeHash) {
+      get('sharing').open=false;
+      render(true);
+    } else visit(hash);
+  });
+  get('join-code').addEventListener('input',()=>{
+    get('join-error').hidden=true;
+    get('join-code').removeAttribute('aria-invalid');
+  });
+  get('return-normal').addEventListener('click',()=>visit('#canon-order'));
   get('entry').addEventListener('click',e=>{
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); history.pushState({fromOrderEntry:true},'','#canon-order'); route();
@@ -176,25 +265,79 @@
   }
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  function showInvite(saved) {
+    state=null;
+    offeredAgainst=saved?.seed ?? null;
+    get('title').textContent='原典排简';
+    get('invite').hidden=false;
+    get('turn').hidden=true;
+    get('finished').hidden=true;
+    get('sharing').hidden=true;
+    get('storage').hidden=!temporary.has(slot);
+    get('return-normal').hidden=false;
+    get('invite-error').hidden=inviteSeed!==null;
+    get('accept').hidden=inviteSeed===null;
+    get('invite-note').textContent=inviteSeed===null?'':saved
+      ? '接受后，这份同卷会替换你上次接受的挑战。自己的排简会单独保留。'
+      : '朋友邀请你排列同样的九段原文。接受后从第一题开始。';
+    get('invite-title').focus();
+  }
+  get('accept').addEventListener('click',()=>{
+    if (busy || state || inviteSeed===null || slot!==challengeKey) return;
+    const view=generation;
+    busy=true;
+    Promise.resolve(locked(()=>{
+      if (view!==generation) return;
+      const current=read();
+      if (current?.seed===inviteSeed) state=current;
+      else {
+        if ((current?.seed ?? null)!==offeredAgainst) {showInvite(current); return;}
+        save(engine.create(inviteSeed));
+      }
+      render(true);
+    })).finally(()=>{if(view===generation) busy=false;});
+  });
   function route() {
-    if (location.hash!=='#canon-order') {
+    const hash=location.hash;
+    if (hash===activeHash) return;
+    activeHash=hash;
+    const view=++generation;
+    busy=false;
+    state=null;
+    if (hash!=='#canon-order' && !hash.startsWith(invitePrefix)) {
       if(dialog.open) {dialog.close();get('entry').focus({preventScroll:true});}
       return;
     }
-    if (dialog.open) return;
-    dialog.showModal();
+    slot=hash==='#canon-order' ? engine.storageKey : challengeKey;
+    inviteSeed=slot===challengeKey ? engine.decodeChallenge(hash.slice(invitePrefix.length)) : null;
+    if (!dialog.open) dialog.showModal();
+    get('turn').hidden=true;
+    get('finished').hidden=true;
+    get('invite').hidden=true;
+    get('sharing').hidden=true;
+    get('sharing').open=false;
+    get('join-form').reset();
+    get('join-code').removeAttribute('aria-invalid');
+    get('join-error').hidden=true;
+    get('live').textContent='';
+    get('return-normal').hidden=true;
     get('review').open=false;
+    if (slot===challengeKey && inviteSeed===null) {showInvite(null); return;}
     locked(()=>{
-      if (!dialog.open) return;
+      if (view!==generation || !dialog.open) return;
       const saved=read();
+      if (slot===challengeKey && saved?.seed!==inviteSeed) {showInvite(saved); return;}
       if (saved) state=saved;
-      else save(memoryOnly && state ? state : fresh());
+      else save(fresh());
       render(true);
     });
   }
   window.addEventListener('storage',event=>{
-    if (!dialog.open || busy || memoryOnly || (event.key && event.key!==engine.storageKey)) return;
+    if (!dialog.open || busy || temporary.has(slot) || (event.key && event.key!==slot)) return;
+    if (slot===challengeKey && inviteSeed===null) return;
     const latest=read();
+    if (slot===challengeKey && !state && latest?.seed===inviteSeed) return;
+    if (slot===challengeKey && latest?.seed!==inviteSeed) {showInvite(latest); return;}
     if (latest && JSON.stringify(state)!==JSON.stringify(latest)) {
       state=latest; render(true); get('live').textContent='已显示另一标签页的最新进度。';
     }

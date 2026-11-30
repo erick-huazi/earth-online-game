@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {createHash} = require('node:crypto');
 const order = require('./canon-order.js');
 const bank = require('./daily-canon-bank.js');
 
@@ -143,6 +144,8 @@ function webContract() {
   for (const seed of [0,42,0xffffffff]) {
     assert.deepEqual(clone(context.EarthCanonOrder.rounds(seed)),clone(order.rounds(seed)));
     assert.deepEqual(clone(context.EarthCanonOrder.restore(clone(order.create(seed)))),clone(order.create(seed)));
+    assert.equal(context.EarthCanonOrder.decodeChallenge(order.encodeChallenge(seed)),seed);
+    assert.equal(context.EarthCanonOrder.encodeChallenge(seed),order.encodeChallenge(seed));
   }
   const actual = order.rounds(42).map(h=>[h.cards.map(c=>c.id),h.hint]);
   assert.deepEqual(actual,[
@@ -153,7 +156,81 @@ function webContract() {
   console.log('PASS a frozen hand and browser/CommonJS parity preserve the seed, starting positions and clues');
 }
 
+function challengeCompatibility() {
+  // PJ1 promises the original bank order, prompts, source locations and clues.
+  // If the library changes, keep this deal for existing codes or version the protocol.
+  const pinned = bank.map(c=>[c.id,c.bookId,c.section,c.title,c.text,c.prompt,c.start,c.prefix,c.suffix]);
+  assert.equal(createHash('sha256').update(JSON.stringify(pinned)).digest('hex'),
+    '745468407e3a704908106825b99dfde841db13acd22ee73e64030ca941c311b0');
+  for (const [seed,code] of [[0,'PJ1-0000000-98'],[42,'PJ1-000001A-69'],
+    [0x7fffffff,'PJ1-1ZZZZZZ-97'],[0x80000000,'PJ1-2000000-94'],[0xffffffff,'PJ1-3ZZZZZZ-93']]) {
+    assert.equal(order.encodeChallenge(seed),code);
+    assert.equal(order.decodeChallenge(code),seed);
+    const sender = order.submit(order.useHint(order.create(seed)));
+    const receiver = order.create(order.decodeChallenge(order.encodeChallenge(sender.seed)));
+    assert.equal(receiver.deck,sender.deck);
+    assert.deepEqual(receiver.answers,[]);
+    assert.equal(receiver.hinted,false);
+  }
+  const boundaryHands = [
+    [0,[
+      ['zhuangzi-6 zhuangzi-2 zhuangzi-4','zhuangzi-2 zhuangzi-6'],
+      ['daodejing-41 daodejing-9 daodejing-33','daodejing-9 daodejing-41'],
+      ['yijing-66 yijing-2 yijing-14','yijing-2 yijing-66']]],
+    [0xffffffff,[
+      ['zhuangzi-19 zhuangzi-1 zhuangzi-6','zhuangzi-6 zhuangzi-19'],
+      ['daodejing-41 daodejing-12 daodejing-44','daodejing-12 daodejing-44'],
+      ['yijing-22 yijing-28 yijing-4','yijing-22 yijing-28']]]
+  ];
+  for (const [seed,expected] of boundaryHands) {
+    const hands = order.rounds(seed).map(hand=>[hand.cards.map(c=>c.id).join(' '),hand.hint.join(' ')]);
+    assert.deepEqual(hands,expected);
+  }
+  console.log('PASS PJ1 golden codes reproduce the original 36-card bank, positions and clues without sender progress');
+}
+
+function mistypedChallenges() {
+  const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  for (const value of [-1,0x100000000,1.5,'42',null,undefined,{}]) {
+    assert.throws(()=>order.encodeChallenge(value),RangeError);
+  }
+  for (const value of [null,0,{},['PJ1-000001A-69'],'', 'PJ2-000001A-69','PJ1-000001A-6９',
+    'pj1-000001a-69','PJ1-000001I-69','PJ1-4000000-90','PJ1-000001A-69\n',
+    'PJ1-000001A-69&score=3',' PJ1-000001A-69','x'.repeat(65536)]) {
+    assert.equal(order.decodeChallenge(value),null);
+  }
+  // At every position check every pair of differing digits, both a single
+  // substitution and (where possible) the original pair typed in reverse.
+  for (let position = 0; position < 7; position++) {
+    const place = 32 ** (6-position);
+    for (let a = 0; a < (position === 0 ? 4 : 32); a++) {
+      for (let b = 0; b < 32; b++) {
+        if (a === b) continue;
+        const seed = a * place + (position < 6 ? b * (place / 32) : 0);
+        const code = order.encodeChallenge(seed);
+        assert.equal(order.decodeChallenge(code),seed);
+        const offset = 4 + position;
+        const prefix = code.slice(0,offset);
+        assert.equal(order.decodeChallenge(prefix + alphabet[b] + code.slice(offset+1)),null);
+        if (position < 6) {
+          assert.equal(order.decodeChallenge(prefix + alphabet[b] + alphabet[a] + code.slice(offset+2)),null);
+        }
+      }
+    }
+  }
+  for (let seed = 0; seed < 97; seed++) {
+    const code = order.encodeChallenge(seed);
+    for (let digits = 0; digits < 100; digits++) {
+      const variant = code.slice(0,12) + String(digits).padStart(2,'0');
+      assert.equal(order.decodeChallenge(variant),variant === code ? seed : null);
+    }
+  }
+  console.log('PASS all payload digit substitutions and adjacent transpositions, changed checksums and malformed codes are rejected');
+}
+
 decks();
 paths();
 corrupted();
 webContract();
+challengeCompatibility();
+mistypedChallenges();

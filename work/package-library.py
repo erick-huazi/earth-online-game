@@ -83,6 +83,7 @@ readme = '''地球 Online · 山河远征 v__GAME_VERSION__ / 游戏与完整典
 26. 要换浏览器或设备时，从「辨典存档」导出 JSON。在另一端选择文件，查看首答与复习记录的合并预览，再确认导入。
 27. 在「辨典日历」按月查找以前的五题，续答未完成的日卷、回看已完成的战绩，也可补玩过去的日期。
 28. 原典排简每题有三段引文，按馆藏章节的先后调整位置再提交。需要时可看一对引文的先后线索，揭晓后可去原书对照。
+29. 在排简里分享同卷邀请，朋友可以打开链接或在离线版输入口令，按相同的初始顺序独立答题。
 
 经典剧情与原典
 1. 点击“进入经典剧情 · 33场故事”，仍可探索十境与归途终章，共33场原创情境、99个选项；每境三题，达到4/6点领悟即可解锁下一境。
@@ -98,7 +99,7 @@ readme = '''地球 Online · 山河远征 v__GAME_VERSION__ / 游戏与完整典
 readme = readme.replace('__GAME_VERSION__', version).replace('__GAME_DATE__', release_date)
 (out / '使用说明.txt').write_text(readme, encoding='utf-8', newline='\n')
 archive = out / 'earth-online-offline-library.zip'
-files = [out / 'index.html', out / 'earth-online-game.html', out / 'earth-online-manual.html', out / '使用说明.txt', out / 'github-optimization-report.html', out / 'github-optimization-report.md', out / 'github-optimization-evidence.json', out / 'deep-optimization-checklist.html', out / 'deep-optimization-checklist.md', out / 'search-normalization-sources.json', out / '第三方许可-检索字表.txt', out / 'github-review-v2.12.html', out / 'github-review-v2.11.html', out / 'github-review-v2.10.html', out / 'github-review-v2.9.html', out / 'github-review-v2.8.html', out / 'github-review-v2.7.html', out / 'github-review-v2.6.html', out / 'github-review-v2.5.html', out / 'github-review-v2.4.html', out / 'github-review-v2.3.html', out / 'game-research-v2.html', out / 'game-research-v2.json', out / 'game-third-party-notices.txt']
+files = [out / 'index.html', out / 'earth-online-game.html', out / 'earth-online-manual.html', out / '使用说明.txt', out / 'github-optimization-report.html', out / 'github-optimization-report.md', out / 'github-optimization-evidence.json', out / 'deep-optimization-checklist.html', out / 'deep-optimization-checklist.md', out / 'search-normalization-sources.json', out / '第三方许可-检索字表.txt', out / 'github-review-v2.13.html', out / 'github-review-v2.12.html', out / 'github-review-v2.11.html', out / 'github-review-v2.10.html', out / 'github-review-v2.9.html', out / 'github-review-v2.8.html', out / 'github-review-v2.7.html', out / 'github-review-v2.6.html', out / 'github-review-v2.5.html', out / 'github-review-v2.4.html', out / 'github-review-v2.3.html', out / 'game-research-v2.html', out / 'game-research-v2.json', out / 'game-third-party-notices.txt']
 files += [p for p in (out / 'books').rglob('*') if p.is_file() and not p.name.endswith('.part')]
 files += list((out / 'html').glob('*.html'))
 files.sort(key=lambda p: p.relative_to(out).as_posix())

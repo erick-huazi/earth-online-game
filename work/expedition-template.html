@@ -128,6 +128,12 @@
   <header class="canon-heading"><h2 id="order-title">原典排简</h2><button type="button" id="order-close" aria-label="关闭原典排简">关闭</button></header>
   <div class="canon-body">
     <p id="order-storage" role="status" hidden>浏览器无法保存进度，本局暂存在当前页。</p>
+    <div id="order-invite" hidden>
+      <h3 id="order-invite-title" tabindex="-1">同卷挑战</h3>
+      <p id="order-invite-note"></p>
+      <p id="order-invite-error" hidden>挑战口令无效。请向出题人核对完整口令。</p>
+      <button id="order-accept" type="button" class="canon-primary">开始这份同卷</button>
+    </div>
     <section id="order-turn" aria-labelledby="order-heading">
       <h3 id="order-heading" tabindex="-1"></h3>
       <div id="order-edit">
@@ -151,6 +157,29 @@
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
     </section>
+    <details id="order-sharing" hidden>
+      <summary>分享同卷或输入口令</summary>
+      <p>朋友从相同的三道题起步，各自排列、看线索和计分。</p>
+      <label for="order-code">本卷口令</label>
+      <input id="order-code" type="text" readonly spellcheck="false">
+      <div id="order-link-field">
+        <label for="order-share-url">挑战链接</label>
+        <input id="order-share-url" type="url" readonly spellcheck="false">
+      </div>
+      <button id="order-copy" type="button">复制挑战链接</button>
+      <span id="order-copy-status" role="status"></span>
+      <details id="order-qr" hidden>
+        <summary>手机扫码挑战</summary>
+        <canvas id="order-qr-image" role="img" aria-label="本卷挑战二维码"></canvas>
+        <p id="order-qr-error" hidden>无法显示二维码，请复制上方的挑战链接。</p>
+      </details>
+      <form id="order-join-form">
+        <label for="order-join-code">输入朋友的口令</label>
+        <div class="order-input-row"><input id="order-join-code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button id="order-join" type="submit">查看邀请</button></div>
+        <p id="order-join-error" role="alert" hidden>口令无效，请核对后重试。</p>
+      </form>
+    </details>
+    <button id="order-return-normal" type="button" hidden>返回自己的排简</button>
     <p id="order-live" class="order-sr" aria-live="polite" aria-atomic="true"></p>
   </div>
 </dialog>

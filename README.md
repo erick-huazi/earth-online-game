@@ -41,6 +41,8 @@ v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和�
 
 ## 原典排简
 
+想和朋友比一比，可以在局内分享同卷邀请。朋友打开链接，或在自己的离线版输入口令，即可从相同的三题和起始顺序挑战。双方各自使用线索、提交答案和查看成绩。接收方还可以返回原先的个人排简局。[打开排简](https://39.107.91.13/earth-online/earth-online-game.html#canon-order) · [v2.13 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.13.html)
+
 每局三题，《周易》《道德经》《庄子》各一题。把同一本书的三段引文排成馆藏章节的先后顺序，拿不准时可看一条线索。提交后可对照出处，打开原书时会选中这句话。进度保存在当前浏览器。[开始原典排简](https://39.107.91.13/earth-online/earth-online-game.html#canon-order) · [本轮 GitHub 评估](https://39.107.91.13/earth-online/github-review-v2.12.html)
 
 ## 辨典日历

@@ -255,6 +255,21 @@
 
 .order-key-help{display:block;font-size:13px;color:#515744}
 @media (pointer:coarse){.order-key-help{display:none}}
+#order-sharing,#order-qr,#order-review {font-size:15px;line-height:1.6;color:#354532}
+#order-sharing {margin-top:18px;border-top:1px solid #b7b49b}
+#order-sharing label {display:block;font-weight:600;margin:10px 0 4px}
+#order-sharing input {min-height:44px;width:100%;min-width:0;padding:7px 10px;border:1px solid #81846c;border-radius:3px;background:#fffdf5;color:#263728;font:inherit}
+#order-code,#order-join-code {letter-spacing:.06em}
+#order-sharing input[readonly] {background:#edeadf}
+#order-copy,#order-return-normal {margin-top:10px}
+#order-copy-status {line-height:1.5}
+#order-join-form {padding-top:6px;margin-top:10px;border-top:1px solid #c6c5ad}
+.order-input-row {display:flex;align-items:center;gap:6px}
+.order-input-row button {flex:none}
+#order-qr-image {display:block;max-width:260px;width:100%;height:auto;image-rendering:pixelated}
+#order-qr-image[hidden] {display:none}
+#order-invite-title {margin:0;font-size:24px}
+#order-invite-error,#order-join-error {color:#812e27}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#ede9d9;background:#141e1a">山河远征需要启用 JavaScript 才能游玩；典籍手册的正文仍可直接阅读。</p></noscript>
@@ -391,6 +406,12 @@
   <header class="canon-heading"><h2 id="order-title">原典排简</h2><button type="button" id="order-close" aria-label="关闭原典排简">关闭</button></header>
   <div class="canon-body">
     <p id="order-storage" role="status" hidden>浏览器无法保存进度，本局暂存在当前页。</p>
+    <div id="order-invite" hidden>
+      <h3 id="order-invite-title" tabindex="-1">同卷挑战</h3>
+      <p id="order-invite-note"></p>
+      <p id="order-invite-error" hidden>挑战口令无效。请向出题人核对完整口令。</p>
+      <button id="order-accept" type="button" class="canon-primary">开始这份同卷</button>
+    </div>
     <section id="order-turn" aria-labelledby="order-heading">
       <h3 id="order-heading" tabindex="-1"></h3>
       <div id="order-edit">
@@ -414,6 +435,29 @@
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
     </section>
+    <details id="order-sharing" hidden>
+      <summary>分享同卷或输入口令</summary>
+      <p>朋友从相同的三道题起步，各自排列、看线索和计分。</p>
+      <label for="order-code">本卷口令</label>
+      <input id="order-code" type="text" readonly spellcheck="false">
+      <div id="order-link-field">
+        <label for="order-share-url">挑战链接</label>
+        <input id="order-share-url" type="url" readonly spellcheck="false">
+      </div>
+      <button id="order-copy" type="button">复制挑战链接</button>
+      <span id="order-copy-status" role="status"></span>
+      <details id="order-qr" hidden>
+        <summary>手机扫码挑战</summary>
+        <canvas id="order-qr-image" role="img" aria-label="本卷挑战二维码"></canvas>
+        <p id="order-qr-error" hidden>无法显示二维码，请复制上方的挑战链接。</p>
+      </details>
+      <form id="order-join-form">
+        <label for="order-join-code">输入朋友的口令</label>
+        <div class="order-input-row"><input id="order-join-code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button id="order-join" type="submit">查看邀请</button></div>
+        <p id="order-join-error" role="alert" hidden>口令无效，请核对后重试。</p>
+      </form>
+    </details>
+    <button id="order-return-normal" type="button" hidden>返回自己的排简</button>
     <p id="order-live" class="order-sr" aria-live="polite" aria-atomic="true"></p>
   </div>
 </dialog>
@@ -4161,7 +4205,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
  renderWorld();
  const destination = location.hash;
  const resumeClassic = destination === '#classic-story' ||
-   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer', '#canon-calendar', '#canon-order'].includes(destination) && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
+   (!expeditionPriority && !['#expedition', '#daily-canon', '#canon-practice', '#canon-transfer', '#canon-calendar', '#canon-order'].includes(destination) && !destination.startsWith('#canon-order=') && !destination.startsWith('#run=') && !destination.startsWith('#replay='));
  if (state.current && resumeClassic) showQuest();
 })();
 </script><script>/* Local same-start records and the station review for completed expeditions. */
@@ -5018,29 +5062,33 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   const canvas = document.getElementById('exp-qr-image');
   const download = document.getElementById('exp-qr-save');
   const message = document.getElementById('exp-qr-message');
+  function draw(target, href) {
+    const url = new URL(href);
+    if (!['http:', 'https:'].includes(url.protocol)) throw Error('Invalid link');
+    const qr = qrcode(0, 'M');
+    qr.addData(url.href, 'Byte');
+    qr.make();
+    const count = qr.getModuleCount();
+    const quiet = 4, cell = 8;
+    target.width = target.height = (count + 2 * quiet) * cell;
+    const ctx = target.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, target.width, target.height);
+    ctx.fillStyle = '#000';
+    for (let y = 0; y < count; y++) {
+      for (let x = 0; x < count; x++) {
+        if (qr.isDark(y, x)) ctx.fillRect((x + quiet) * cell, (y + quiet) * cell, cell, cell);
+      }
+    }
+  }
+  window.EarthShareQR = Object.freeze({draw});
   function render() {
     if (!panel.open || !dialog.open) return;
     const replay = select.value === 'replay';
     canvas.hidden = download.hidden = true;
     download.removeAttribute('href');
     try {
-      const url = new URL(document.getElementById(replay ? 'exp-replay-link' : 'exp-share-link').value);
-      if (!['http:', 'https:'].includes(url.protocol)) throw Error('Invalid link');
-      const qr = qrcode(0, 'M');
-      qr.addData(url.href, 'Byte');
-      qr.make();
-      const count = qr.getModuleCount();
-      const quiet = 4, cell = 8;
-      canvas.width = canvas.height = (count + 2 * quiet) * cell;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = '#000';
-      for (let y = 0; y < count; y++) {
-        for (let x = 0; x < count; x++) {
-          if (qr.isDark(y, x)) ctx.fillRect((x + quiet) * cell, (y + quiet) * cell, cell, cell);
-        }
-      }
+      draw(canvas, document.getElementById(replay ? 'exp-replay-link' : 'exp-share-link').value);
       download.href = canvas.toDataURL('image/png');
       download.download = replay ? 'earth-online-replay-qr.png' : 'earth-online-challenge-qr.png';
       canvas.hidden = download.hidden = false;
@@ -6618,6 +6666,34 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   function validSeed(seed) {
     return Number.isInteger(seed) && seed >= 0 && seed <= 0xffffffff;
   }
+  // PJ1 identifies the canon-order-v1 deal with the original 36-card bank.
+  // The compatibility fixtures pin the deck order, texts and source anchors.
+  const challengeDigits = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function challengeChecksum(seed) {
+    // The seed followed by the two decimal check digits is 1 modulo 97.
+    // All 32-bit seeds multiplied by 100 still fit exactly in a JS Number.
+    return String(98 - (seed * 100) % 97).padStart(2,'0');
+  }
+  function encodeChallenge(seed) {
+    if (!validSeed(seed)) throw new RangeError('Expected an unsigned 32-bit seed');
+    let remaining = seed;
+    let payload = '';
+    for (let i = 0; i < 7; i++) {
+      payload = challengeDigits[remaining % 32] + payload;
+      remaining = Math.floor(remaining / 32);
+    }
+    return 'PJ1-' + payload + '-' + challengeChecksum(seed);
+  }
+  function decodeChallenge(code) {
+    if (typeof code !== 'string' || code.length !== 14 || !code.startsWith('PJ1-') || code[11] !== '-') return null;
+    let seed = 0;
+    for (const character of code.slice(4,11)) {
+      const digit = challengeDigits.indexOf(character);
+      if (digit < 0) return null;
+      seed = seed * 32 + digit;
+    }
+    return validSeed(seed) && code.slice(12) === challengeChecksum(seed) ? seed : null;
+  }
   function shuffled(items, random) {
     const copy = items.slice();
     for (let end = copy.length - 1; end > 0; end--) {
@@ -6737,7 +6813,8 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     });
     return {correct:independent+assisted, independent, assisted, attempted:state.answers.length};
   }
-  const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect});
+  const api = Object.freeze({storageKey,create,restore,rounds,phase,move,useHint,submit,next,summary,isCorrect,
+    encodeChallenge,decodeChallenge});
   if (node) module.exports = api;
   else globalThis.EarthCanonOrder = api;
 })();
@@ -6750,7 +6827,15 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   const names = ['甲简','乙简','丙简'];
   const bookName = id => window.EarthDailyCanon.books[id];
   let state = null;
-  let memoryOnly = false;
+  const challengeKey = engine.storageKey + ':challenge';
+  const invitePrefix = '#canon-order=';
+  const cache = new Map();
+  const temporary = new Set();
+  let slot = engine.storageKey;
+  let activeHash = null;
+  let inviteSeed = null;
+  let offeredAgainst = null;
+  let generation = 0;
   let busy = false;
 
   function fresh() {
@@ -6759,26 +6844,30 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     return engine.create(seed);
   }
   function read() {
-    if (memoryOnly) return state;
+    if (temporary.has(slot)) return cache.get(slot) || null;
     try {
-      const raw = localStorage.getItem(engine.storageKey);
-      return raw ? engine.restore(JSON.parse(raw)) : null;
+      const raw = localStorage.getItem(slot);
+      const saved = raw ? engine.restore(JSON.parse(raw)) : null;
+      cache.set(slot,saved);
+      return saved;
     } catch (error) {
-      if (!(error instanceof SyntaxError)) memoryOnly = true;
-      return null;
+      if (error instanceof SyntaxError) return null;
+      temporary.add(slot);
+      return cache.get(slot) || null;
     }
   }
   function save(next) {
     state = next;
-    if (!memoryOnly) {
-      try { localStorage.setItem(engine.storageKey, JSON.stringify(next)); }
-      catch { memoryOnly = true; }
+    cache.set(slot,next);
+    if (!temporary.has(slot)) {
+      try { localStorage.setItem(slot, JSON.stringify(next)); }
+      catch { temporary.add(slot); }
     }
   }
   function locked(action) {
-    if (!navigator.locks || memoryOnly) return action();
+    if (!navigator.locks || temporary.has(slot)) return action();
     let entered = false;
-    return navigator.locks.request(engine.storageKey, () => { entered = true; action(); }).catch(error => {
+    return navigator.locks.request(slot, () => { entered = true; action(); }).catch(error => {
       if (entered || error.name !== 'SecurityError') throw error;
       action();
     });
@@ -6835,7 +6924,14 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   function render(focus) {
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
-    get('storage').hidden=!memoryOnly;
+    const challenged = slot === challengeKey;
+    get('title').textContent=challenged?'原典排简 · 同卷挑战':'原典排简';
+    get('storage').hidden=!temporary.has(slot);
+    get('invite').hidden=true;
+    get('sharing').hidden=false;
+    get('again').hidden=challenged;
+    get('return-normal').hidden=!challenged;
+    setShare(state.seed);
     get('turn').hidden=phase==='finished';
     get('finished').hidden=phase!=='finished';
     get('edit').hidden=phase!=='arrange';
@@ -6873,10 +6969,13 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   function mutate(action,after) {
     if (!dialog.open || busy || !state) return;
     busy=true;
+    const view=generation;
     const expected=JSON.stringify(state);
     Promise.resolve(locked(()=>{
-      if (!dialog.open) return;
-      const current=read() || state;
+      if (!dialog.open || view!==generation) return;
+      const saved=read();
+      if (slot===challengeKey && saved?.seed!==inviteSeed) { showInvite(saved); return; }
+      const current=saved || state;
       if (JSON.stringify(current)!==expected) {
         state=current; render(true); get('live').textContent='已显示另一标签页的最新进度。'; return;
       }
@@ -6884,7 +6983,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (next===current) return;
       save(next); render(!after);
       if (after) after();
-    })).finally(()=>{busy=false;});
+    })).finally(()=>{if (view===generation) busy=false;});
   }
   function move(button,delta) {
     const id=button.closest('[data-slip]').dataset.slip;
@@ -6910,6 +7009,73 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   get('submit').addEventListener('click',()=>mutate(engine.submit));
   get('next').addEventListener('click',()=>mutate(engine.next));
   get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  function setShare(seed) {
+    const code=engine.encodeChallenge(seed);
+    if (get('code').value===code) return;
+    get('code').value=code;
+    const web=location.protocol==='https:' || location.protocol==='http:';
+    let shareURL='';
+    if (web) {
+      const url=new URL(location.href);
+      url.username=''; url.password=''; url.search=''; url.hash=invitePrefix+code;
+      shareURL=url.href;
+    }
+    get('link-field').hidden=!web;
+    get('share-url').value=shareURL;
+    get('copy').textContent=web?'复制挑战链接':'复制本卷口令';
+    get('copy-status').textContent='';
+    get('qr').hidden=!web;
+    get('qr').open=false;
+    get('qr-image').width=0;
+    get('qr-error').hidden=true;
+  }
+  get('qr').addEventListener('toggle',()=>{
+    const url=get('share-url').value;
+    if (!get('qr').open || !url) return;
+    try {
+      window.EarthShareQR.draw(get('qr-image'),url);
+      get('qr-image').hidden=false;
+      get('qr-error').hidden=true;
+    } catch {
+      get('qr-image').hidden=true;
+      get('qr-error').hidden=false;
+    }
+  });
+  get('copy').addEventListener('click',async()=>{
+    const field=get('share-url').value ? get('share-url') : get('code');
+    const value=field.value;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (state && field.value===value) get('copy-status').textContent='已复制。';
+    } catch {
+      if (!state || field.value!==value || !dialog.open) return;
+      field.focus(); field.select();
+      get('copy-status').textContent='已选中文字，可手动复制。';
+    }
+  });
+  function visit(hash) {
+    history.replaceState(history.state,'',hash);
+    route();
+  }
+  get('join-form').addEventListener('submit',event=>{
+    event.preventDefault();
+    const field=get('join-code');
+    const code=field.value.trim().replace(/[a-z]/g,letter=>letter.toUpperCase());
+    const seed=engine.decodeChallenge(code);
+    get('join-error').hidden=seed!==null;
+    field.setAttribute('aria-invalid',String(seed===null));
+    if (seed===null) {field.focus(); return;}
+    const hash=invitePrefix+engine.encodeChallenge(seed);
+    if (hash===activeHash) {
+      get('sharing').open=false;
+      render(true);
+    } else visit(hash);
+  });
+  get('join-code').addEventListener('input',()=>{
+    get('join-error').hidden=true;
+    get('join-code').removeAttribute('aria-invalid');
+  });
+  get('return-normal').addEventListener('click',()=>visit('#canon-order'));
   get('entry').addEventListener('click',e=>{
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault(); history.pushState({fromOrderEntry:true},'','#canon-order'); route();
@@ -6920,25 +7086,79 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   }
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
+  function showInvite(saved) {
+    state=null;
+    offeredAgainst=saved?.seed ?? null;
+    get('title').textContent='原典排简';
+    get('invite').hidden=false;
+    get('turn').hidden=true;
+    get('finished').hidden=true;
+    get('sharing').hidden=true;
+    get('storage').hidden=!temporary.has(slot);
+    get('return-normal').hidden=false;
+    get('invite-error').hidden=inviteSeed!==null;
+    get('accept').hidden=inviteSeed===null;
+    get('invite-note').textContent=inviteSeed===null?'':saved
+      ? '接受后，这份同卷会替换你上次接受的挑战。自己的排简会单独保留。'
+      : '朋友邀请你排列同样的九段原文。接受后从第一题开始。';
+    get('invite-title').focus();
+  }
+  get('accept').addEventListener('click',()=>{
+    if (busy || state || inviteSeed===null || slot!==challengeKey) return;
+    const view=generation;
+    busy=true;
+    Promise.resolve(locked(()=>{
+      if (view!==generation) return;
+      const current=read();
+      if (current?.seed===inviteSeed) state=current;
+      else {
+        if ((current?.seed ?? null)!==offeredAgainst) {showInvite(current); return;}
+        save(engine.create(inviteSeed));
+      }
+      render(true);
+    })).finally(()=>{if(view===generation) busy=false;});
+  });
   function route() {
-    if (location.hash!=='#canon-order') {
+    const hash=location.hash;
+    if (hash===activeHash) return;
+    activeHash=hash;
+    const view=++generation;
+    busy=false;
+    state=null;
+    if (hash!=='#canon-order' && !hash.startsWith(invitePrefix)) {
       if(dialog.open) {dialog.close();get('entry').focus({preventScroll:true});}
       return;
     }
-    if (dialog.open) return;
-    dialog.showModal();
+    slot=hash==='#canon-order' ? engine.storageKey : challengeKey;
+    inviteSeed=slot===challengeKey ? engine.decodeChallenge(hash.slice(invitePrefix.length)) : null;
+    if (!dialog.open) dialog.showModal();
+    get('turn').hidden=true;
+    get('finished').hidden=true;
+    get('invite').hidden=true;
+    get('sharing').hidden=true;
+    get('sharing').open=false;
+    get('join-form').reset();
+    get('join-code').removeAttribute('aria-invalid');
+    get('join-error').hidden=true;
+    get('live').textContent='';
+    get('return-normal').hidden=true;
     get('review').open=false;
+    if (slot===challengeKey && inviteSeed===null) {showInvite(null); return;}
     locked(()=>{
-      if (!dialog.open) return;
+      if (view!==generation || !dialog.open) return;
       const saved=read();
+      if (slot===challengeKey && saved?.seed!==inviteSeed) {showInvite(saved); return;}
       if (saved) state=saved;
-      else save(memoryOnly && state ? state : fresh());
+      else save(fresh());
       render(true);
     });
   }
   window.addEventListener('storage',event=>{
-    if (!dialog.open || busy || memoryOnly || (event.key && event.key!==engine.storageKey)) return;
+    if (!dialog.open || busy || temporary.has(slot) || (event.key && event.key!==slot)) return;
+    if (slot===challengeKey && inviteSeed===null) return;
     const latest=read();
+    if (slot===challengeKey && !state && latest?.seed===inviteSeed) return;
+    if (slot===challengeKey && latest?.seed!==inviteSeed) {showInvite(latest); return;}
     if (latest && JSON.stringify(state)!==JSON.stringify(latest)) {
       state=latest; render(true); get('live').textContent='已显示另一标签页的最新进度。';
     }
