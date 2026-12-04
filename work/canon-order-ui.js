@@ -28,19 +28,29 @@
     if (seed === state?.seed) seed = (seed + 1) >>> 0;
     return engine.create(seed);
   }
-  function read() {
-    if (temporary.has(slot)) return cache.get(slot) || null;
+  function readSlot(key) {
+    if (temporary.has(key)) return {saved:cache.get(key) || null, issue:'unavailable'};
     try {
-      const raw = localStorage.getItem(slot);
-      const saved = raw ? engine.restore(JSON.parse(raw)) : null;
-      cache.set(slot,saved);
-      return saved;
+      const raw = localStorage.getItem(key);
+      const saved = raw === null ? null : engine.restore(JSON.parse(raw));
+      return {saved, issue:raw !== null && !saved ? 'invalid' : null};
     } catch (error) {
-      if (error instanceof SyntaxError) return null;
-      temporary.add(slot);
-      return cache.get(slot) || null;
+      return error instanceof SyntaxError ? {saved:null, issue:'invalid'} :
+        {saved:cache.get(key) || null, issue:'unavailable'};
     }
   }
+  function read() {
+    const {saved,issue} = readSlot(slot);
+    if (issue === 'unavailable') temporary.add(slot);
+    if (!issue) cache.set(slot,saved);
+    return saved;
+  }
+  function personalProgress() {
+    const {saved,issue} = readSlot(engine.storageKey);
+    if (!saved) return {status:issue || 'empty', answered:0};
+    return {status:engine.phase(saved) === 'finished' ? 'finished' : 'partial', answered:saved.answers.length};
+  }
+  window.EarthCanonOrderPage = Object.freeze({personalProgress});
   function save(next) {
     state = next;
     cache.set(slot,next);

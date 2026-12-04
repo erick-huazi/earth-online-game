@@ -69,7 +69,15 @@
     catch { history.pushState(marker, '', '#daily-canon'); }
     open(date, false);
   }
-  window.EarthDailyCanonPage = Object.freeze({sourceLink, openFromCalendar, savedRounds: () => rounds.values(),
+  function progressFor(date) {
+    let raw, blocked = false;
+    try { raw = localStorage.getItem(storageKey(date)); }
+    catch { blocked = true; }
+    const entry = window.EarthCanonCalendar.describe(date, () => [raw, rounds.get(date)]);
+    if (blocked && entry.status === 'empty') return {status:'unavailable', answered:0};
+    return entry;
+  }
+  window.EarthDailyCanonPage = Object.freeze({sourceLink, openFromCalendar, progressFor, savedRounds: () => rounds.values(),
     imported: saved => { for (const round of saved) if (rounds.has(round.day)) rounds.set(round.day, round); persistent = true; }});
   function shareText() {
     return quiz.share(state) + '\n' + datedURL(day, true);

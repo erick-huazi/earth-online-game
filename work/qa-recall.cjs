@@ -66,7 +66,7 @@ async function palettes(page,part) {
 
 async function demo(page,part) {
   await page.getByRole('link',{name:/用我的摘录辨典/}).click();
-  await page.waitForURL(url=>url.hash==='#recall' && url.searchParams.get('from')==='expedition');
+  await page.waitForURL(url=>url.hash==='#recall' && url.searchParams.get('from')==='play-hub');
   await page.waitForLoadState('load');
   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
   // Exactly these three prompts must occur, verbatim and in the named chapter, in the published texts.
@@ -105,7 +105,7 @@ async function demo(page,part) {
   await part('read').click();
   assert(await focus(page.locator('#text-reading')));
   assert(await page.locator('#fulltext-content').isVisible());
-  assert.equal(new URL(await page.locator('#reader-game-return').getAttribute('href'),page.url()).hash,'#expedition');
+  assert.equal(new URL(await page.locator('#reader-game-return').getAttribute('href'),page.url()).hash,'#play-hub');
   console.log('PASS 从游戏直达空库示例，三道出处逐字核对，断网键盘揭晓、返回阅读和存档隔离');
 }
 async function personal(page,part,full) {

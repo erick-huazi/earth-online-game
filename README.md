@@ -4,9 +4,13 @@
 
 v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和完整典籍手册。一次约 3–5 分钟是设计目标，实际时长取决于阅读和选择速度。
 
-[在线游玩](https://39.107.91.13/earth-online/) · [下载完整离线包](https://github.com/erick-huazi/earth-online-game/releases/latest) · [来源与材料说明](THIRD_PARTY.md)
+[在线游玩](https://39.107.91.13/earth-online/) · [我的游程](https://39.107.91.13/earth-online/#play-hub) · [下载完整离线包](https://github.com/erick-huazi/earth-online-game/releases/latest) · [来源与材料说明](THIRD_PARTY.md)
 
 ![山河远征桌面界面](docs/images/expedition-desktop.png)
+
+## 我的游程
+
+首页把每日辨典和个人排简的进度列在玩法旁。回来时可以直接接着答题，也可以打开错题复习、辨典日历或存档。朋友邀请的排简挑战单独保存。从游程打开手册或全书后，点“返回我的游程”可以回到目录。站点根地址与离线入口都支持带日期和玩法的书签。[打开我的游程](https://39.107.91.13/earth-online/#play-hub) · [v2.17 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.17.html)
 
 ## 一局山河，几种走法
 

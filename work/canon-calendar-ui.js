@@ -7,7 +7,7 @@
   const dialog = get('dialog');
   const body = get('grid').tBodies[0];
   const prefix = 'earth-online-daily-canon-v1:';
-  const entries = ['canon-calendar-link','practice-calendar','transfer-calendar'];
+  const entries = ['canon-calendar-link','practice-calendar','transfer-calendar','hub-calendar'];
   const labels = {empty:'未玩', partial:'进行中', finished:'已完成', future:'尚未开放', invalid:'记录异常'};
   const symbols = {empty:'○', partial:'◐', finished:'✓', future:'', invalid:'!'};
   let month, selected, today, view, recent, opener, timer, refreshFrame;
@@ -171,7 +171,7 @@
   }
   function close() {
     if (opener) { history.back(); return; }
-    location.replace('#expedition');
+    location.replace('#play-hub');
   }
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault(); close();});
@@ -189,7 +189,7 @@
     today=quiz.today();
     const state=history.state || {};
     opener=entries.includes(state.calendarOpener)?state.calendarOpener:opener;
-    const dated = new URL(location.href).searchParams.get('day');
+    const dated = opener === 'hub-calendar' ? null : new URL(location.href).searchParams.get('day');
     const requested=quiz.isDay(state.calendarDay)?state.calendarDay:quiz.isDay(dated)?dated:today;
     month=calendar.isMonth(state.calendarMonth)?state.calendarMonth:requested.slice(0,7);
     selected=requested;

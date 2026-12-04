@@ -77,7 +77,7 @@
     return null;
   }
 
-  const api = Object.freeze({isMonth, shiftMonth, monthView, recentPartial});
+  const api = Object.freeze({isMonth, shiftMonth, describe, monthView, recentPartial});
   if (commonJS) module.exports = api;
   else globalThis.EarthCanonCalendar = api;
 })();

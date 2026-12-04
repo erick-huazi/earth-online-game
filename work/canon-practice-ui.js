@@ -220,6 +220,8 @@
       return;
     }
     if (dialog.open) return;
+    if (history.state?.fromHubPractice) entry = get('entry');
+    else if (entry === get('entry')) history.replaceState({...history.state,fromHubPractice:true}, '');
     const token = ++generation;
     completed = false;
     get('rules').open = false;

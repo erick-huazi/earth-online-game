@@ -1,7 +1,7 @@
 function createReaderGameNavigation() {
   const params = new URLSearchParams(location.search);
   const from = params.get('from');
-  const mode = ['expedition', 'classic', 'daily-canon', 'canon-practice', 'canon-order'].includes(from) ? from : '';
+  const mode = ['expedition', 'classic', 'daily-canon', 'canon-practice', 'canon-order', 'play-hub'].includes(from) ? from : '';
   const requestedDay = params.get('day') || '';
   const day = mode === 'daily-canon' && /^\d{4}-\d{2}-\d{2}$/.test(requestedDay) ? requestedDay : '';
   const keptGameTab = Boolean(mode && params.get('gameTab') === 'kept');
@@ -38,6 +38,9 @@ function createReaderGameNavigation() {
       gameURL.hash = 'daily-canon';
       link.href = gameURL.href;
       link.textContent = '返回每日辨典';
+    } else if (mode === 'play-hub') {
+      link.hash = 'play-hub';
+      link.textContent = '返回我的游程';
     } else if (mode === 'canon-order') {
       link.hash = 'canon-order';
       link.textContent = '返回原典排简';

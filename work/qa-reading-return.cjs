@@ -64,6 +64,23 @@ async function main() {
     const channel = process.env.PLAYWRIGHT_CHANNEL;
     browser = await chromium.launch(channel ? {channel} : {});
 
+    await check(browser, '从游程进入的手册与全书保留来路，按返回回到游程', async page => {
+      for (const root of [base, pathToFileURL(output + path.sep).href]) {
+        await page.goto(root + game + '#play-hub');
+        await page.locator('#play-hub a[href*="from=play-hub"][href$="#recall"]').click();
+        await page.waitForURL(url => url.pathname.endsWith(manual) && url.hash === '#recall');
+        assert.equal((await urlOf(page, gameReturn)).href, root + game + '#play-hub');
+        const fullBook = await urlOf(page, '#open-full-book');
+        assert.equal(fullBook.searchParams.get('from'), 'play-hub');
+        await page.goto(fullBook.href);
+        assert.equal(await page.locator(gameReturn).innerText(), '返回我的游程');
+        await page.locator(manualReturn).click();
+        await page.locator(gameReturn).click();
+        await page.waitForURL(root + game + '#play-hub');
+        await page.locator('#play-hub').waitFor();
+      }
+    });
+
     await check(browser, '在线与离线手册均能从阅读备份进入辨典存档，原页保留', async (page, context) => {
       for (const root of [base, pathToFileURL(output + path.sep).href]) {
         await page.goto(root + game);

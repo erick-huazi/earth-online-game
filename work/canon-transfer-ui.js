@@ -259,9 +259,9 @@
   function close() {
     if (busy) return;
     if (opener) history.back();
-    else location.replace('#canon-practice');
+    else location.replace('#play-hub');
   }
-  for (const id of ['practice-transfer','canon-transfer-link']) document.getElementById(id).addEventListener('click',event => {
+  for (const id of ['practice-transfer','canon-transfer-link','hub-transfer']) document.getElementById(id).addEventListener('click',event => {
     if (!(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) opener = event.currentTarget;
   });
   get('close').addEventListener('click',close);
@@ -270,10 +270,12 @@
     if (location.hash !== '#canon-transfer') {
       if (dialog.open) {
         dialog.close(); clearPreview(); diskCache.clear();
-        if (opener?.closest('dialog[open]')) opener.focus({preventScroll:true});
+        if (opener?.id === 'hub-transfer' || opener?.closest('dialog[open]')) opener.focus({preventScroll:true});
         opener = null;
       }
     } else if (!dialog.open) {
+      if (history.state?.fromHubTransfer) opener = document.getElementById('hub-transfer');
+      else if (opener?.id === 'hub-transfer') history.replaceState({...history.state,fromHubTransfer:true}, '');
       clearPreview(); get('status').textContent = '';
       dialog.showModal(); get('title').focus();
     }

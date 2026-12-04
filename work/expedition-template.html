@@ -1,7 +1,27 @@
 <section class="exp-hero" aria-labelledby="game-heading">
- <div class="exp-hero-copy"><p class="overline">EARTH ONLINE / 山河远征 · 第二季</p><h1 id="game-heading">入世一场。<br><em>这次，你能走多远？</em></h1><p class="exp-lead">一袋行粮，三枚书印，十二站未知山河。<br>没有标准答案。你的取舍，决定这次的归途。</p><div class="exp-hero-actions"><button id="exp-resume" class="primary" hidden>继续上次远征</button><button id="exp-daily-start" class="primary">挑战今日山河 <span>↗</span></button><button id="exp-free-start" class="outline">自由远征</button><a id="canon-entry" href="#daily-canon" class="outline" aria-haspopup="dialog">每日辨典 · 五题</a><a id="order-entry" href="#canon-order" class="outline" aria-haspopup="dialog">原典排简 · 三题</a></div><p class="exp-meta">约 3–5 分钟一局 · 离线可玩 · 自动续局</p><button id="start-game" class="quiet exp-classic-entry">进入经典剧情 · 33 场故事 →</button><a id="practice-entry" class="quiet exp-recall-link" href="#canon-practice" aria-haspopup="dialog">错题复习 →</a><a class="quiet exp-recall-link" href="earth-online-manual.html?from=expedition#recall">用我的摘录辨典 →</a><span id="journey-caption" class="exp-hidden-caption">原旅程存档保留</span></div>
+ <div class="exp-hero-copy"><p class="overline">EARTH ONLINE / 山河远征 · 第二季</p><h1 id="game-heading">入世一场。<br><em>这次，你能走多远？</em></h1><p class="exp-lead">一袋行粮，三枚书印，十二站未知山河。<br>没有标准答案。你的取舍，决定这次的归途。</p><div class="exp-hero-actions"><button id="exp-resume" class="primary" hidden>继续上次远征</button><button id="exp-daily-start" class="primary">挑战今日山河 <span>↗</span></button><button id="exp-free-start" class="outline">自由远征</button><a id="play-hub-entry" href="#play-hub" class="outline">我的游程</a></div><p class="exp-meta">约 3–5 分钟一局 · 离线可玩 · 自动续局</p></div>
  <div class="exp-hero-art" aria-hidden="true"><div class="exp-orbit orbit-one"></div><div class="exp-orbit orbit-two"></div><div class="exp-orbit orbit-three"></div><span class="exp-orbit-label">十二站山河 / 一次自己的选择</span><div class="exp-mountain m-back"></div><div class="exp-mountain m-front"></div><span class="exp-sun"></span><div class="exp-art-card card-a"><small>若水 · 从容</small><b>水</b><span>取舍之间<br>另有一条路</span></div><div class="exp-art-card card-b"><small>知行 · 行动</small><b>行</b><span>带着答案<br>去下一站</span></div><div class="exp-art-tag"><i></i> 同一开局，千种归途</div></div>
 </section>
+<nav id="play-hub" class="play-hub" aria-labelledby="hub-title" tabindex="-1">
+ <h2 id="hub-title">我的游程</h2>
+ <div class="hub-games">
+  <div class="hub-game">
+   <h3><a id="canon-entry" href="#daily-canon" aria-haspopup="dialog" aria-describedby="hub-daily-status">每日辨典</a></h3>
+   <p>读五句原文，猜各自出自哪部典籍。</p>
+   <div class="hub-progress"><span id="hub-daily-status">读取进度中</span><span id="hub-day"></span></div>
+  </div>
+  <div class="hub-game">
+   <h3><a id="order-entry" href="#canon-order" aria-haspopup="dialog" aria-describedby="hub-order-status">原典排简</a></h3>
+   <p>每题三段引文，排回原书的篇章顺序。</p>
+   <div class="hub-progress"><span id="hub-order-status">读取进度中</span><span>个人卷 · 三题</span></div>
+  </div>
+ </div>
+ <div class="hub-tools">
+  <div><h3>复习与存档</h3><ul><li><a id="practice-entry" href="#canon-practice" aria-haspopup="dialog">错题复习</a></li><li><a id="hub-calendar" href="#canon-calendar" aria-haspopup="dialog">辨典日历</a></li><li><a id="hub-transfer" href="#canon-transfer" aria-haspopup="dialog">辨典存档</a></li></ul></div>
+  <div><h3>故事与阅读</h3><ul><li><button type="button" id="start-game" aria-haspopup="dialog">经典剧情 · 33 场故事</button></li><li><a href="earth-online-manual.html?from=play-hub#recall">用我的摘录辨典</a></li><li><a href="earth-online-manual.html?from=play-hub#library">典籍书库</a></li></ul></div>
+ </div>
+ <span id="journey-caption" class="exp-hidden-caption"></span>
+</nav>
 <section id="expedition" class="exp-section" aria-labelledby="exp-heading" tabindex="-1">
  <div class="exp-section-head"><div><p class="overline">01 / THE EXPEDITION</p><h2 id="exp-heading">先上路，再找到答案。</h2></div><p class="exp-daily-tag">今日山河 <span id="exp-day"></span><small>每日零点 · 北京时间</small></p></div>
  <div id="exp-storage-warning" class="exp-warning" role="status" hidden></div>
@@ -14,7 +34,7 @@
    <div id="exp-play" hidden><div class="exp-board-top"><span id="exp-run-name"></span><div class="exp-toolbar"><button id="exp-export" class="exp-small-button">导出续局</button><button id="exp-new" class="exp-small-button">另开一局</button></div></div><div id="exp-track" class="exp-track" aria-label="远征进度"></div><div id="exp-resources" class="exp-resources" aria-label="当前资源"></div><div id="exp-relic-strip" class="exp-relic-strip" aria-label="已得书印"></div><div id="exp-stage"></div></div>
    <div class="exp-board-foot"><span>资源归零则归营 · 走完十二站结算</span><button id="exp-rules-open" class="exp-small-button">玩法与计分</button></div>
   </div>
-  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.12.html" class="exp-report-link">这次升级，融合了什么？ ↗</a></aside>
+  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.17.html" class="exp-report-link">本版项目与 Agent 评分</a></aside>
  </div>
  <p id="exp-status" class="exp-status" role="status" aria-live="polite"></p>
 </section>
