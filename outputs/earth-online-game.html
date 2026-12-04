@@ -234,24 +234,24 @@
 #order-dialog button {min-height:44px;min-width:44px;border:1px solid #81846c;border-radius:3px;padding:6px 12px;background:#f8f5eb;color:#2d432e;cursor:pointer;font:inherit}
 #order-dialog button.canon-primary {background:#355239;border-color:#355239;color:#fff;font-weight:600}
 #order-dialog button:disabled {opacity:.48;cursor:default}
-#order-heading,#order-score {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
+#order-heading,#order-score,#order-drill-heading {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
 #order-instructions,#order-pick,#order-breakdown,#order-storage {line-height:1.55;margin:4px 0 14px}
-#order-slips,#order-sources,#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
-#order-slips li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
+:is(#order-slips,#order-drill-slips,#order-sources,#order-drill-sources),#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
+:is(#order-slips,#order-drill-slips) li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
 #order-dialog blockquote {margin:2px 0 0;font:500 clamp(16px,3vw,20px)/1.55 "Songti SC",SimSun,serif;color:#2a382a}
 .order-slip-label {font:600 13px/1.5 system-ui;color:#625132}
 .order-controls {display:flex;gap:3px}
-#order-slips button {padding:4px;font:600 19px/1 system-ui}
-#order-slips button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
+:is(#order-slips,#order-drill-slips) button {padding:4px;font:600 19px/1 system-ui}
+:is(#order-slips,#order-drill-slips) button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
 #order-clue {padding:8px 10px;border-inline-start:3px solid #977c45;background:#ece5d3;color:#50401f;margin:8px 0}
 #order-dialog #order-submit,#order-dialog #order-next {margin-top:12px}
-#order-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
-#order-reveal h4,#order-recap h4 {margin:14px 0 6px}
-#order-sources li,#order-recap li {border-top:1px solid #c6c5ad;padding:8px 0}
+#order-verdict,#order-drill-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
+#order-reveal h4,#order-recap h4,#order-drill-reveal h4 {margin:14px 0 6px}
+#order-sources li,#order-recap li,#order-drill-sources li {border-top:1px solid #c6c5ad;padding:8px 0}
 #order-dialog .order-source {display:inline-block;min-height:44px;align-content:center}
 #order-recap p {margin:0}
 .order-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}#order-slips li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
+@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}:is(#order-slips,#order-drill-slips) li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
 
 .order-key-help{display:block;font-size:13px;color:#515744}
 @media (pointer:coarse){.order-key-help{display:none}}
@@ -289,6 +289,10 @@
 #order-duel-rows td[data-outcome="assisted"] {color:#685022}
 #order-duel-rows td[data-outcome="wrong"] {color:#713d31}
 @media(max-width:380px){.order-receipt-actions input{padding-inline:6px;font-size:15px}#order-results th,#order-results td{padding-inline:3px}}
+
+#order-drill-exit {margin-top:12px}
+#order-drill-note {margin:6px 0 10px;color:#43543b;line-height:1.55}
+#order-drill-progress {margin:0 0 6px;font-size:14px;color:#44543c}
 </style></head>
 <body>
 <noscript><p style="padding:24px;color:#ede9d9;background:#141e1a">山河远征需要启用 JavaScript 才能游玩；典籍手册的正文仍可直接阅读。</p></noscript>
@@ -451,6 +455,8 @@
     <section id="order-finished" aria-labelledby="order-score" hidden>
       <h3 id="order-score" tabindex="-1"></h3>
       <p id="order-breakdown"></p>
+      <p id="order-drill-note"></p>
+      <button id="order-drill-start" type="button" hidden>重练待巩固题</button>
       <section id="order-results" aria-labelledby="order-results-title">
         <h4 id="order-results-title">同卷成绩对照</h4>
         <p>和做完同一卷的朋友交换回执，就能逐题比一比。</p>
@@ -482,6 +488,25 @@
       </section>
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
+    </section>
+    <section id="order-drill" aria-labelledby="order-drill-heading" hidden>
+      <p id="order-drill-progress"></p>
+      <h3 id="order-drill-heading" tabindex="-1"></h3>
+      <div id="order-drill-edit" hidden>
+        <p>从上到下按馆藏章节的先后排列。<span class="order-key-help">聚焦箭头后，可按 Alt + ↑ / ↓ 移位。</span></p>
+        <ol id="order-drill-slips" aria-label="练习排列"></ol>
+        <button id="order-drill-submit" type="button" class="canon-primary">确认练习顺序</button>
+      </div>
+      <div id="order-drill-reveal" hidden>
+        <p id="order-drill-verdict" tabindex="-1"></p>
+        <p id="order-drill-pick"></p>
+        <h4>馆藏章节顺序</h4>
+        <ol id="order-drill-sources"></ol>
+        <button id="order-drill-next" type="button" class="canon-primary">继续练习</button>
+      </div>
+      <p id="order-drill-done" hidden>本卷的待巩固题已全部独立排对。</p>
+      <p id="order-drill-storage" role="status" hidden>浏览器无法暂存练习，刷新会丢失这次练习进度。</p>
+      <button id="order-drill-exit" type="button">返回本卷成绩</button>
     </section>
     <details id="order-sharing" hidden>
       <summary>分享同卷或输入口令</summary>
@@ -6911,9 +6936,141 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   else globalThis.EarthCanonOrder = api;
 })();
 
+// Review a completed player's eligible hands without writing to the original run.
+(() => {
+  'use strict';
+  const node = typeof module === 'object' && module.exports;
+  const canon = node ? require('./canon-order.js') : globalThis.EarthCanonOrder;
+  const version = 'canon-order-drill-v1';
+  const freeze = Object.freeze;
+
+  function opening(seed, queue) {
+    if (!queue.length) return freeze([]);
+    return freeze(canon.rounds(seed)[queue[0]].cards.map(card => card.id));
+  }
+
+  function create(raw) {
+    const original = canon.restore(raw);
+    if (!original || canon.phase(original) !== 'finished') return null;
+    const {seed, answers} = original;
+    const hands = canon.rounds(seed);
+    const targets = [];
+    // The same seed and public receipt can arise from different wrong orders
+    // or different uses of a clue. Bind to all three exact personal submissions.
+    const fingerprints = answers.map((answer, index) => {
+      if (answer.hinted || !canon.isCorrect(seed, index, answer.order)) targets.push(index);
+      const ids = hands[index].cards.map(card => card.id);
+      return answer.order.map(id => ids.indexOf(id)).join('') + Number(answer.hinted);
+    });
+    freeze(targets);
+    return freeze({
+      version, binding:[original.rules, seed, ...fingerprints].join('|'), seed,
+      targets, queue:targets, missed:freeze([]), pass:1,
+      phase:targets.length ? 'arrange' : 'finished', order:opening(seed, targets),
+      solved:freeze(targets.map(() => null))
+    });
+  }
+
+  function validList(list, targets) {
+    if (!Array.isArray(list) || list.length > targets.length) return false;
+    let last = -1;
+    for (const index of list) {
+      if (!targets.includes(index) || index <= last) return false;
+      last = index;
+    }
+    return true;
+  }
+
+  function restore(original, raw) {
+    const start = create(original);
+    if (!start || !raw || raw.version !== version || raw.binding !== start.binding || raw.seed !== start.seed) return null;
+    const {targets, seed} = start;
+    const {queue, missed, solved, phase, order, pass} = raw;
+    if (!Array.isArray(raw.targets) || raw.targets.length !== targets.length ||
+        !targets.every((index, i) => raw.targets[i] === index) ||
+        !Number.isSafeInteger(pass) || pass < 1 || (!targets.length && pass !== 1) ||
+        !validList(queue, targets) || !validList(missed, targets) ||
+        !Array.isArray(solved) || solved.length !== targets.length || !Array.isArray(order)) return null;
+
+    // A submitted wrong order moves to the next pass only after its reveal.
+    // Each other eligible hand must carry the actual order that mastered it.
+    const cleanSolved = [];
+    for (const [i, index] of targets.entries()) {
+      if (queue.includes(index) || missed.includes(index)) {
+        if (solved[i] !== null) return null;
+        cleanSolved.push(null);
+      } else {
+        if (!canon.isCorrect(seed, index, solved[i])) return null;
+        cleanSolved.push(freeze(solved[i].slice()));
+      }
+    }
+    if (phase === 'finished') {
+      if (queue.length || missed.length || order.length) return null;
+    } else {
+      if ((phase !== 'arrange' && phase !== 'reveal') || !queue.length ||
+          missed.some(index => index >= queue[0])) return null;
+      // In the first pass, no later hand can already be mastered or missed.
+      if (pass === 1 && targets.some(index => index >= queue[0] && !queue.includes(index))) return null;
+      const hand = canon.rounds(seed)[queue[0]];
+      if (order.length !== hand.cards.length || !hand.cards.every(card => order.includes(card.id))) return null;
+    }
+    return freeze({...start, queue:freeze(queue.slice()), missed:freeze(missed.slice()),
+      solved:freeze(cleanSolved), phase, order:freeze(order.slice()), pass});
+  }
+
+  function move(state, cardId, delta) {
+    if (state.phase !== 'arrange' || (delta !== -1 && delta !== 1)) return state;
+    const from = state.order.indexOf(cardId);
+    const to = from + delta;
+    if (from < 0 || to < 0 || to >= state.order.length) return state;
+    const order = state.order.slice();
+    [order[from], order[to]] = [order[to], order[from]];
+    return freeze({...state, order:freeze(order)});
+  }
+
+  function submit(state) {
+    return state.phase === 'arrange' ? freeze({...state, phase:'reveal'}) : state;
+  }
+
+  function answeredCorrectly(state) {
+    return state.phase === 'reveal' && canon.isCorrect(state.seed, state.queue[0], state.order);
+  }
+
+  function next(state) {
+    if (state.phase !== 'reveal') return state;
+    const index = state.queue[0];
+    let queue = state.queue.slice(1);
+    let missed = state.missed;
+    let solved = state.solved;
+    let pass = state.pass;
+    if (answeredCorrectly(state)) {
+      solved = solved.slice();
+      solved[state.targets.indexOf(index)] = state.order;
+    } else {
+      missed = missed.concat(index);
+    }
+    if (!queue.length && missed.length) {
+      queue = missed;
+      missed = [];
+      pass = Math.min(pass + 1, Number.MAX_SAFE_INTEGER);
+    }
+    return freeze({...state, queue:freeze(queue), missed:freeze(missed), solved:freeze(solved),
+      pass, order:opening(state.seed, queue), phase:queue.length ? 'arrange' : 'finished'});
+  }
+
+  function progress(state) {
+    return {total:state.targets.length, mastered:state.solved.filter(Boolean).length + Number(answeredCorrectly(state))};
+  }
+
+  const api = freeze({create, restore, move, submit, next, progress});
+  if (node) module.exports = api;
+  else globalThis.EarthCanonOrderDrill = api;
+})();
+
 (() => {
   'use strict';
   const engine = window.EarthCanonOrder;
+  const practice = window.EarthCanonOrderDrill;
   const get = name => document.getElementById('order-' + name);
   const dialog = get('dialog');
   const names = ['甲简','乙简','丙简'];
@@ -6930,6 +7087,8 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   let generation = 0;
   let busy = false;
   const peerCache = new Map();
+  const drillCache = new Map();
+  let drill = null;
   let displayedPeer = '';
   const outcomeLabels = {independent:'独立排对', assisted:'借线索排对', wrong:'顺序有误'};
 
@@ -6989,8 +7148,8 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       return li;
     });
   }
-  function arrange(round) {
-    const rows=state.order.map((id,index) => {
+  function slips(round, order) {
+    return order.map((id,index) => {
       const card=byId(round,id), name=slipName(round,id);
       const li=document.createElement('li'); li.dataset.slip=id;
       const text=document.createElement('div'), label=document.createElement('span');
@@ -7004,13 +7163,15 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
         button.setAttribute('aria-label',word+name+'，当前第 '+(index+1)+' 位');
         button.setAttribute('aria-keyshortcuts','Alt+ArrowUp Alt+ArrowDown');
         button.title=word+name+'（Alt + ↑ / ↓）';
-        button.disabled=index+delta<0 || index+delta>=state.order.length;
+        button.disabled=index+delta<0 || index+delta>=order.length;
         controls.append(button);
       }
       li.append(text,controls);
       return li;
     });
-    get('slips').replaceChildren(...rows);
+  }
+  function arrange(round) {
+    get('slips').replaceChildren(...slips(round,state.order));
     get('hint').hidden=state.hinted;
     get('clue').hidden=!state.hinted;
     get('clue').textContent=state.hinted
@@ -7079,6 +7240,81 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     get('duel-own').textContent='';
     get('duel-peer').textContent='';
   }
+  // Normal and invited games each have a single, tab-local practice slot.
+  function readDrill() {
+    const key=slot+':drill';
+    if (!temporary.has(key)) {
+      try {
+        const raw=sessionStorage.getItem(key);
+        drillCache.set(key,raw && raw.length<32000 ? JSON.parse(raw) : null);
+      } catch (error) {
+        if (error instanceof SyntaxError) drillCache.delete(key);
+        else temporary.add(key);
+      }
+    }
+    const saved=drillCache.get(key);
+    if (!saved || typeof saved.active!=='boolean') return null;
+    const run=practice.restore(state,saved.run);
+    return run ? {active:saved.active,run} : null;
+  }
+  function writeDrill(run,active) {
+    const key=slot+':drill', record={active,run};
+    drillCache.set(key,record);
+    if (!temporary.has(key)) {
+      try {sessionStorage.setItem(key,JSON.stringify(record));}
+      catch {temporary.add(key);}
+    }
+  }
+  function clearDrillView() {
+    drill=null;
+    get('drill').hidden=true;
+    get('drill-slips').replaceChildren();
+    get('drill-sources').replaceChildren();
+  }
+  function renderDrill(focus) {
+    const {mastered,total}=practice.progress(drill);
+    const done=drill.phase==='finished', editing=drill.phase==='arrange';
+    get('drill').hidden=false;
+    get('finished').hidden=true;
+    get('turn').hidden=true;
+    get('sharing').hidden=true;
+    get('return-normal').hidden=true;
+    get('title').textContent='排简重练';
+    get('drill-progress').textContent='第 '+drill.pass+' 轮 · 已独立排对 '+mastered+' / '+total+' 题';
+    get('drill-edit').hidden=!editing;
+    get('drill-reveal').hidden=editing || done;
+    get('drill-done').hidden=!done;
+    get('drill-storage').hidden=!temporary.has(slot+':drill');
+    get('drill-sources').replaceChildren();
+    get('drill-slips').replaceChildren();
+    get('drill-verdict').textContent='';
+    get('drill-pick').textContent='';
+    if (done) {
+      get('drill-heading').textContent='重练完成';
+    } else {
+      const index=drill.queue[0], round=engine.rounds(state.seed)[index];
+      get('drill-heading').textContent='原卷第 '+(index+1)+' 题 · 《'+bookName(round.bookId)+'》';
+      if (editing) get('drill-slips').replaceChildren(...slips(round,drill.order));
+      else {
+        const correct=engine.isCorrect(state.seed,index,drill.order);
+        get('drill-verdict').textContent=correct?'独立排对了。':'顺序有误，下一轮再试这题。';
+        get('drill-pick').textContent='这次的排列：'+sequence(round,drill.order)+'。';
+        get('drill-sources').replaceChildren(...sourceRows(round));
+        get('drill-next').textContent=mastered===total?'查看重练结果':drill.queue.length===1?'进入下一轮':'下一题';
+      }
+    }
+    if (focus) get(!done && !editing?'drill-verdict':'drill-heading').focus();
+  }
+  function drillEntry(saved) {
+    const run=saved?.run || practice.create(state);
+    const count=run.targets.length, done=run.phase==='finished';
+    const button=get('drill-start');
+    get('drill-note').textContent=!count?'三题均已独立排对。':done
+      ? '本卷的 '+count+' 道待巩固题已完成重练。'
+      : '有 '+count+' 道题曾排错或借过线索，可再试一次。';
+    button.hidden=done;
+    button.textContent=saved?'继续重练':'重练待巩固题';
+  }
   function render(focus) {
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
@@ -7095,6 +7331,14 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
     get('edit').hidden=phase!=='arrange';
     get('reveal').hidden=phase!=='reveal';
     if (phase==='finished') {
+      const savedDrill=readDrill();
+      if (savedDrill?.active) {
+        drill=savedDrill.run;
+        renderDrill(focus);
+        return;
+      }
+      clearDrillView();
+      drillEntry(savedDrill);
       get('receipt').value=engine.encodeReceipt(state);
       renderDuel(readPeer());
       const summary=engine.summary(state);
@@ -7111,6 +7355,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (focus) get('score').focus();
       return;
     }
+    clearDrillView();
     if (get('receipt').value) resetResults();
     const round=rounds[state.index];
     get('heading').textContent='第 '+(state.index+1)+' / 3 题 · 《'+bookName(round.bookId)+'》';
@@ -7151,30 +7396,63 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
       if (after) after();
     });
   }
-  function move(button,delta) {
-    const id=button.closest('[data-slip]').dataset.slip;
-    mutate(s=>engine.move(s,id,delta),()=>{
-      const row=Array.from(get('slips').children).find(item=>item.dataset.slip===id);
-      const candidate=row.querySelector('[data-move="'+button.dataset.move+'"]');
-      (candidate.disabled?row.querySelector('button:enabled'):candidate).focus();
-      get('live').textContent=slipName(engine.rounds(state.seed)[state.index],id)+'已移至第 '+(state.order.indexOf(id)+1)+' 位。';
+  function mutateDrill(action,after) {
+    withCurrent(current=>{
+      if (!drill || engine.phase(current)!=='finished') return;
+      const next=action(drill);
+      if (next===drill) return;
+      drill=next;
+      writeDrill(drill,true);
+      renderDrill(!after);
+      if (after) after();
     });
   }
-  get('slips').addEventListener('click',event=>{
-    const button=event.target.closest('[data-move]');
-    if (button && !button.disabled) move(button,button.dataset.move==='up'?-1:1);
-  });
-  get('slips').addEventListener('keydown',event=>{
-    const button=event.target.closest('[data-move]');
-    if (!button || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        !['ArrowUp','ArrowDown'].includes(event.key)) return;
-    event.preventDefault();
-    move(button,event.key==='ArrowUp'?-1:1);
-  });
+  function move(button,delta,training) {
+    const id=button.closest('[data-slip]').dataset.slip;
+    const list=get(training?'drill-slips':'slips');
+    const change=training ? mutateDrill : mutate;
+    change(s=>(training?practice:engine).move(s,id,delta),()=>{
+      const row=Array.from(list.children).find(item=>item.dataset.slip===id);
+      const candidate=row.querySelector('[data-move="'+button.dataset.move+'"]');
+      (candidate.disabled?row.querySelector('button:enabled'):candidate).focus();
+      const index=training?drill.queue[0]:state.index;
+      const position=(training?drill:state).order.indexOf(id)+1;
+      get('live').textContent=slipName(engine.rounds(state.seed)[index],id)+'已移至第 '+position+' 位。';
+    });
+  }
+  for (const list of [get('slips'),get('drill-slips')]) {
+    const training=list===get('drill-slips');
+    list.addEventListener('click',event=>{
+      const button=event.target.closest('[data-move]');
+      if (button && !button.disabled) move(button,button.dataset.move==='up'?-1:1,training);
+    });
+    list.addEventListener('keydown',event=>{
+      const button=event.target.closest('[data-move]');
+      if (!button || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+          !['ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      move(button,event.key==='ArrowUp'?-1:1,training);
+    });
+  }
   get('hint').addEventListener('click',()=>mutate(engine.useHint,()=>get('clue').focus()));
   get('submit').addEventListener('click',()=>mutate(engine.submit));
   get('next').addEventListener('click',()=>mutate(engine.next));
   get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  get('drill-start').addEventListener('click',()=>withCurrent(current=>{
+    if (engine.phase(current)!=='finished') return;
+    const run=readDrill()?.run || practice.create(current);
+    if (run.phase==='finished') return;
+    drill=run;
+    writeDrill(drill,true);
+    renderDrill(true);
+  }));
+  get('drill-submit').addEventListener('click',()=>mutateDrill(practice.submit));
+  get('drill-next').addEventListener('click',()=>mutateDrill(practice.next));
+  get('drill-exit').addEventListener('click',()=>withCurrent(()=>{
+    if (!drill) return;
+    writeDrill(drill,false);
+    render(true);
+  }));
   function withCurrentPeer(action) {
     const expected=displayedPeer;
     withCurrent(current=>{
@@ -7305,6 +7583,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   function showInvite(saved) {
+    clearDrillView();
     resetResults();
     state=null;
     offeredAgainst=saved?.seed ?? null;
@@ -7340,6 +7619,8 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
   function route() {
     const hash=location.hash;
     if (hash===activeHash) return;
+    if (drill) writeDrill(drill,false);
+    clearDrillView();
     activeHash=hash;
     const view=++generation;
     busy=false;

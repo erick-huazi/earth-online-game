@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const engine = window.EarthCanonOrder;
+  const practice = window.EarthCanonOrderDrill;
   const get = name => document.getElementById('order-' + name);
   const dialog = get('dialog');
   const names = ['甲简','乙简','丙简'];
@@ -17,6 +18,8 @@
   let generation = 0;
   let busy = false;
   const peerCache = new Map();
+  const drillCache = new Map();
+  let drill = null;
   let displayedPeer = '';
   const outcomeLabels = {independent:'独立排对', assisted:'借线索排对', wrong:'顺序有误'};
 
@@ -76,8 +79,8 @@
       return li;
     });
   }
-  function arrange(round) {
-    const rows=state.order.map((id,index) => {
+  function slips(round, order) {
+    return order.map((id,index) => {
       const card=byId(round,id), name=slipName(round,id);
       const li=document.createElement('li'); li.dataset.slip=id;
       const text=document.createElement('div'), label=document.createElement('span');
@@ -91,13 +94,15 @@
         button.setAttribute('aria-label',word+name+'，当前第 '+(index+1)+' 位');
         button.setAttribute('aria-keyshortcuts','Alt+ArrowUp Alt+ArrowDown');
         button.title=word+name+'（Alt + ↑ / ↓）';
-        button.disabled=index+delta<0 || index+delta>=state.order.length;
+        button.disabled=index+delta<0 || index+delta>=order.length;
         controls.append(button);
       }
       li.append(text,controls);
       return li;
     });
-    get('slips').replaceChildren(...rows);
+  }
+  function arrange(round) {
+    get('slips').replaceChildren(...slips(round,state.order));
     get('hint').hidden=state.hinted;
     get('clue').hidden=!state.hinted;
     get('clue').textContent=state.hinted
@@ -166,6 +171,81 @@
     get('duel-own').textContent='';
     get('duel-peer').textContent='';
   }
+  // Normal and invited games each have a single, tab-local practice slot.
+  function readDrill() {
+    const key=slot+':drill';
+    if (!temporary.has(key)) {
+      try {
+        const raw=sessionStorage.getItem(key);
+        drillCache.set(key,raw && raw.length<32000 ? JSON.parse(raw) : null);
+      } catch (error) {
+        if (error instanceof SyntaxError) drillCache.delete(key);
+        else temporary.add(key);
+      }
+    }
+    const saved=drillCache.get(key);
+    if (!saved || typeof saved.active!=='boolean') return null;
+    const run=practice.restore(state,saved.run);
+    return run ? {active:saved.active,run} : null;
+  }
+  function writeDrill(run,active) {
+    const key=slot+':drill', record={active,run};
+    drillCache.set(key,record);
+    if (!temporary.has(key)) {
+      try {sessionStorage.setItem(key,JSON.stringify(record));}
+      catch {temporary.add(key);}
+    }
+  }
+  function clearDrillView() {
+    drill=null;
+    get('drill').hidden=true;
+    get('drill-slips').replaceChildren();
+    get('drill-sources').replaceChildren();
+  }
+  function renderDrill(focus) {
+    const {mastered,total}=practice.progress(drill);
+    const done=drill.phase==='finished', editing=drill.phase==='arrange';
+    get('drill').hidden=false;
+    get('finished').hidden=true;
+    get('turn').hidden=true;
+    get('sharing').hidden=true;
+    get('return-normal').hidden=true;
+    get('title').textContent='排简重练';
+    get('drill-progress').textContent='第 '+drill.pass+' 轮 · 已独立排对 '+mastered+' / '+total+' 题';
+    get('drill-edit').hidden=!editing;
+    get('drill-reveal').hidden=editing || done;
+    get('drill-done').hidden=!done;
+    get('drill-storage').hidden=!temporary.has(slot+':drill');
+    get('drill-sources').replaceChildren();
+    get('drill-slips').replaceChildren();
+    get('drill-verdict').textContent='';
+    get('drill-pick').textContent='';
+    if (done) {
+      get('drill-heading').textContent='重练完成';
+    } else {
+      const index=drill.queue[0], round=engine.rounds(state.seed)[index];
+      get('drill-heading').textContent='原卷第 '+(index+1)+' 题 · 《'+bookName(round.bookId)+'》';
+      if (editing) get('drill-slips').replaceChildren(...slips(round,drill.order));
+      else {
+        const correct=engine.isCorrect(state.seed,index,drill.order);
+        get('drill-verdict').textContent=correct?'独立排对了。':'顺序有误，下一轮再试这题。';
+        get('drill-pick').textContent='这次的排列：'+sequence(round,drill.order)+'。';
+        get('drill-sources').replaceChildren(...sourceRows(round));
+        get('drill-next').textContent=mastered===total?'查看重练结果':drill.queue.length===1?'进入下一轮':'下一题';
+      }
+    }
+    if (focus) get(!done && !editing?'drill-verdict':'drill-heading').focus();
+  }
+  function drillEntry(saved) {
+    const run=saved?.run || practice.create(state);
+    const count=run.targets.length, done=run.phase==='finished';
+    const button=get('drill-start');
+    get('drill-note').textContent=!count?'三题均已独立排对。':done
+      ? '本卷的 '+count+' 道待巩固题已完成重练。'
+      : '有 '+count+' 道题曾排错或借过线索，可再试一次。';
+    button.hidden=done;
+    button.textContent=saved?'继续重练':'重练待巩固题';
+  }
   function render(focus) {
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
@@ -182,6 +262,14 @@
     get('edit').hidden=phase!=='arrange';
     get('reveal').hidden=phase!=='reveal';
     if (phase==='finished') {
+      const savedDrill=readDrill();
+      if (savedDrill?.active) {
+        drill=savedDrill.run;
+        renderDrill(focus);
+        return;
+      }
+      clearDrillView();
+      drillEntry(savedDrill);
       get('receipt').value=engine.encodeReceipt(state);
       renderDuel(readPeer());
       const summary=engine.summary(state);
@@ -198,6 +286,7 @@
       if (focus) get('score').focus();
       return;
     }
+    clearDrillView();
     if (get('receipt').value) resetResults();
     const round=rounds[state.index];
     get('heading').textContent='第 '+(state.index+1)+' / 3 题 · 《'+bookName(round.bookId)+'》';
@@ -238,30 +327,63 @@
       if (after) after();
     });
   }
-  function move(button,delta) {
-    const id=button.closest('[data-slip]').dataset.slip;
-    mutate(s=>engine.move(s,id,delta),()=>{
-      const row=Array.from(get('slips').children).find(item=>item.dataset.slip===id);
-      const candidate=row.querySelector('[data-move="'+button.dataset.move+'"]');
-      (candidate.disabled?row.querySelector('button:enabled'):candidate).focus();
-      get('live').textContent=slipName(engine.rounds(state.seed)[state.index],id)+'已移至第 '+(state.order.indexOf(id)+1)+' 位。';
+  function mutateDrill(action,after) {
+    withCurrent(current=>{
+      if (!drill || engine.phase(current)!=='finished') return;
+      const next=action(drill);
+      if (next===drill) return;
+      drill=next;
+      writeDrill(drill,true);
+      renderDrill(!after);
+      if (after) after();
     });
   }
-  get('slips').addEventListener('click',event=>{
-    const button=event.target.closest('[data-move]');
-    if (button && !button.disabled) move(button,button.dataset.move==='up'?-1:1);
-  });
-  get('slips').addEventListener('keydown',event=>{
-    const button=event.target.closest('[data-move]');
-    if (!button || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        !['ArrowUp','ArrowDown'].includes(event.key)) return;
-    event.preventDefault();
-    move(button,event.key==='ArrowUp'?-1:1);
-  });
+  function move(button,delta,training) {
+    const id=button.closest('[data-slip]').dataset.slip;
+    const list=get(training?'drill-slips':'slips');
+    const change=training ? mutateDrill : mutate;
+    change(s=>(training?practice:engine).move(s,id,delta),()=>{
+      const row=Array.from(list.children).find(item=>item.dataset.slip===id);
+      const candidate=row.querySelector('[data-move="'+button.dataset.move+'"]');
+      (candidate.disabled?row.querySelector('button:enabled'):candidate).focus();
+      const index=training?drill.queue[0]:state.index;
+      const position=(training?drill:state).order.indexOf(id)+1;
+      get('live').textContent=slipName(engine.rounds(state.seed)[index],id)+'已移至第 '+position+' 位。';
+    });
+  }
+  for (const list of [get('slips'),get('drill-slips')]) {
+    const training=list===get('drill-slips');
+    list.addEventListener('click',event=>{
+      const button=event.target.closest('[data-move]');
+      if (button && !button.disabled) move(button,button.dataset.move==='up'?-1:1,training);
+    });
+    list.addEventListener('keydown',event=>{
+      const button=event.target.closest('[data-move]');
+      if (!button || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+          !['ArrowUp','ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      move(button,event.key==='ArrowUp'?-1:1,training);
+    });
+  }
   get('hint').addEventListener('click',()=>mutate(engine.useHint,()=>get('clue').focus()));
   get('submit').addEventListener('click',()=>mutate(engine.submit));
   get('next').addEventListener('click',()=>mutate(engine.next));
   get('again').addEventListener('click',()=>mutate(()=>{get('review').open=false;return fresh();}));
+  get('drill-start').addEventListener('click',()=>withCurrent(current=>{
+    if (engine.phase(current)!=='finished') return;
+    const run=readDrill()?.run || practice.create(current);
+    if (run.phase==='finished') return;
+    drill=run;
+    writeDrill(drill,true);
+    renderDrill(true);
+  }));
+  get('drill-submit').addEventListener('click',()=>mutateDrill(practice.submit));
+  get('drill-next').addEventListener('click',()=>mutateDrill(practice.next));
+  get('drill-exit').addEventListener('click',()=>withCurrent(()=>{
+    if (!drill) return;
+    writeDrill(drill,false);
+    render(true);
+  }));
   function withCurrentPeer(action) {
     const expected=displayedPeer;
     withCurrent(current=>{
@@ -392,6 +514,7 @@
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   function showInvite(saved) {
+    clearDrillView();
     resetResults();
     state=null;
     offeredAgainst=saved?.seed ?? null;
@@ -427,6 +550,8 @@
   function route() {
     const hash=location.hash;
     if (hash===activeHash) return;
+    if (drill) writeDrill(drill,false);
+    clearDrillView();
     activeHash=hash;
     const view=++generation;
     busy=false;

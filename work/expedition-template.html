@@ -154,6 +154,8 @@
     <section id="order-finished" aria-labelledby="order-score" hidden>
       <h3 id="order-score" tabindex="-1"></h3>
       <p id="order-breakdown"></p>
+      <p id="order-drill-note"></p>
+      <button id="order-drill-start" type="button" hidden>重练待巩固题</button>
       <section id="order-results" aria-labelledby="order-results-title">
         <h4 id="order-results-title">同卷成绩对照</h4>
         <p>和做完同一卷的朋友交换回执，就能逐题比一比。</p>
@@ -185,6 +187,25 @@
       </section>
       <button id="order-again" type="button" class="canon-primary">再开一局</button>
       <details id="order-review"><summary>回看三题与原书</summary><div id="order-recap"></div></details>
+    </section>
+    <section id="order-drill" aria-labelledby="order-drill-heading" hidden>
+      <p id="order-drill-progress"></p>
+      <h3 id="order-drill-heading" tabindex="-1"></h3>
+      <div id="order-drill-edit" hidden>
+        <p>从上到下按馆藏章节的先后排列。<span class="order-key-help">聚焦箭头后，可按 Alt + ↑ / ↓ 移位。</span></p>
+        <ol id="order-drill-slips" aria-label="练习排列"></ol>
+        <button id="order-drill-submit" type="button" class="canon-primary">确认练习顺序</button>
+      </div>
+      <div id="order-drill-reveal" hidden>
+        <p id="order-drill-verdict" tabindex="-1"></p>
+        <p id="order-drill-pick"></p>
+        <h4>馆藏章节顺序</h4>
+        <ol id="order-drill-sources"></ol>
+        <button id="order-drill-next" type="button" class="canon-primary">继续练习</button>
+      </div>
+      <p id="order-drill-done" hidden>本卷的待巩固题已全部独立排对。</p>
+      <p id="order-drill-storage" role="status" hidden>浏览器无法暂存练习，刷新会丢失这次练习进度。</p>
+      <button id="order-drill-exit" type="button">返回本卷成绩</button>
     </section>
     <details id="order-sharing" hidden>
       <summary>分享同卷或输入口令</summary>

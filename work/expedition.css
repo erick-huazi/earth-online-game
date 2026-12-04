@@ -227,24 +227,24 @@
 #order-dialog button {min-height:44px;min-width:44px;border:1px solid #81846c;border-radius:3px;padding:6px 12px;background:#f8f5eb;color:#2d432e;cursor:pointer;font:inherit}
 #order-dialog button.canon-primary {background:#355239;border-color:#355239;color:#fff;font-weight:600}
 #order-dialog button:disabled {opacity:.48;cursor:default}
-#order-heading,#order-score {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
+#order-heading,#order-score,#order-drill-heading {margin:0 0 8px;font:600 clamp(20px,4vw,28px)/1.45 "Songti SC",SimSun,serif;color:#263728}
 #order-instructions,#order-pick,#order-breakdown,#order-storage {line-height:1.55;margin:4px 0 14px}
-#order-slips,#order-sources,#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
-#order-slips li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
+:is(#order-slips,#order-drill-slips,#order-sources,#order-drill-sources),#order-recap ol {margin:0 0 14px;list-style:none;padding:0}
+:is(#order-slips,#order-drill-slips) li {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:#faf7ec;border-block:1px solid #c8b993;border-inline-start:4px solid #a4854e;padding:9px 10px;margin:0 0 7px}
 #order-dialog blockquote {margin:2px 0 0;font:500 clamp(16px,3vw,20px)/1.55 "Songti SC",SimSun,serif;color:#2a382a}
 .order-slip-label {font:600 13px/1.5 system-ui;color:#625132}
 .order-controls {display:flex;gap:3px}
-#order-slips button {padding:4px;font:600 19px/1 system-ui}
-#order-slips button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
+:is(#order-slips,#order-drill-slips) button {padding:4px;font:600 19px/1 system-ui}
+:is(#order-slips,#order-drill-slips) button:not(:disabled):hover,#order-dialog button#order-hint:hover {background:#e6ead9}
 #order-clue {padding:8px 10px;border-inline-start:3px solid #977c45;background:#ece5d3;color:#50401f;margin:8px 0}
 #order-dialog #order-submit,#order-dialog #order-next {margin-top:12px}
-#order-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
-#order-reveal h4,#order-recap h4 {margin:14px 0 6px}
-#order-sources li,#order-recap li {border-top:1px solid #c6c5ad;padding:8px 0}
+#order-verdict,#order-drill-verdict {font-size:20px;font-weight:650;color:#263d2a;margin:4px 0}
+#order-reveal h4,#order-recap h4,#order-drill-reveal h4 {margin:14px 0 6px}
+#order-sources li,#order-recap li,#order-drill-sources li {border-top:1px solid #c6c5ad;padding:8px 0}
 #order-dialog .order-source {display:inline-block;min-height:44px;align-content:center}
 #order-recap p {margin:0}
 .order-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}#order-slips li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
+@media(max-width:420px){#order-dialog .canon-body{padding:14px 12px 18px}:is(#order-slips,#order-drill-slips) li{grid-template-columns:minmax(0,1fr) 44px}.order-controls{flex-direction:column}}
 
 .order-key-help{display:block;font-size:13px;color:#515744}
 @media (pointer:coarse){.order-key-help{display:none}}
@@ -282,3 +282,7 @@
 #order-duel-rows td[data-outcome="assisted"] {color:#685022}
 #order-duel-rows td[data-outcome="wrong"] {color:#713d31}
 @media(max-width:380px){.order-receipt-actions input{padding-inline:6px;font-size:15px}#order-results th,#order-results td{padding-inline:3px}}
+
+#order-drill-exit {margin-top:12px}
+#order-drill-note {margin:6px 0 10px;color:#43543b;line-height:1.55}
+#order-drill-progress {margin:0 0 6px;font-size:14px;color:#44543c}
