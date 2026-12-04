@@ -29,6 +29,8 @@ description: 验收地球 Online 的远征、每日辨典、摘录挑战和阅�
 
 改动涉及共享引擎或保存逻辑时，运行 `npm test`。若浏览器验收失败，保留输入、界面状态和失败断言，核对成品是否重建，再判断是选择器失效还是玩家操作被打断。反馈中区分已在本机验证和已在公网验证的结果。
 
+错序讲评用 `npm run test:order-analysis` 验收。先从馆藏章节独立确定三简顺序，提交一个有多处颠倒的答案，核对讲评的关系、每一步实际换位及前后边界。再验证全对题、重练与已完成旧卷。用键盘展开和折叠，并检查未提交时讲评入口未出现。场景按初始状态、玩家操作和可观察结果组织。[Playwright Test Planner Agent](https://github.com/microsoft/playwright/blob/2b9f878491699cbf85272fa8a36959174c2b4911/packages/playwright/src/agents/playwright-test-planner.agent.md)
+
 排简重练用 `npm run test:order-drill` 验收。先做出一份有独立正确、借线索正确和错误首答的原卷，保存其回执和朋友对照。只重练后两题，故意错一次再独立排对，核对重现次序、刷新后的题面、原书定位和返回后的首答。规则层用 27 种首答组合检查选题与恢复。[Property-Based Testing 技能](https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/SKILL.md)
 
 同卷成绩用 `npm run test:order-results` 验收。让两位玩家用不同方式做完同一卷，互换从结算页实际取得的回执。用作答时观察到的结果逐格核对双方，再试异卷、刷新和撤下；保存前后比较原局记录。协议的 27 种结果组合交给规则测试覆盖。[E2E Testing Patterns 技能](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/developer-essentials/skills/e2e-testing-patterns/SKILL.md)

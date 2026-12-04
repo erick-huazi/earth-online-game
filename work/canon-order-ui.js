@@ -60,6 +60,83 @@
   function slipName(round, id) { return names[round.cards.findIndex(card => card.id === id)]; }
   function sequence(round, ids) { return ids.map(id => slipName(round,id)).join(' → '); }
   function byId(round,id) { return round.cards.find(card => card.id === id); }
+  function orderAnalysis(round, submitted, id) {
+    const {correctPairs, reversedPairs, steps} = window.EarthCanonOrderAnalysis.analyze(round,submitted);
+    const name = cardId => slipName(round,cardId);
+    const panel = document.createElement(reversedPairs.length ? 'details' : 'p');
+    panel.className = 'order-analysis';
+    panel.dataset.analysis = '';
+    if (id) panel.id = id;
+    const score = document.createElement('span');
+    score.dataset.analysisScore = '';
+    score.textContent = correctPairs + ' / 3';
+    if (!reversedPairs.length) {
+      panel.append('先后关系排对 ',score,' 组。');
+      return panel;
+    }
+
+    const summary = document.createElement('summary');
+    const count = document.createElement('span');
+    count.append('先后排对 ',score,' 组');
+    summary.append('错序讲评 ',count);
+    const pairs = document.createElement('ul');
+    pairs.dataset.analysisPairs = '';
+    pairs.setAttribute('aria-label','排反的先后关系');
+    for (const {earlier,later} of reversedPairs) {
+      const pair = document.createElement('li');
+      pair.dataset.earlier = earlier;
+      pair.dataset.later = later;
+      const yours = document.createElement('span');
+      const book = document.createElement('span');
+      yours.textContent = '你的顺序　' + name(later) + '在' + name(earlier) + '前';
+      book.textContent = '原书顺序　' + name(earlier) + '在' + name(later) + '前';
+      pair.append(yours,book);
+      pairs.append(pair);
+    }
+
+    const status = document.createElement('p');
+    status.dataset.analysisStep = '';
+    status.setAttribute('role','status');
+    const list = document.createElement('ol');
+    list.dataset.analysisOrder = '';
+    list.setAttribute('aria-label','这一步的简序');
+    const controls = document.createElement('div');
+    controls.className = 'order-analysis-controls';
+    const prev = document.createElement('button'), next = document.createElement('button');
+    prev.type = next.type = 'button';
+    prev.textContent = '前一步';
+    next.textContent = '下一步';
+    prev.dataset.analysisPrev = '';
+    next.dataset.analysisNext = '';
+    controls.append(prev,next);
+    panel.append(summary,pairs,status,list,controls);
+    const last = steps.length - 1;
+    let index = 0;
+    function showStep(at) {
+      index = at;
+      const {order,moved,before} = steps[index];
+      const focused = document.activeElement;
+      prev.disabled = index === 0;
+      next.disabled = index === last;
+      const change = index === 0 ? '你的排列' : name(moved) + ' 移到 ' + name(before) + ' 前';
+      status.textContent = '第 ' + index + ' / ' + last + ' 步 · ' + change +
+        (index === last ? '，已与原书一致。' : index === 0 ? '。逐步交换相邻两简。' : '。');
+      list.replaceChildren(...order.map((cardId,position) => {
+        const row = document.createElement('li'), label = document.createElement('b');
+        row.dataset.card = cardId;
+        if (cardId === moved || cardId === before) row.className = 'order-analysis-swapped';
+        label.textContent = (position + 1) + ' · ' + name(cardId);
+        row.append(label,byId(round,cardId).prompt);
+        return row;
+      }));
+      if (focused === next && next.disabled) prev.focus();
+      if (focused === prev && prev.disabled) next.focus();
+    }
+    prev.addEventListener('click',() => showStep(index-1));
+    next.addEventListener('click',() => showStep(index+1));
+    showStep(0);
+    return panel;
+  }
   function answerSummary(item, index, round) {
     const result = engine.isCorrect(state.seed, index, item.order)
       ? (item.hinted ? '借线索排对' : '独立排对') : '顺序有误';
@@ -201,8 +278,21 @@
     get('drill').hidden=true;
     get('drill-slips').replaceChildren();
     get('drill-sources').replaceChildren();
+    get('drill-analysis-slot').replaceChildren();
+    get('drill-verdict').textContent='';
+    get('drill-pick').textContent='';
+  }
+  function clearOriginalAnswers() {
+    get('recap').replaceChildren();
+    get('slips').replaceChildren();
+    get('analysis-slot').replaceChildren();
+    get('sources').replaceChildren();
+    get('verdict').textContent='';
+    get('pick').textContent='';
+    get('clue').textContent='';
   }
   function renderDrill(focus) {
+    clearOriginalAnswers();
     const {mastered,total}=practice.progress(drill);
     const done=drill.phase==='finished', editing=drill.phase==='arrange';
     get('drill').hidden=false;
@@ -217,6 +307,7 @@
     get('drill-done').hidden=!done;
     get('drill-storage').hidden=!temporary.has(slot+':drill');
     get('drill-sources').replaceChildren();
+    get('drill-analysis-slot').replaceChildren();
     get('drill-slips').replaceChildren();
     get('drill-verdict').textContent='';
     get('drill-pick').textContent='';
@@ -230,6 +321,7 @@
         const correct=engine.isCorrect(state.seed,index,drill.order);
         get('drill-verdict').textContent=correct?'独立排对了。':'顺序有误，下一轮再试这题。';
         get('drill-pick').textContent='这次的排列：'+sequence(round,drill.order)+'。';
+        get('drill-analysis-slot').append(orderAnalysis(round,drill.order,'order-drill-analysis'));
         get('drill-sources').replaceChildren(...sourceRows(round));
         get('drill-next').textContent=mastered===total?'查看重练结果':drill.queue.length===1?'进入下一轮':'下一题';
       }
@@ -247,6 +339,7 @@
     button.textContent=saved?'继续重练':'重练待巩固题';
   }
   function render(focus) {
+    clearOriginalAnswers();
     const phase=engine.phase(state);
     const rounds=engine.rounds(state.seed);
     const challenged = slot === challengeKey;
@@ -280,7 +373,9 @@
         heading.textContent='第 '+(index+1)+' 题 · 《'+bookName(round.bookId)+'》';
         const result=document.createElement('p'); result.textContent=answerSummary(state.answers[index],index,round);
         const list=document.createElement('ol'); list.setAttribute('aria-label','馆藏章节顺序');
-        list.append(...sourceRows(round)); section.append(heading,result,list); return section;
+        list.append(...sourceRows(round));
+        section.append(heading,result,orderAnalysis(round,state.answers[index].order),list);
+        return section;
       });
       get('recap').replaceChildren(...groups);
       if (focus) get('score').focus();
@@ -298,6 +393,7 @@
       get('verdict').textContent=engine.isCorrect(state.seed,state.index,item.order)
         ? (item.hinted?'借线索排对了。':'独立排对了。') : '顺序有误。';
       get('pick').textContent='你的排列：'+sequence(round,item.order)+'。';
+      get('analysis-slot').append(orderAnalysis(round,item.order,'order-analysis'));
       get('sources').replaceChildren(...sourceRows(round));
       get('next').textContent=state.index===rounds.length-1?'查看成绩':'下一题';
       if (focus) get('verdict').focus();
@@ -514,6 +610,7 @@
   get('close').addEventListener('click',close);
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   function showInvite(saved) {
+    clearOriginalAnswers();
     clearDrillView();
     resetResults();
     state=null;
@@ -550,6 +647,7 @@
   function route() {
     const hash=location.hash;
     if (hash===activeHash) return;
+    clearOriginalAnswers();
     if (drill) writeDrill(drill,false);
     clearDrillView();
     activeHash=hash;

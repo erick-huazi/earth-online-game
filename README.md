@@ -41,13 +41,15 @@ v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和�
 
 ## 原典排简
 
+**错序讲评**　提交后三段引文共有三对先后关系。展开讲评可看到哪几对颠倒了，再从自己的答案出发，逐步查看每次交换哪两段就能排回馆藏顺序。原卷揭晓、重练揭晓以及结算页的逐题回看都能查看讲评。[试玩示例卷](https://39.107.91.13/earth-online/earth-online-game.html#canon-order=PJ1-000001A-69) · [v2.16 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.16.html)
+
 **重练待巩固题**　完卷后，结算页会选出你排错或借线索才排对的题。重练时重新排列三段引文，提交后可以翻到原书核对。独立排对的题移出练习，仍排错的题稍后再出现。可随时返回原卷查看首答成绩和朋友对照。[试玩一份三题卷](https://39.107.91.13/earth-online/earth-online-game.html#canon-order=PJ1-000001A-69) · [v2.15 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.15.html)
 
 **同卷成绩对照**　两个人做完同一卷后，可以在结算页互换成绩回执，按题查看谁独立排对、谁用过线索、哪题排错了。页面会记住最近一次对照，可更换或撤下。开局邀请以 `PJ1` 开头，完卷回执以 `PR1` 开头。打开示例卷并完成三题，再输入示例回执 `PR1-000001AN-77` 即可体验。[试玩示例卷](https://39.107.91.13/earth-online/earth-online-game.html#canon-order=PJ1-000001A-69) · [v2.14 评分与源码](https://39.107.91.13/earth-online/github-review-v2.14.html)
 
 想和朋友比一比，可以在局内分享同卷邀请。朋友打开链接，或在自己的离线版输入口令，即可从相同的三题和起始顺序挑战。双方各自使用线索、提交答案和查看成绩。接收方还可以返回原先的个人排简局。[打开排简](https://39.107.91.13/earth-online/earth-online-game.html#canon-order) · [v2.13 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.13.html)
 
-每局三题，《周易》《道德经》《庄子》各一题。把同一本书的三段引文排成馆藏章节的先后顺序，拿不准时可看一条线索。提交后可对照出处，打开原书时会选中这句话。进度保存在当前浏览器。[开始原典排简](https://39.107.91.13/earth-online/earth-online-game.html#canon-order) · [本轮 GitHub 评估](https://39.107.91.13/earth-online/github-review-v2.12.html)
+每局三题，《周易》《道德经》《庄子》各一题。把同一本书的三段引文排成馆藏章节的先后顺序，拿不准时可看一条线索。提交后可对照出处，打开原书时会选中这句话。进度保存在当前浏览器。[开始原典排简](https://39.107.91.13/earth-online/earth-online-game.html#canon-order) · [v2.12 排简项目评估](https://39.107.91.13/earth-online/github-review-v2.12.html)
 
 ## 辨典日历
 

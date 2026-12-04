@@ -286,3 +286,17 @@
 #order-drill-exit {margin-top:12px}
 #order-drill-note {margin:6px 0 10px;color:#43543b;line-height:1.55}
 #order-drill-progress {margin:0 0 6px;font-size:14px;color:#44543c}
+
+#order-dialog .order-analysis {margin:12px 0;color:#30412e;font:15px/1.55 system-ui,sans-serif}
+#order-dialog details.order-analysis {border:1px solid #a8af92;border-radius:4px;background:#f4f3e8}
+#order-dialog .order-analysis summary {padding:11px 12px}
+.order-analysis summary > span {display:inline-block;margin-inline-start:.5em;font-size:14px;font-weight:400}
+#order-dialog .order-analysis :is(ol,ul) {list-style:none;padding:0;margin:0 12px 10px}
+#order-dialog [data-analysis-pairs] li {display:flex;flex-wrap:wrap;gap:2px 18px;border-top:1px solid #c9cbb7;padding:6px 0;font-size:14px}
+[data-analysis-pairs] li span:last-child {color:#355236;font-weight:600}
+#order-dialog [data-analysis-step] {margin:12px 12px 7px;font-weight:600}
+#order-dialog [data-analysis-order] li {display:grid;grid-template-columns:auto 1fr;gap:8px;padding:5px 6px;border:0;overflow-wrap:anywhere}
+[data-analysis-order] b {color:#5c4b30;font-size:13px;line-height:1.8;white-space:nowrap}
+.order-analysis-swapped {background:#e1e7d6}
+.order-analysis-controls {display:flex;flex-wrap:wrap;gap:8px;padding:0 12px 12px}
+#order-dialog .order-analysis :focus-visible {outline:2px solid #365a3c;outline-offset:2px}

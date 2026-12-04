@@ -106,7 +106,7 @@ async function realGame(browser) {
     assert.equal(await page.locator('#order-score').textContent(),'三题排对 2 题');
     assert.equal(await page.locator('#order-breakdown').textContent(),'独立排对 1 题 · 借线索排对 1 题');
     assert.equal(await page.locator('#order-review').evaluate(el=>el.open),false);
-    await page.locator('#order-review summary').press('Enter');
+    await page.locator('#order-review > summary').press('Enter');
     assert.equal(await page.locator('#order-recap li a:visible').count(),9);
     await axe(page);
     const complete=await readSaved(page);
