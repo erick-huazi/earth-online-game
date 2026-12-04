@@ -51,12 +51,14 @@
     const jump = $('exp-replay-jump');
     const practice = window.EarthExpeditionPractice.mount();
     let viewed = null;
+    let trend = null;
     let station = 0;
     function showStation(index) {
       if (!viewed) return;
       const previousFocus = document.activeElement;
       station = Math.max(0, Math.min(index, viewed.turn - 1));
       const step = viewed.history[station];
+      trend?.setCurrentTurn(step.turn);
       $('exp-practice-start').textContent = '从第 ' + step.turn + ' 站练习';
       jump.value = String(station);
       $('exp-replay-prev').disabled = station === 0;
@@ -91,11 +93,18 @@
     }
     function open(code) {
       resetPractice();
+      trend?.element.remove();
+      trend = null;
       try {
         viewed = decode(code);
         const summary = engine.summarize(viewed);
         $('exp-replay-summary').textContent = summary.roleName + ' · ' + summary.title + ' · ' + summary.score + ' 分';
         jump.replaceChildren(...viewed.history.map((step, i) => new Option('第 ' + step.turn + ' 站 · ' + step.title, String(i))));
+        trend = window.EarthExpeditionTrend.build(viewed, 'exp-trend-replay', turn => {
+          showStation(turn - 1);
+          $('exp-replay-position').focus();
+        });
+        $('exp-replay-view').prepend(trend.element);
         showStation(0);
       } catch (error) {
         viewed = null;
@@ -123,7 +132,7 @@
       returnToStation();
     });
     dialog.addEventListener('keydown', event => {
-      if (!viewed || practice.active || event.target === jump || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!viewed || practice.active || event.target === jump || event.target.closest('.exp-trend') || event.ctrlKey || event.metaKey || event.altKey) return;
       const targets = {ArrowLeft: station - 1, ArrowRight: station + 1, Home: 0, End: viewed.turn - 1};
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();

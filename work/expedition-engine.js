@@ -138,6 +138,21 @@
  function advance(state){requirePhase(state,'feedback');const s=clone(state);s.actions.push({t:'advance'});if(keys.some(k=>s.resources[k]===0)||s.turn===TOTAL_TURNS){s.phase='ending';s.ending=endingFor(s);s.ending.description=s.ending.subtitle;}else{s.phase=s.turn===4||s.turn===8?'relic':'route';s.routeId=null;s.eventId=null;}return s;}
  function getRelicChoices(s){requirePhase(s,'relic');return shuffled(relics.filter(r=>!s.relics.includes(r.id)),RULES+'|'+s.seed+'|relics|'+s.turn+'|'+s.relics.join(',')).slice(0,3).map(clone);}
  function chooseRelic(state,id){requirePhase(state,'relic');if(state.relics.length>=3||!getRelicChoices(state).some(r=>r.id===id))throw Error('Unavailable relic');const s=clone(state);s.relics.push(id);s.phase='route';s.actions.push({t:'relic',id});return s;}
+ function resourceTrend(run, resource) {
+  if (run?.phase !== 'ending' || !keys.includes(resource)) return null;
+  const departure = {turn:0, value:roleById(run.role).resources[resource], delta:0};
+  const points = [departure];
+  let lowest = departure;
+  let largestDrop = null;
+  for (const outcome of run.history) {
+   const value = outcome.resources[resource];
+   const point = {turn:outcome.turn, value, delta:value - points[points.length - 1].value};
+   points.push(point);
+   if (point.value < lowest.value) lowest = point;
+   if (point.delta < (largestDrop?.delta ?? 0)) largestDrop = point;
+  }
+  return {points, lowest, largestDrop};
+ }
  function summarize(s){const completed=s.phase==='ending'&&Boolean(s.ending?.success),bonus=completed?100:0;const resourceScore=Math.floor(keys.reduce((n,k)=>n+s.resources[k],0)/3),score=s.insight*5+s.turn*30+resourceScore+s.relics.length*20+bonus;return {score,scoreBreakdown:{insight:s.insight*5,journey:s.turn*30,reserves:resourceScore,relics:s.relics.length*20,completion:bonus},title:s.ending?.title||'远征进行中',ending:clone(s.ending),completed,turn:s.turn,totalTurns:TOTAL_TURNS,resources:clone(s.resources),insight:s.insight,relics:s.relics.map(id=>clone(relicById(id))),history:clone(s.history),seed:s.seed,role:s.role,roleName:roleById(s.role).name,rules:RULES};}
  function stable(x){if(x===null||typeof x!=='object')return JSON.stringify(x);if(Array.isArray(x))return '['+x.map(stable).join(',')+']';return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}';}
  function applyAction(state, action) {
@@ -162,5 +177,5 @@
  const decisionAt = (run, station) => stationState(run, station, 'event');
  const stationStart = (run, station) => stationState(run, station, 'route');
  function validateRestore(raw){try{if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.version!==2||raw.rules!==RULES||!validSeed(raw.seed)||!roleById(raw.role)||!Array.isArray(raw.actions)||raw.actions.length>40)return null;if(!Number.isInteger(raw.turn)||raw.turn<0||raw.turn>12||!raw.resources||keys.some(k=>!Number.isInteger(raw.resources[k])||raw.resources[k]<0||raw.resources[k]>100))return null;if(!Array.isArray(raw.history)||raw.history.length>12||!Array.isArray(raw.relics)||raw.relics.length>3||!Number.isInteger(raw.insight)||raw.insight<0||raw.insight>1000)return null;let s=create({seed:raw.seed,role:raw.role});for(const action of raw.actions)s=applyAction(s,action);return stable(raw)===stable(s)?s:null;}catch{return null;}}
- g.EarthExpedition={RULES,TOTAL_TURNS,scoreFormula:'见识 × 5 + 已走回合 × 30 + 三项剩余资源均值向下取整 + 遗物数 × 20 + 完整通关奖励 100。资源归零结束；分数用于同规则、同种子、同角色的本地比较，不是人生评价。',roles:clone(roles),relics:clone(relics),endings:endings.map(e=>({id:e.id,title:e.title,success:e.success})),create,getRoutes,chooseRoute,getEvent,explainOption,chooseOption,advance,getRelicChoices,chooseRelic,summarize,validateRestore,decisionAt,stationStart};
+ g.EarthExpedition={RULES,TOTAL_TURNS,scoreFormula:'见识 × 5 + 已走回合 × 30 + 三项剩余资源均值向下取整 + 遗物数 × 20 + 完整通关奖励 100。资源归零结束；分数用于同规则、同种子、同角色的本地比较，不是人生评价。',roles:clone(roles),relics:clone(relics),endings:endings.map(e=>({id:e.id,title:e.title,success:e.success})),create,getRoutes,chooseRoute,getEvent,explainOption,chooseOption,advance,getRelicChoices,chooseRelic,summarize,validateRestore,decisionAt,stationStart,resourceTrend};
 })(typeof window==='undefined'?globalThis:window);

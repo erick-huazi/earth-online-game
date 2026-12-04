@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2.19.0 · 2026-12-04
+
+- 正式结算与朋友回放增加远征行势图。三项资源均可逐站查看出发值、站末余额与真实变化。
+- 分别标出全程最低余额和单站最大跌幅。可以跳到对应站点查看原行动，并在朋友回放中从该站练习。相同数值取首次，开局最低和全程未跌都有明确显示。
+- [打开十二站回放](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.19 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.19.html)
+
 ## 2.18.0 · 2026-12-04
 
 - 远征和回放练习提供“行动账本”。按行动查看旅费、各枚书印和资源边界对最终四项数值的影响。

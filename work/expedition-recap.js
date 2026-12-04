@@ -176,6 +176,7 @@
     const station = element('li', 'exp-recap-station');
     station.dataset.turn = String(outcome.turn);
     const heading = element('h4', '', '第 ' + outcome.turn + ' 站 · ' + outcome.title);
+    heading.tabIndex = -1;
     const route = element('p', 'exp-recap-route', outcome.routeTitle + ' · ' + outcome.book);
     const decision = element('p', 'exp-recap-choice', outcome.label);
     const changes = element('div', 'exp-recap-resources');
@@ -199,7 +200,13 @@
     const intro = element('summary', '', '回看这一路的 ' + run.turn + ' 次取舍');
     for (const outcome of run.history) list.append(buildStation(run, outcome));
     details.append(intro, list);
-    return details;
+    const trend = window.EarthExpeditionTrend.build(run, 'exp-trend-result', turn => {
+      details.open = true;
+      list.querySelector('[data-turn="' + turn + '"] h4').focus();
+    });
+    const review = document.createDocumentFragment();
+    review.append(trend.element, details);
+    return review;
   }
 
   window.EarthExpeditionRecap = Object.freeze({ receiptFor, recordFinish, comparisonPanel, stationReview });

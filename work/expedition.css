@@ -363,6 +363,49 @@
 .ledger-body .ledger-sources {padding:0 2px 7px;color:var(--ledger-muted);font-size:14px}
 .ledger-sources ul {display:flex;flex-wrap:wrap;gap:1px 14px;margin:0;padding:0;list-style:none}
 .ledger-sources li {white-space:nowrap}
+.exp-trend {
+  --trend-text:#eef0dc; --trend-muted:#c2d2bf; --trend-accent:#a8dac0; --trend-ink:#d9ae71;
+  --trend-bg:#1d3329; --trend-line:#536a59; --trend-track:#364d40;
+  margin:16px 0; border:1px solid var(--trend-line); border-radius:5px;
+  background:var(--trend-bg); color:var(--trend-text); text-align:start;
+  font:400 14px/1.5 var(--sans); font-variant-numeric:tabular-nums;
+}
+#exp-trend-replay {
+  --trend-text:#223a2a; --trend-muted:#455b49; --trend-accent:#286346; --trend-ink:#84512c;
+  --trend-bg:#f6f5e9; --trend-line:#849680; --trend-track:#dbe2d2;
+}
+.exp-trend > summary {padding:11px 14px; min-height:44px; color:var(--trend-text); font-size:16px; font-weight:600; cursor:pointer}
+.exp-trend > summary::marker {color:var(--trend-accent)}
+.exp-trend :focus-visible, #exp-replay-position:focus-visible, .exp-recap-station h4:focus-visible {outline:2px solid currentColor; outline-offset:2px}
+.trend-body {padding:0 clamp(10px,2vw,18px) 12px}
+.trend-picker {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px}
+.trend-picker select {min-width:6.5em; max-width:100%; min-height:44px; padding:5px 10px; color:var(--trend-text); background:var(--trend-bg); border:1px solid var(--trend-line); border-radius:3px; font:inherit; font-size:16px}
+.trend-marks {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-block:1px solid var(--trend-line); padding:12px 0; margin:14px 0}
+.trend-marks > div + div {padding-inline-start:12px; border-inline-start:1px solid var(--trend-line)}
+.trend-marks dt {color:var(--trend-muted); font-size:13px}
+.trend-marks dd {display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; min-height:44px; margin:0; padding-inline-end:6px}
+.trend-marks strong {font:600 23px/1.4 Georgia,serif; color:var(--trend-text)}
+.trend-marks small {flex-basis:100%; color:var(--trend-muted); font-size:12px}
+.exp-trend button {min-height:44px; padding:4px 2px; border:0; background:transparent; color:var(--trend-accent); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.exp-trend table {width:100%; border-collapse:collapse; table-layout:fixed; font-size:14px}
+.exp-trend caption {padding:0 0 5px; text-align:start; color:var(--trend-text); font-weight:650}
+.exp-trend th,.exp-trend td {padding:1px 3px; vertical-align:middle; font-weight:400}
+.exp-trend thead th {color:var(--trend-muted); padding-block:5px; font-size:13px}
+.exp-trend th:first-child {width:5em; text-align:start}
+.exp-trend th:nth-child(2),.exp-trend th:last-child,.exp-trend td:last-child {text-align:end}
+.exp-trend th:last-child {width:3.5em}
+.exp-trend tbody tr {border-top:1px solid var(--trend-track)}
+.exp-trend tbody th {height:36px}
+.trend-balance {display:grid; grid-template-columns:minmax(0,1fr) 3ch; align-items:center; gap:5px; text-align:end}
+.trend-track {height:7px; border-radius:2px; overflow:hidden; background:var(--trend-track)}
+.trend-track i {display:block; height:100%; background:var(--trend-accent)}
+.exp-trend [data-delta^="-"] td:last-child {color:var(--trend-ink)}
+#exp-trend-replay tbody th {position:relative; padding-inline-start:11px}
+#exp-trend-replay tr[aria-current="step"] {background:#e3ebdb; font-weight:600}
+#exp-trend-replay tr[aria-current="step"] th::before {
+  content:""; position:absolute; top:50%; inset-inline-start:1px; transform:translateY(-50%);
+  border-block:4px solid transparent; border-inline-start:6px solid var(--trend-accent);
+}
 @media(max-width:680px) {
   .hub-games,.hub-tools {grid-template-columns:minmax(0,1fr)}
   .hub-games {gap:10px}

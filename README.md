@@ -8,6 +8,10 @@ v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和�
 
 ![山河远征桌面界面](docs/images/expedition-desktop.png)
 
+## 远征行势图
+
+结算或打开朋友回放后，可按体力、补给、声望查看从出发到归营的余额。比如这局的补给最低在第 3 站（25），损失最大在第 10 站（67 → 49）。从行势图跳到第 10 站，即可回看当时的取舍，或在回放里从这里练习另一条路。[打开十二站回放](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.19 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.19.html)
+
 ## 远征行动账本
 
 选好路线后，展开“行动账本”就能比较 A、B、C 的体力、补给、声望和见识。每项都列出期初、变动来源和结余。打开示例旧回放，点“从本站练习”并选“缓行小径”，可以看到行动 A 怎样把体力从 78 变为 85。切换预览保留当前行动，提交后可在回声页核对，练习支持撤销和重做。[从示例回放试玩](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.18 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.18.html)
