@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2.18.0 · 2026-12-04
+
+- 远征和回放练习提供“行动账本”。按行动查看旅费、各枚书印和资源边界对最终四项数值的影响。
+- 行动后的回声可以重看实际账目，旧版未提交和已提交的远征都可以接着玩。
+- [从示例回放试玩](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.18 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.18.html)
+
 ## 2.17.0 · 2026-12-04
 
 - 首页新增“我的游程”，可以查看当日辨典和个人排简的答题数，从对应入口继续。错题、日历和辨典存档均可从目录进入。

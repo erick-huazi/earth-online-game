@@ -48,7 +48,7 @@
     redo.addEventListener('click', () => moveInHistory(redo));
     panel.addEventListener('keydown', event => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing || event.defaultPrevented ||
-          event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
+          event.target.closest('input, select, textarea, [contenteditable="true"], .exp-action-ledger')) return;
       const key = event.key.toLowerCase();
       if (key !== 'z' && !(key === 'y' && event.ctrlKey && !event.shiftKey)) return;
       event.preventDefault();
@@ -177,11 +177,13 @@
           const preview = [changes(option.delta), '见识 +' + option.insight].filter(Boolean).join(' · ');
           action(String(index), option.label, preview, state => engine.chooseOption(state, index));
         });
+        stage.append(window.EarthExpeditionLedger.view(run, null, 'exp-practice'));
       } else if (run.phase === 'feedback') {
         const outcome = run.lastOutcome;
         title.textContent = prefix + outcome.label;
         stage.append(element('p', outcome.feedback), element('p', [changes(outcome.delta), '见识 +' + outcome.insight].filter(Boolean).join(' · ')));
         action('advance', '继续练习', '', engine.advance);
+        stage.append(window.EarthExpeditionLedger.view(run, outcome.choice, 'exp-practice'));
       } else if (run.phase === 'relic') {
         title.textContent = prefix + '选一枚书印';
         for (const relic of engine.getRelicChoices(run)) {

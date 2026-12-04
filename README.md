@@ -8,6 +8,10 @@ v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和�
 
 ![山河远征桌面界面](docs/images/expedition-desktop.png)
 
+## 远征行动账本
+
+选好路线后，展开“行动账本”就能比较 A、B、C 的体力、补给、声望和见识。每项都列出期初、变动来源和结余。打开示例旧回放，点“从本站练习”并选“缓行小径”，可以看到行动 A 怎样把体力从 78 变为 85。切换预览保留当前行动，提交后可在回声页核对，练习支持撤销和重做。[从示例回放试玩](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.18 项目与技能评分](https://39.107.91.13/earth-online/github-review-v2.18.html)
+
 ## 我的游程
 
 首页把每日辨典和个人排简的进度列在玩法旁。回来时可以直接接着答题，也可以打开错题复习、辨典日历或存档。朋友邀请的排简挑战单独保存。从游程打开手册或全书后，点“返回我的游程”可以回到目录。站点根地址与离线入口都支持带日期和玩法的书签。[打开我的游程](https://39.107.91.13/earth-online/#play-hub) · [v2.17 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.17.html)

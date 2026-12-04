@@ -11,6 +11,7 @@ description: 验收地球 Online 的远征、每日辨典、摘录挑战和阅�
 
 | 流程 | 入口 | 检查重点 |
 | --- | --- | --- |
+| 远征行动账本 | `npm run test:expedition-ledger` | 从 v2.17 的固定开局核对来源与净值，至少包含护印部分减免、上限、下限和净零。比较三个选择后才提交，检查回声、刷新与旧回放中的练习撤销，核对原局存档。 |
 | 我的游程 | `npm run test:play-hub` | 从空档和真实旧档打开目录，答今日卷、个人排简与一份朋友卷，关闭后核对两种个人进度。用第二个标签、北京时间零点及禁用存储区分进度来源。通过公网根路径和断网 index.html 打开日期、口令和目录书签，验证可返回上一页。 |
 | 战报与扫码 | `npm run test:sharing` | 从结算生成真实回放，另一位玩家逐站查看再关闭。比对接收方原有的进行中存档；随后单独验证主动挑战。用独立解码器读取呈现的二维码和导出图片，对照实际分享链接。 |
 | 原文定位 | `npm run test:occurrence` | 用在同一章反复出现的词检索，从首个命中走到下一个，再反向返回。核对当前标记对应的原文、所在章节及滚动可见性，并在手册与独立全书上分别操作。 |
@@ -55,3 +56,5 @@ description: 验收地球 Online 的远征、每日辨典、摘录挑战和阅�
 排简验收从玩家看到的三段引文出发，在发布的独立全书中找出对应章节，再用该顺序检验计分。检查改变顺序后焦点仍落在同一段、线索指向同一对引文，以及关闭原书后能继续本题。[Playwright Interactive Skill](https://github.com/openai/skills/blob/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/playwright-interactive/SKILL.md) · [W3C 可排序列表示例](https://github.com/w3c/aria-practices/blob/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/listbox/examples/listbox-rearrangeable.html)
 
 检查返回焦点时直接读取活动元素，并在页面滚动、刷新和返回完成后再核对一次。对目录中的每个入口至少走一遍键盘打开、关闭和继续操作。[W3C 对话框焦点返回](https://github.com/w3c/aria-practices/blob/f14b2490a6728cda85fd7feafbd148b3c3eaf038/content/patterns/dialog-modal/dialog-modal-pattern.html#L60-L108) · [Playwright Test Planner](https://github.com/microsoft/playwright/blob/2b9f878491699cbf85272fa8a36959174c2b4911/packages/playwright/src/agents/playwright-test-planner.agent.md#L37-L65)
+
+改动资源结算时，用旧版固定种子生成参照结果。核对每项来源之和等于变化量、期初加变化等于结余，并在真实页面提交核账，包含净零但分项互相抵消的场景。[Property-Based Testing 技能](https://github.com/trailofbits/skills/blob/149d7b21f4067765b82e67029730b42d228ef4b4/plugins/property-based-testing/skills/property-based-testing/SKILL.md)

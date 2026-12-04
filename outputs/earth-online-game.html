@@ -328,6 +328,48 @@
 .hub-tools ul {display:flex;flex-wrap:wrap;align-items:center;list-style:none;gap:0 18px;margin:0;padding:0}
 .hub-tools a,.hub-tools button {display:inline-flex;align-items:center;min-height:44px;padding:0;font:inherit;color:var(--ink);text-align:left;background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#758b76}
 .hub-tools :is(a,button):hover {color:var(--gold)}
+.exp-action-ledger {
+  --ledger-bg:#1c3026;
+  --ledger-border:#64735d;
+  --ledger-text:#f0e9d7;
+  --ledger-muted:#becbb7;
+  --ledger-gain:#a2ddc6;
+  --ledger-loss:#f4b695;
+  margin:10px 0 14px;
+  min-width:0;
+  border:1px solid var(--ledger-border);
+  border-radius:5px;
+  background:var(--ledger-bg);
+  color:var(--ledger-text);
+  font:400 14px/1.6 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+#exp-practice .exp-action-ledger {
+  --ledger-bg:#f5f1e3;
+  --ledger-border:#87927a;
+  --ledger-text:#223b2b;
+  --ledger-muted:#485643;
+  --ledger-gain:#24583c;
+  --ledger-loss:#7d3b25;
+}
+.exp-action-ledger summary {padding:10px 14px;min-height:44px;color:var(--ledger-text);font-size:16px;font-weight:600;cursor:pointer}
+.exp-action-ledger summary::marker {color:var(--ledger-gain)}
+.exp-action-ledger :focus-visible {outline:2px solid var(--ledger-gain);outline-offset:2px}
+.exp-action-ledger .ledger-body {padding:0 14px 8px}
+.ledger-body label {display:block;margin:0 0 4px}
+.ledger-body select {display:block;width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--ledger-border);border-radius:3px;background:var(--ledger-bg);color:var(--ledger-text);font:inherit;font-size:16px}
+.ledger-body p {margin:6px 0 12px;color:var(--ledger-muted);font-size:14px}
+.ledger-body table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.5}
+.ledger-body th,.ledger-body td {padding:5px 2px;text-align:right}
+.ledger-body th:first-child,.ledger-body .ledger-sources {text-align:left}
+.ledger-body thead {border-bottom:1px solid var(--ledger-border);color:var(--ledger-muted);font-size:14px}
+.ledger-body tbody + tbody {border-top:1px solid var(--ledger-border)}
+.ledger-body [data-after] {font-weight:700}
+.ledger-body .ledger-loss {color:var(--ledger-loss)}
+.ledger-body .ledger-gain {color:var(--ledger-gain)}
+.ledger-body .ledger-sources {padding:0 2px 7px;color:var(--ledger-muted);font-size:14px}
+.ledger-sources ul {display:flex;flex-wrap:wrap;gap:1px 14px;margin:0;padding:0;list-style:none}
+.ledger-sources li {white-space:nowrap}
 @media(max-width:680px) {
   .hub-games,.hub-tools {grid-template-columns:minmax(0,1fr)}
   .hub-games {gap:10px}
@@ -377,7 +419,7 @@
    <div id="exp-play" hidden><div class="exp-board-top"><span id="exp-run-name"></span><div class="exp-toolbar"><button id="exp-export" class="exp-small-button">导出续局</button><button id="exp-new" class="exp-small-button">另开一局</button></div></div><div id="exp-track" class="exp-track" aria-label="远征进度"></div><div id="exp-resources" class="exp-resources" aria-label="当前资源"></div><div id="exp-relic-strip" class="exp-relic-strip" aria-label="已得书印"></div><div id="exp-stage"></div></div>
    <div class="exp-board-foot"><span>资源归零则归营 · 走完十二站结算</span><button id="exp-rules-open" class="exp-small-button">玩法与计分</button></div>
   </div>
-  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.17.html" class="exp-report-link">本版项目与 Agent 评分</a></aside>
+  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.18.html" class="exp-report-link">本版项目与 Agent 评分</a></aside>
  </div>
  <p id="exp-status" class="exp-status" role="status" aria-live="polite"></p>
 </section>
@@ -3978,11 +4020,96 @@ var qrcode = function() {
  const validSeed=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,48}$/.test(s);
  function create({seed,role='walker'}={}){if(!validSeed(seed)||!roleById(role))throw Error('Invalid seed or role');const r=roleById(role);return {version:2,rules:RULES,seed,role,turn:0,phase:'route',resources:clone(r.resources),insight:0,relics:[r.relicId],routeId:null,eventId:null,lastOutcome:null,history:[],actions:[],ending:null};}
  function shuffled(list,seed){const out=list.slice(),rng=seeded(seed);for(let i=out.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
- function getRoutes(s){requirePhase(s,'route');const seen=new Set(s.history.map(h=>h.eventId));const pool=events.filter(e=>!seen.has(e.id));const picked=shuffled(pool,RULES+'|'+s.seed+'|routes|'+s.turn).slice(0,3);return routeKinds.map((kind,i)=>{const e=picked[i],cost=clone(kind.baseCost);if(has(s,'swift_sandals'))cost.stamina+=2;if(has(s,'climate_dial')){cost.stamina+=1;cost.supply+=1;}cost.stamina=Math.min(0,cost.stamina);cost.supply=Math.min(0,cost.supply);return {...clone(kind),eventId:e.id,eventTitle:e.title,bookId:e.bookId,book:e.book,theme:e.theme,cost};});}
+ function routeCost(state, kind, record) {
+  const cost = {...kind.baseCost};
+  if (record) for (const key of keys) record(key, 'travel', cost[key]);
+  function reduceFare(key, relic, maximum) {
+   if (!has(state, relic)) return;
+   const saving = Math.min(maximum, -cost[key]);
+   cost[key] += saving;
+   if (record) record(key, relic, saving);
+  }
+  reduceFare('stamina', 'swift_sandals', 2);
+  reduceFare('stamina', 'climate_dial', 1);
+  reduceFare('supply', 'climate_dial', 1);
+  return cost;
+ }
+ function getRoutes(s) {
+  requirePhase(s,'route');
+  const seen=new Set(s.history.map(h=>h.eventId));
+  const pool=events.filter(e=>!seen.has(e.id));
+  const picked=shuffled(pool,RULES+'|'+s.seed+'|routes|'+s.turn).slice(0,3);
+  return routeKinds.map((kind,i)=>{
+   const e=picked[i];
+   return {...clone(kind),eventId:e.id,eventTitle:e.title,bookId:e.bookId,book:e.book,theme:e.theme,cost:routeCost(s,kind)};
+  });
+ }
  function chooseRoute(state,id){requirePhase(state,'route');const route=getRoutes(state).find(r=>r.id===id);if(!route)throw Error('Unknown route');const s=clone(state);s.phase='event';s.routeId=id;s.eventId=route.eventId;s.actions.push({t:'route',id});return s;}
  function selectedRoute(s){const probe={...s,phase:'route'};return getRoutes(probe).find(r=>r.id===s.routeId);}
- function optionPreview(s,option,route){const delta=clone(option.delta);if(delta.stamina>0&&has(s,'water_seal'))delta.stamina+=4;if(delta.supply>0&&has(s,'free_feather'))delta.supply+=4;if(delta.trust>0&&has(s,'accord_bell'))delta.trust+=4;for(const k of keys)delta[k]+=route.cost[k];if(delta.supply<0&&has(s,'grain_pouch'))delta.supply=Math.min(0,delta.supply+3);if(delta.trust<0&&has(s,'strategy_scroll'))delta.trust=Math.min(0,delta.trust+3);if(has(s,'medicine_herb'))delta.stamina+=2;for(const k of keys)delta[k]=clamp(s.resources[k]+delta[k])-s.resources[k];let insight=option.insight+route.insightBonus;if(has(s,'practice_lamp'))insight+=2;if(route.risk>0&&has(s,'change_compass'))insight+=3;if(route.risk===2&&has(s,'strategy_scroll'))insight+=2;return {...clone(option),delta,insight};}
- function getEvent(s){requirePhase(s,'event');const e=eventById(s.eventId),route=selectedRoute(s);if(!e||!route||route.eventId!==e.id)throw Error('Invalid selected event');const ordered=shuffled(e.options,RULES+'|'+s.seed+'|options|'+s.turn+'|'+e.id);return {...clone(e),route,options:ordered.map(o=>optionPreview(s,o,route))};}
+ function optionPreview(state, option, route, record) {
+  const delta = {...option.delta};
+  let insight = option.insight;
+  if (record) {
+   for (const key of keys) record(key, 'action', delta[key]);
+   record('insight', 'action', insight);
+  }
+  function add(key, source, amount) {
+   if (key === 'insight') insight += amount;
+   else delta[key] += amount;
+   if (record) record(key, source, amount);
+  }
+  if (delta.stamina > 0 && has(state, 'water_seal')) add('stamina', 'water_seal', 4);
+  if (delta.supply > 0 && has(state, 'free_feather')) add('supply', 'free_feather', 4);
+  if (delta.trust > 0 && has(state, 'accord_bell')) add('trust', 'accord_bell', 4);
+  // The route card already contains the discounted fare. Revisit its components
+  // only for an itemized view, using the same discount calculation as that card.
+  const fare = record ? routeCost(state, route, record) : route.cost;
+  for (const key of keys) delta[key] += fare[key];
+  if (delta.supply < 0 && has(state, 'grain_pouch')) add('supply', 'grain_pouch', Math.min(3, -delta.supply));
+  if (delta.trust < 0 && has(state, 'strategy_scroll')) add('trust', 'strategy_scroll', Math.min(3, -delta.trust));
+  if (has(state, 'medicine_herb')) add('stamina', 'medicine_herb', 2);
+  for (const key of keys) {
+   const total = state.resources[key] + delta[key];
+   if (total > 100) add(key, 'upperLimit', 100 - total);
+   if (total < 0) add(key, 'lowerLimit', -total);
+  }
+  add('insight', 'routeBonus', route.insightBonus);
+  if (has(state, 'practice_lamp')) add('insight', 'practice_lamp', 2);
+  if (route.risk > 0 && has(state, 'change_compass')) add('insight', 'change_compass', 3);
+  if (route.risk === 2 && has(state, 'strategy_scroll')) add('insight', 'strategy_scroll', 2);
+  return {...clone(option),delta,insight};
+ }
+ function eventChoices(s) {
+  requirePhase(s,'event');
+  const event=eventById(s.eventId),route=selectedRoute(s);
+  if (!event || !route || route.eventId !== event.id) throw Error('Invalid selected event');
+  const ordered=shuffled(event.options,RULES+'|'+s.seed+'|options|'+s.turn+'|'+event.id);
+  return {event,route,ordered};
+ }
+ function getEvent(s) {
+  const {event,route,ordered}=eventChoices(s);
+  return {...clone(event),route,options:ordered.map(option=>optionPreview(s,option,route))};
+ }
+ const sourceLabels = Object.fromEntries(relics.map(relic => [relic.id, relic.name]));
+ Object.assign(sourceLabels, {action:'行动本身', travel:'基础旅费', routeBonus:'路线见识',
+  upperLimit:'上限修正（100）', lowerLimit:'下限修正（0）'});
+ function explainOption(state, index) {
+  if (!Number.isInteger(index) || index < 0 || index >= 3) throw Error('Invalid choice');
+  const {route,ordered}=eventChoices(state);
+  const metrics = {};
+  for (const key of [...keys,'insight']) {
+   const before = key === 'insight' ? state.insight : state.resources[key];
+   metrics[key] = {before,after:before,delta:0,parts:[]};
+  }
+  const option = optionPreview(state, ordered[index], route, (key, source, amount) => {
+   if (amount !== 0) metrics[key].parts.push({source,label:sourceLabels[source],amount});
+  });
+  for (const [key,metric] of Object.entries(metrics)) {
+   metric.delta = key === 'insight' ? option.insight : option.delta[key];
+   metric.after = metric.before + metric.delta;
+  }
+  return {label:option.label,metrics};
+ }
  function chooseOption(state,index){requirePhase(state,'event');if(!Number.isInteger(index)||index<0||index>2)throw Error('Invalid choice');const e=getEvent(state),choice=e.options[index],s=clone(state);for(const k of keys)s.resources[k]=clamp(s.resources[k]+choice.delta[k]);s.insight+=choice.insight;s.turn++;s.phase='feedback';s.lastOutcome={turn:s.turn,eventId:e.id,title:e.title,bookId:e.bookId,book:e.book,routeId:s.routeId,routeTitle:e.route.title,risk:e.route.risk,choice:index,label:choice.label,feedback:choice.feedback,delta:clone(choice.delta),insight:choice.insight,resources:clone(s.resources)};s.history.push(clone(s.lastOutcome));s.actions.push({t:'choice',index});return s;}
  const endings=[
   {id:'rest',title:'歇脚重整',subtitle:'脚步暂歇，路还在。下次把恢复也纳入行程。',success:false},
@@ -4024,7 +4151,7 @@ var qrcode = function() {
  const decisionAt = (run, station) => stationState(run, station, 'event');
  const stationStart = (run, station) => stationState(run, station, 'route');
  function validateRestore(raw){try{if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.version!==2||raw.rules!==RULES||!validSeed(raw.seed)||!roleById(raw.role)||!Array.isArray(raw.actions)||raw.actions.length>40)return null;if(!Number.isInteger(raw.turn)||raw.turn<0||raw.turn>12||!raw.resources||keys.some(k=>!Number.isInteger(raw.resources[k])||raw.resources[k]<0||raw.resources[k]>100))return null;if(!Array.isArray(raw.history)||raw.history.length>12||!Array.isArray(raw.relics)||raw.relics.length>3||!Number.isInteger(raw.insight)||raw.insight<0||raw.insight>1000)return null;let s=create({seed:raw.seed,role:raw.role});for(const action of raw.actions)s=applyAction(s,action);return stable(raw)===stable(s)?s:null;}catch{return null;}}
- g.EarthExpedition={RULES,TOTAL_TURNS,scoreFormula:'见识 × 5 + 已走回合 × 30 + 三项剩余资源均值向下取整 + 遗物数 × 20 + 完整通关奖励 100。资源归零结束；分数用于同规则、同种子、同角色的本地比较，不是人生评价。',roles:clone(roles),relics:clone(relics),endings:endings.map(e=>({id:e.id,title:e.title,success:e.success})),create,getRoutes,chooseRoute,getEvent,chooseOption,advance,getRelicChoices,chooseRelic,summarize,validateRestore,decisionAt,stationStart};
+ g.EarthExpedition={RULES,TOTAL_TURNS,scoreFormula:'见识 × 5 + 已走回合 × 30 + 三项剩余资源均值向下取整 + 遗物数 × 20 + 完整通关奖励 100。资源归零结束；分数用于同规则、同种子、同角色的本地比较，不是人生评价。',roles:clone(roles),relics:clone(relics),endings:endings.map(e=>({id:e.id,title:e.title,success:e.success})),create,getRoutes,chooseRoute,getEvent,explainOption,chooseOption,advance,getRelicChoices,chooseRelic,summarize,validateRestore,decisionAt,stationStart};
 })(typeof window==='undefined'?globalThis:window);
 </script><script>/* Original interactive fiction. The library remains a separate source text. */
 window.EARTH_GAME_CONTENT_NOTICE = '原创情境游戏，借典籍主题展开；剧情、选项与评分不等同于原典结论。古代医学、命理及修炼材料用于文化阅读，不用于诊疗或预测。';
@@ -4586,6 +4713,111 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
   else window.EarthPracticeHistory = api;
 })();
 
+/* A read-only account of one expedition choice, shared by live and practice runs. */
+(() => {
+  'use strict';
+  const engine = window.EarthExpedition;
+  const metrics = {stamina:'体力', supply:'补给', trust:'声望', insight:'见识'};
+  const signed = amount => amount > 0 ? '+' + amount : String(amount);
+
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function metricRows(key, metric) {
+    const group = element('tbody');
+    group.dataset.ledgerMetric = key;
+    const totals = element('tr');
+    const name = element('th', metrics[key]);
+    name.scope = 'row';
+    totals.append(name);
+    for (const field of ['before', 'delta', 'after']) {
+      const value = metric[field];
+      const cell = element('td', field === 'delta' ? signed(value) : value);
+      cell.dataset[field] = String(value);
+      if (field === 'delta') cell.className = value < 0 ? 'ledger-loss' : value > 0 ? 'ledger-gain' : '';
+      totals.append(cell);
+    }
+    const sources = element('tr');
+    const detail = element('td');
+    detail.colSpan = 4;
+    detail.className = 'ledger-sources';
+    if (metric.parts.length) {
+      const list = element('ul');
+      list.setAttribute('aria-label', metrics[key] + '变动来源');
+      for (const part of metric.parts) {
+        const item = element('li', part.label + ' ');
+        item.dataset.source = part.source;
+        const amount = element('span', signed(part.amount));
+        amount.dataset.amount = String(part.amount);
+        item.append(amount);
+        list.append(item);
+      }
+      detail.append(list);
+    } else {
+      detail.textContent = '本项无收支';
+    }
+    sources.append(detail);
+    group.append(totals, sources);
+    return group;
+  }
+
+  function account(index, state) {
+    const report = engine.explainOption(state, index);
+    const table = element('table');
+    table.setAttribute('aria-label', report.label + '的行动账本');
+    const header = table.createTHead().insertRow();
+    for (const title of ['项目', '行动前', '变化', '行动后']) {
+      const cell = element('th', title);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    for (const key of Object.keys(metrics)) table.append(metricRows(key, report.metrics[key]));
+    return table;
+  }
+
+  function view(run, selectedIndex = null, prefix = 'exp') {
+    const panel = element('details');
+    panel.className = 'exp-action-ledger';
+    panel.id = prefix + '-action-ledger';
+    panel.append(element('summary', '行动账本'));
+    // Reconstruct a finished station only when the player actually opens it.
+    panel.addEventListener('toggle', function populate() {
+      if (!panel.open) return;
+      panel.removeEventListener('toggle', populate);
+      const state = run.phase === 'feedback' ? engine.decisionAt(run, run.turn) : run;
+      const choices = engine.getEvent(state).options;
+      const body = element('div');
+      body.className = 'ledger-body';
+      const index = selectedIndex ?? 0;
+      let table = account(index, state);
+      if (selectedIndex === null) {
+        const label = element('label', '预览行动');
+        const select = element('select');
+        select.id = prefix + '-ledger-option';
+        label.htmlFor = select.id;
+        choices.forEach((choice, i) => select.add(new Option('ABC'[i] + ' · ' + choice.label, String(i))));
+        select.addEventListener('change', () => {
+          const next = account(Number(select.value), state);
+          table.replaceWith(next);
+          table = next;
+        });
+        body.append(label, select, element('p', '切换可预览收支。选定后，按下对应行动按钮执行。'));
+      } else {
+        const choice = element('p', '已选 ' + 'ABC'[index] + ' · ' + choices[index].label);
+        choice.dataset.ledgerChoice = String(index);
+        body.append(choice);
+      }
+      body.append(table);
+      panel.append(body);
+    });
+    return panel;
+  }
+  window.EarthExpeditionLedger = Object.freeze({view});
+})();
+
 /* A replay branch lives only inside this viewer. All moves use the ordinary expedition rules. */
 (() => {
   'use strict';
@@ -4636,7 +4868,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
     redo.addEventListener('click', () => moveInHistory(redo));
     panel.addEventListener('keydown', event => {
       if (!(event.ctrlKey || event.metaKey) || event.altKey || event.isComposing || event.defaultPrevented ||
-          event.target.closest('input, select, textarea, [contenteditable="true"]')) return;
+          event.target.closest('input, select, textarea, [contenteditable="true"], .exp-action-ledger')) return;
       const key = event.key.toLowerCase();
       if (key !== 'z' && !(key === 'y' && event.ctrlKey && !event.shiftKey)) return;
       event.preventDefault();
@@ -4765,11 +4997,13 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
           const preview = [changes(option.delta), '见识 +' + option.insight].filter(Boolean).join(' · ');
           action(String(index), option.label, preview, state => engine.chooseOption(state, index));
         });
+        stage.append(window.EarthExpeditionLedger.view(run, null, 'exp-practice'));
       } else if (run.phase === 'feedback') {
         const outcome = run.lastOutcome;
         title.textContent = prefix + outcome.label;
         stage.append(element('p', outcome.feedback), element('p', [changes(outcome.delta), '见识 +' + outcome.insight].filter(Boolean).join(' · ')));
         action('advance', '继续练习', '', engine.advance);
+        stage.append(window.EarthExpeditionLedger.view(run, outcome.choice, 'exp-practice'));
       } else if (run.phase === 'relic') {
         title.textContent = prefix + '选一枚书印';
         for (const relic of engine.getRelicChoices(run)) {
@@ -5066,8 +5300,8 @@ function reading(bookId,book) {
  return link;
 }
 function routeView(){const stage=$('exp-stage');stage.append(...title('第 '+(run.turn+1)+' 站 · 往哪里走？','旅费在本次行动结算时扣除。风险越高，机遇和消耗也越大。'));const cards=node('div','exp-cards');E.getRoutes(run).forEach((r,i)=>{const b=button('','exp-card',()=>{if(run?.phase==='route')transition(E.chooseRoute(run,r.id));});b.dataset.route=r.id;b.append(node('span','exp-card-icon',['径','渡','峰'][i]),node('strong','',r.title),node('small','',r.eventTitle+' · '+r.book),node('em','',['低','中','高'][r.risk]+'风险 · '+(r.insightBonus?('见识 +'+r.insightBonus):'稳步前行')),deltas(Object.fromEntries(Object.keys(names).map(k=>[k,-Math.abs(r.cost?.[k]||0)]))));cards.append(b);});stage.append(cards);}
-function eventView(){const e=E.getEvent(run),stage=$('exp-stage');stage.append(...title(e.title,(e.book||'原典主题')+' / '+(e.route?.title||'')),node('p','exp-event-body',e.body));const options=node('div','exp-options');options.setAttribute('role','group');options.setAttribute('aria-labelledby','exp-stage-title');e.options.forEach((o,i)=>{const b=button('','exp-option',()=>{if(run?.phase==='event'){transition(E.chooseOption(run,i));const change=run.lastOutcome;status('选择已记录。'+Object.keys(names).map(k=>names[k]+(change.delta[k]>=0?'增加':'减少')+Math.abs(change.delta[k])).join('，')+'。');}});b.dataset.option=String(i);const copy=node('div','exp-option-copy');const preview=deltas(o.delta);preview.append(node('span','','见识 +'+o.insight));if(Object.keys(names).some(k=>run.resources[k]+o.delta[k]<=0)){preview.append(node('span','negative exp-fatal','⚠ 资源将归零 · 就此归营'));b.classList.add('exp-option-fatal');}copy.append(node('strong','',o.label),preview);b.append(node('span','exp-option-letter','ABC'[i]),copy);options.append(b);});stage.append(options,node('p','exp-subtitle','显示的是包含旅费、书印和资源上限后的实际变化。'),reading(e.bookId,e.book));}
-function feedbackView(){const o=run.lastOutcome,stage=$('exp-stage');stage.append(...title('第 '+run.turn+' 站 · 留下的回声'));const box=node('div','exp-feedback');box.append(node('h4','',o.title),node('p','',o.label),node('p','',o.feedback),deltas(o.delta),node('p','', '见识 +'+o.insight));stage.append(box,button(run.turn===12||Object.values(run.resources).some(v=>v<=0)?'查看这次归途 →':run.turn===4||run.turn===8?'挑选一枚书印 →':'走向下一站 →','primary',()=>{if(run?.phase==='feedback')transition(E.advance(run));}),reading(o.bookId,''));}
+function eventView(){const e=E.getEvent(run),stage=$('exp-stage');stage.append(...title(e.title,(e.book||'原典主题')+' / '+(e.route?.title||'')),node('p','exp-event-body',e.body));const options=node('div','exp-options');options.setAttribute('role','group');options.setAttribute('aria-labelledby','exp-stage-title');e.options.forEach((o,i)=>{const b=button('','exp-option',()=>{if(run?.phase==='event'){transition(E.chooseOption(run,i));const change=run.lastOutcome;status('选择已记录。'+Object.keys(names).map(k=>names[k]+(change.delta[k]>=0?'增加':'减少')+Math.abs(change.delta[k])).join('，')+'。');}});b.dataset.option=String(i);const copy=node('div','exp-option-copy');const preview=deltas(o.delta);preview.append(node('span','','见识 +'+o.insight));if(Object.keys(names).some(k=>run.resources[k]+o.delta[k]<=0)){preview.append(node('span','negative exp-fatal','⚠ 资源将归零 · 就此归营'));b.classList.add('exp-option-fatal');}copy.append(node('strong','',o.label),preview);b.append(node('span','exp-option-letter','ABC'[i]),copy);options.append(b);});stage.append(window.EarthExpeditionLedger.view(run),options,reading(e.bookId,e.book));}
+function feedbackView(){const o=run.lastOutcome,stage=$('exp-stage');stage.append(...title('第 '+run.turn+' 站 · 留下的回声'));const box=node('div','exp-feedback');box.append(node('h4','',o.title),node('p','',o.label),node('p','',o.feedback),deltas(o.delta),node('p','', '见识 +'+o.insight));stage.append(box,window.EarthExpeditionLedger.view(run,o.choice),button(run.turn===12||Object.values(run.resources).some(v=>v<=0)?'查看这次归途 →':run.turn===4||run.turn===8?'挑选一枚书印 →':'走向下一站 →','primary',()=>{if(run?.phase==='feedback')transition(E.advance(run));}),reading(o.bookId,''));}
 function relicView(){const stage=$('exp-stage');stage.append(...title('山河赠礼 · 选一枚书印。','不同书印会改变后续行动的资源收支。看清效果，再组成你的流派。'));const cards=node('div','exp-cards');E.getRelicChoices(run).forEach(r=>{const b=button('','exp-card',()=>{if(run?.phase==='relic'){transition(E.chooseRelic(run,r.id));status('已收下「'+r.name+'」。效果将用于接下来的选择。');}});b.dataset.relic=r.id;b.append(node('span','exp-card-icon',r.icon||r.name.charAt(0)),node('strong','',r.name),node('small','',r.description),node('em','','收下此印 →'));cards.append(b);});stage.append(cards);}
 function endingView() {
  const summary=E.summarize(run), ending=endInfo(summary), box=node('div','exp-ending');
@@ -5169,7 +5403,7 @@ $('exp-board').insertBefore(inputWrap,$('exp-board').querySelector('.exp-board-f
  $('exp-native-share').addEventListener('click',async()=>{if(!shareData)return;try{await navigator.share({title:'地球 Online · 山河远征',text:shareData.text,url:shareData.url});$('exp-share-status').textContent='已交给系统分享。';}catch(e){if(e?.name!=='AbortError')$('exp-share-status').textContent='系统分享未完成，请复制挑战链接。';}});
  document.addEventListener('keydown',e=>{
   if(!run||e.defaultPrevented||e.repeat||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]'))return;
-  const t=e.target instanceof Element?e.target:null;if(t?.closest('input,textarea,select,[contenteditable="true"]'))return;
+  const t=e.target instanceof Element?e.target:null;if(t?.closest('input,textarea,select,[contenteditable="true"],.exp-action-ledger') || $('exp-action-ledger')?.open)return;
   const stage=$('exp-stage'),box=stage.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight)return;
   const key=e.key.toLowerCase(),index={'1':0,'2':1,'3':2,a:0,b:1,c:2}[key];
   if(index!==undefined&&['route','event','relic'].includes(run.phase)&&(run.phase==='event'||/[123]/.test(key))){const b=stage.querySelectorAll('[data-route],[data-option],[data-relic]')[index];if(b){e.preventDefault();b.click();}}
