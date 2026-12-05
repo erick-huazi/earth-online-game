@@ -172,7 +172,7 @@
     return details;
   }
 
-  function buildStation(run, outcome) {
+  function buildStation(run, outcome, replayCode) {
     const station = element('li', 'exp-recap-station');
     station.dataset.turn = String(outcome.turn);
     const heading = element('h4', '', '第 ' + outcome.turn + ' 站 · ' + outcome.title);
@@ -189,7 +189,10 @@
       if (after === 0) item.append(' · 归零');
       changes.append(item);
     }
-    station.append(heading, route, decision, changes, element('p', 'exp-recap-insight', '见识 +' + outcome.insight), alternateChoices(run, outcome));
+    const replayLink = element('a', 'exp-station-replay', '从本站回放');
+    replayLink.href = window.EarthExpeditionReplay.stationFragment(replayCode, outcome.turn);
+    replayLink.setAttribute('aria-label', '从第 ' + outcome.turn + ' 站回放：' + outcome.title);
+    station.append(heading, route, decision, changes, element('p', 'exp-recap-insight', '见识 +' + outcome.insight), replayLink, alternateChoices(run, outcome));
     return station;
   }
 
@@ -198,7 +201,8 @@
     const list = element('ol', 'exp-recap-list');
     list.id = 'exp-recap-list';
     const intro = element('summary', '', '回看这一路的 ' + run.turn + ' 次取舍');
-    for (const outcome of run.history) list.append(buildStation(run, outcome));
+    const replayCode = window.EarthExpeditionReplay.encode(run);
+    for (const outcome of run.history) list.append(buildStation(run, outcome, replayCode));
     details.append(intro, list);
     const trend = window.EarthExpeditionTrend.build(run, 'exp-trend-result', turn => {
       details.open = true;

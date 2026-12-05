@@ -55,6 +55,16 @@
 }
 .exp-recap-resources [data-after="0"] { color: #efb78f; }
 
+.exp-station-replay { display:inline-flex; align-items:center; min-height:44px; padding-inline:2px; color:#f3d596; text-decoration:underline; text-underline-offset:3px; }
+.exp-station-replay:focus-visible, .exp-station-share :focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.exp-station-share { margin-top:12px; border-top:1px solid #acb4a2; padding-top:12px; }
+.exp-station-share input { display:block; width:100%; box-sizing:border-box; margin-top:8px; min-height:44px; font:inherit; font-size:16px; }
+.exp-station-share [hidden] { display:none; }
+.exp-station-share p:empty { margin:0; }
+#exp-station-qr > summary { width:fit-content; padding:10px 2px; min-height:44px; cursor:pointer; }
+#exp-station-qr-image { display:block; width:min(100%, 300px); height:auto; image-rendering:pixelated; }
+#exp-station-qr-image[hidden] { display:none; }
+
 .exp-alternate { margin-top: 10px; }
 .exp-alternate summary { display: list-item; width: fit-content; min-height: 44px; padding: 10px 4px; color: var(--gold, #efcf8d); cursor: pointer; }
 .exp-alternate label { display: block; margin: 4px 0; color: #d8dfcf; font-size: 14px; }

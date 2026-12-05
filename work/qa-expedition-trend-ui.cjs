@@ -38,7 +38,7 @@ async function completeOldJourney(page, url) {
     if (turn===8) await page.locator('[data-relic="practice_lamp"]').click();
   }
   if (process.env.QA_PREVIOUS_GAME) {
-    assert.equal(await page.locator('#exp-trend-result').count(),0);
+    assert.equal(await page.locator('.exp-station-replay').count(),0);
     await page.unroute(url);
   }
   const saved = await snapshot(page);
@@ -124,6 +124,14 @@ async function formal(page,url,mode) {
   assert(await page.locator('.exp-recap').evaluate(el=>el.open));
   await chart.locator('tbody tr[data-turn="12"] button').press('Enter');
   assert.match(await page.locator(':focus').innerText(),/第 12 站.*两份不同的记录/);
+  const replayLink = page.locator('.exp-recap-station[data-turn="12"] a.exp-station-replay');
+  assert.equal(await replayLink.getAttribute('href'), replay + '&station=12');
+  await replayLink.press('Enter');
+  await page.locator('#exp-replay-dialog[open]').waitFor();
+  assert.match(await page.locator('#exp-replay-position').innerText(), /第 12 \/ 12 站.*两份不同的记录/);
+  await page.locator('#exp-replay-close').press('Enter');
+  await page.locator('.exp-station-replay:focus').waitFor();
+  assert(await replayLink.evaluate(el => document.activeElement === el));
   assert.deepEqual(await snapshot(page),saved);
   if (evidence && process.env.QA_PREVIOUS_GAME) {
     const digest = require('node:crypto').createHash('sha256')

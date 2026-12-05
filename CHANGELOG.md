@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2.20.0 · 2026-12-05
+
+- 可以通过链接或二维码把回放定位到一站分享。接收端打开后可查看原行动、资源和行势图，再从本站练习。
+- 正式结算的逐站记录可直接进入相应回放。旧回放照常从第一站开始，站号越界时提示并回到第一站。
+- [直接回看第 10 站](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev&station=10) · [本版 GitHub 评分](https://39.107.91.13/earth-online/github-review-v2.20.html)
+
 ## 2.19.0 · 2026-12-04
 
 - 正式结算与朋友回放增加远征行势图。三项资源均可逐站查看出发值、站末余额与真实变化。

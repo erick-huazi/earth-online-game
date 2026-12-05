@@ -8,6 +8,10 @@ v2 增加可离线玩的短局策略远征，同时保留原有 33 场故事和�
 
 ![山河远征桌面界面](docs/images/expedition-desktop.png)
 
+## 分享这一站
+
+在自己的结算记录里点“从本站回放”，或在朋友回放中选好一站，再复制本站链接，也可以让朋友用手机扫本站二维码。打开后会直接看到同一站的原行动，还可以从那里接手练习。离线游玩时也能在游戏里粘贴链接。[直接回看第 10 站](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev&station=10) · [本版 GitHub 评分](https://39.107.91.13/earth-online/github-review-v2.20.html)
+
 ## 远征行势图
 
 结算或打开朋友回放后，可按体力、补给、声望查看从出发到归营的余额。比如这局的补给最低在第 3 站（25），损失最大在第 10 站（67 → 49）。从行势图跳到第 10 站，即可回看当时的取舍，或在回放里从这里练习另一条路。[打开十二站回放](https://39.107.91.13/earth-online/#replay=R1.KYQwTgLgFgtMAeAHYATAlhNB7AdjATAHQAMAPgDaoDmwYMAjPaQO4jkDWtpAjgK5rAIAGmJC+A4aPGCRY-jNEgAxkqxgUAfQBGwcuTkTZ0yQYWmTiMMsxLgG8iAC2ic0fknjbw8SA.n9t1ev) · [v2.19 项目与 Agent 评分](https://39.107.91.13/earth-online/github-review-v2.19.html)

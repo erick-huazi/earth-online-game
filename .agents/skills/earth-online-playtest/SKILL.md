@@ -11,6 +11,7 @@ description: 验收地球 Online 的远征、每日辨典、摘录挑战和阅�
 
 | 流程 | 入口 | 检查重点 |
 | --- | --- | --- |
+| 回放站点分享 | `node work/qa-replay-station-link.cjs` | 在发送方定位到非首站，从页面实际复制链接。接收方用独立浏览器上下文保留一局未完成远征，打开链接，核对站号、当时行动和资源；从该站练习再返回，比较正式存档字节。另验旧口令、越界站号和离线粘贴。[Playwright CLI 会话隔离](https://github.com/microsoft/playwright/blob/2cfa0bc6777a4b385a39d02c398738c850f03602/packages/playwright-core/src/tools/skills/playwright-cli/references/session-management.md#browser-session-isolation-properties) |
 | 远征行势图 | `npm run test:expedition-trend` | 从一份新版发布前就存在的战报分别进入正式结算与朋友回放。按各站资源的前后值独立计算最低点及最大跌幅，覆盖并列、无下降和开局最低。选中站点后读出原选择，接手练习再返回，核对正式存档。 |
 | 远征行动账本 | `npm run test:expedition-ledger` | 从 v2.17 的固定开局核对来源与净值，至少包含护印部分减免、上限、下限和净零。比较三个选择后才提交，检查回声、刷新与旧回放中的练习撤销，核对原局存档。 |
 | 我的游程 | `npm run test:play-hub` | 从空档和真实旧档打开目录，答今日卷、个人排简与一份朋友卷，关闭后核对两种个人进度。用第二个标签、北京时间零点及禁用存储区分进度来源。通过公网根路径和断网 index.html 打开日期、口令和目录书签，验证可返回上一页。 |

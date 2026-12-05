@@ -62,6 +62,16 @@
 }
 .exp-recap-resources [data-after="0"] { color: #efb78f; }
 
+.exp-station-replay { display:inline-flex; align-items:center; min-height:44px; padding-inline:2px; color:#f3d596; text-decoration:underline; text-underline-offset:3px; }
+.exp-station-replay:focus-visible, .exp-station-share :focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.exp-station-share { margin-top:12px; border-top:1px solid #acb4a2; padding-top:12px; }
+.exp-station-share input { display:block; width:100%; box-sizing:border-box; margin-top:8px; min-height:44px; font:inherit; font-size:16px; }
+.exp-station-share [hidden] { display:none; }
+.exp-station-share p:empty { margin:0; }
+#exp-station-qr > summary { width:fit-content; padding:10px 2px; min-height:44px; cursor:pointer; }
+#exp-station-qr-image { display:block; width:min(100%, 300px); height:auto; image-rendering:pixelated; }
+#exp-station-qr-image[hidden] { display:none; }
+
 .exp-alternate { margin-top: 10px; }
 .exp-alternate summary { display: list-item; width: fit-content; min-height: 44px; padding: 10px 4px; color: var(--gold, #efcf8d); cursor: pointer; }
 .exp-alternate label { display: block; margin: 4px 0; color: #d8dfcf; font-size: 14px; }
@@ -462,7 +472,7 @@
    <div id="exp-play" hidden><div class="exp-board-top"><span id="exp-run-name"></span><div class="exp-toolbar"><button id="exp-export" class="exp-small-button">导出续局</button><button id="exp-new" class="exp-small-button">另开一局</button></div></div><div id="exp-track" class="exp-track" aria-label="远征进度"></div><div id="exp-resources" class="exp-resources" aria-label="当前资源"></div><div id="exp-relic-strip" class="exp-relic-strip" aria-label="已得书印"></div><div id="exp-stage"></div></div>
    <div class="exp-board-foot"><span>资源归零则归营 · 走完十二站结算</span><button id="exp-rules-open" class="exp-small-button">玩法与计分</button></div>
   </div>
-  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.19.html" class="exp-report-link">本版项目与 Agent 评分</a></aside>
+  <aside class="exp-ledger"><p class="overline">行者手记 / LOCAL RECORD</p><h3>每次回来，<br>都带点新的东西。</h3><div class="exp-personal"><div><strong id="exp-best">—</strong><span>本机最佳旅程分</span></div><div><strong id="exp-ending-count">0</strong><span>已遇见的结局</span></div></div><p id="exp-daily-record" class="exp-muted exp-daily-record"></p><div id="exp-milestones" class="exp-milestones"></div><h4>结局图鉴</h4><div id="exp-endings" class="exp-ending-grid" role="list" aria-label="结局图鉴"></div><div class="exp-ledger-line"></div><h4>最近一次远行</h4><p id="exp-last-run" class="exp-muted">还没有足迹。第一步，就从今天开始。</p><div id="exp-recent-log" class="exp-recent-log"></div><label class="outline import-label exp-import-label" for="exp-import">导入远征存档<input id="exp-import" type="file" accept="application/json,.json"></label><p id="exp-import-status" role="status"></p><a href="github-review-v2.20.html" class="exp-report-link">本版项目与 Agent 评分</a></aside>
  </div>
  <p id="exp-status" class="exp-status" role="status" aria-live="polite"></p>
 </section>
@@ -477,6 +487,8 @@
  <ul id="exp-replay-resources" aria-label="本站资源变化"></ul><p id="exp-replay-insight"></p></article>
  <div class="exp-replay-nav"><button id="exp-replay-prev" class="outline">上一站</button><button id="exp-replay-next" class="outline">下一站</button></div>
  <div class="exp-replay-actions"><button id="exp-practice-start" class="primary">从本站练习</button><button id="exp-replay-challenge" class="outline">挑战这个开局</button></div>
+ <div class="exp-station-share"><button id="exp-copy-station" class="outline" type="button">复制本站链接</button><input type="text" id="exp-station-link" readonly aria-label="本站回放链接" hidden><p id="exp-station-share-status" role="status"></p>
+ <details id="exp-station-qr"><summary>扫码打开本站</summary><canvas id="exp-station-qr-image" aria-label="本站回放二维码" hidden></canvas><p id="exp-station-qr-message" role="status"></p></details></div>
  </div>
  <section id="exp-practice" hidden aria-labelledby="exp-practice-title">
  <p id="exp-practice-origin"></p><h3 id="exp-practice-title" tabindex="-1"></h3>
@@ -4820,7 +4832,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
     return details;
   }
 
-  function buildStation(run, outcome) {
+  function buildStation(run, outcome, replayCode) {
     const station = element('li', 'exp-recap-station');
     station.dataset.turn = String(outcome.turn);
     const heading = element('h4', '', '第 ' + outcome.turn + ' 站 · ' + outcome.title);
@@ -4837,7 +4849,10 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
       if (after === 0) item.append(' · 归零');
       changes.append(item);
     }
-    station.append(heading, route, decision, changes, element('p', 'exp-recap-insight', '见识 +' + outcome.insight), alternateChoices(run, outcome));
+    const replayLink = element('a', 'exp-station-replay', '从本站回放');
+    replayLink.href = window.EarthExpeditionReplay.stationFragment(replayCode, outcome.turn);
+    replayLink.setAttribute('aria-label', '从第 ' + outcome.turn + ' 站回放：' + outcome.title);
+    station.append(heading, route, decision, changes, element('p', 'exp-recap-insight', '见识 +' + outcome.insight), replayLink, alternateChoices(run, outcome));
     return station;
   }
 
@@ -4846,7 +4861,8 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
     const list = element('ol', 'exp-recap-list');
     list.id = 'exp-recap-list';
     const intro = element('summary', '', '回看这一路的 ' + run.turn + ' 次取舍');
-    for (const outcome of run.history) list.append(buildStation(run, outcome));
+    const replayCode = window.EarthExpeditionReplay.encode(run);
+    for (const outcome of run.history) list.append(buildStation(run, outcome, replayCode));
     details.append(intro, list);
     const trend = window.EarthExpeditionTrend.build(run, 'exp-trend-result', turn => {
       details.open = true;
@@ -5277,19 +5293,63 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
     } catch { throw invalid(); }
   }
 
-  function mount(onChallenge) {
+  function stationFragment(code, turn) {
+    return '#replay=' + code + '&station=' + turn;
+  }
+
+  function mount(onChallenge, publicRoot) {
     const $ = id => document.getElementById(id);
     const dialog = $('exp-replay-dialog');
     const jump = $('exp-replay-jump');
+    const field = $('exp-station-link');
+    const shareStatus = $('exp-station-share-status');
+    const qr = $('exp-station-qr');
+    const canvas = $('exp-station-qr-image');
     const practice = window.EarthExpeditionPractice.mount();
+    let sourceLink = null;
+    let code = '';
     let viewed = null;
     let trend = null;
     let station = 0;
+    function drawStationQR() {
+      canvas.hidden = true;
+      const message = $('exp-station-qr-message');
+      message.textContent = '';
+      if (!qr.open || !viewed || !dialog.open || practice.active) return;
+      try {
+        window.EarthShareQR.draw(canvas, field.value);
+        canvas.hidden = false;
+        canvas.setAttribute('aria-label', '第 ' + (station + 1) + ' 站的回放二维码');
+      } catch {
+        message.textContent = '二维码生成失败，请复制本站链接。';
+      }
+    }
+    qr.addEventListener('toggle', drawStationQR);
+    $('exp-copy-station').addEventListener('click', async () => {
+      const url = field.value;
+      const turn = station + 1;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (!dialog.open || practice.active || field.value !== url) return;
+        field.hidden = true;
+        shareStatus.textContent = '已复制第 ' + turn + ' 站的回放链接。';
+      } catch {
+        if (!dialog.open || practice.active || field.value !== url) return;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        shareStatus.textContent = '已选中第 ' + turn + ' 站的链接，可以手动复制。';
+      }
+    });
     function showStation(index) {
       if (!viewed) return;
       const previousFocus = document.activeElement;
       station = Math.max(0, Math.min(index, viewed.turn - 1));
       const step = viewed.history[station];
+      field.value = new URL(stationFragment(code, step.turn), publicRoot).href;
+      field.hidden = true;
+      shareStatus.textContent = '';
+      drawStationQR();
       trend?.setCurrentTurn(step.turn);
       $('exp-practice-start').textContent = '从第 ' + step.turn + ' 站练习';
       jump.value = String(station);
@@ -5323,21 +5383,31 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
       showStation(station);
       $('exp-practice-start').focus();
     }
-    function open(code) {
+    function open(fragment) {
       resetPractice();
+      qr.open = false;
+      field.hidden = canvas.hidden = true;
+      field.value = shareStatus.textContent = '';
       trend?.element.remove();
       trend = null;
       try {
+        // Keep the R1 token opaque: form-query parsing would turn its '+' into a space.
+        const separator = fragment.indexOf('&');
+        code = separator < 0 ? fragment : fragment.slice(0, separator);
         viewed = decode(code);
+        const stations = separator < 0 ? [] : new URLSearchParams(fragment.slice(separator + 1)).getAll('station');
+        const requested = stations.length ? Number(stations[0]) : 1;
+        const valid = !stations.length || (stations.length === 1 && /^[1-9]\d*$/.test(stations[0]) && requested <= viewed.turn);
         const summary = engine.summarize(viewed);
         $('exp-replay-summary').textContent = summary.roleName + ' · ' + summary.title + ' · ' + summary.score + ' 分';
+        if (!valid) $('exp-replay-summary').append('。链接中的站号无效，此局共有 ' + viewed.turn + ' 站，已显示第 1 站。');
         jump.replaceChildren(...viewed.history.map((step, i) => new Option('第 ' + step.turn + ' 站 · ' + step.title, String(i))));
         trend = window.EarthExpeditionTrend.build(viewed, 'exp-trend-replay', turn => {
           showStation(turn - 1);
           $('exp-replay-position').focus();
         });
         $('exp-replay-view').prepend(trend.element);
-        showStation(0);
+        showStation(valid ? requested - 1 : 0);
       } catch (error) {
         viewed = null;
         $('exp-replay-summary').textContent = error.message;
@@ -5364,7 +5434,7 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
       returnToStation();
     });
     dialog.addEventListener('keydown', event => {
-      if (!viewed || practice.active || event.target === jump || event.target.closest('.exp-trend') || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!viewed || practice.active || event.target === jump || event.target === field || event.target.closest('.exp-trend') || event.ctrlKey || event.metaKey || event.altKey) return;
       const targets = {ArrowLeft: station - 1, ArrowRight: station + 1, Home: 0, End: viewed.turn - 1};
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();
@@ -5373,21 +5443,32 @@ async function importSave(event){const file=event.target.files[0];if(!file)retur
     $('exp-replay-challenge').addEventListener('click', () => {
       if (!viewed) return;
       const seed = viewed.seed, role = viewed.role;
+      sourceLink = null;
       dialog.close();
       onChallenge(seed, role);
     });
     $('exp-replay-close').addEventListener('click', () => practice.active ? returnToStation() : dialog.close());
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a.exp-station-replay');
+      if (link && event.button === 0 && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        sourceLink = {link, url:location.href};
+      }
+    });
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       resetPractice();
       viewed = null;
+      qr.open = false;
+      field.value = '';
       if (location.hash.startsWith('#replay=')) {
-        try { history.replaceState(history.state, '', '#expedition'); } catch { /* file URLs can restrict history. */ }
+        try { history.replaceState(history.state, '', sourceLink?.url || '#expedition'); } catch { /* file URLs can restrict history. */ }
       }
+      if (sourceLink?.link.isConnected && location.href === sourceLink.url) sourceLink.link.focus({preventScroll:true});
+      sourceLink = null;
     });
     return {open, close() { if (dialog.open) dialog.close(); }};
   }
-  window.EarthExpeditionReplay = Object.freeze({encode, decode, mount});
+  window.EarthExpeditionReplay = Object.freeze({encode, decode, mount, stationFragment});
 })();
 
 (()=>{'use strict';
@@ -5527,7 +5608,11 @@ function encodeChallenge(s){return L.compressToEncodedURIComponent(JSON.stringif
 function decodeChallenge(code){if(typeof code!=='string'||code.length<5||code.length>320||!/^[A-Za-z0-9+$-]+$/.test(code))throw Error('挑战口令格式不正确。');const raw=L.decompressFromEncodedURIComponent(code);if(!raw||raw.length>200)throw Error('挑战口令无法读取。');const p=JSON.parse(raw);if(Object.keys(p).sort().join(',')!=='role,seed,v'||p.v!==2||typeof p.seed!=='string'||!/^[A-Za-z0-9_-]{1,48}$/.test(p.seed)||!E.roles.some(r=>r.id===p.role))throw Error('挑战开局无效或版本不兼容。');return{seed:p.seed,role:p.role};}
 function readChallenge(value){const trimmed=String(value).trim();const code=trimmed.includes('#run=')?trimmed.split('#run=')[1]:trimmed;return decodeChallenge(code);}
 function offerChallenge(data){shared=data;$('exp-shared-banner').hidden=false;$('exp-shared-text').textContent='开局 '+data.seed+' · '+E.roles.find(r=>r.id===data.role).name+'。相同角色与山河，走出你自己的结局。';}
-function challengeURL(code,kind='run'){const hosted=['http:','https:'].includes(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);const base=hosted?new URL(location.pathname,location.origin):new URL('https://39.107.91.13/earth-online/earth-online-game.html');base.hash=kind+'='+code;return base.href;}
+function publicGameURL() {
+ const hosted=['http:','https:'].includes(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+ return hosted?new URL(location.pathname,location.origin):new URL('https://39.107.91.13/earth-online/earth-online-game.html');
+}
+function challengeURL(code,kind='run'){const base=publicGameURL();base.hash=kind+'='+code;return base.href;}
 function wrap(ctx,text,x,y,width,lineHeight){let line='';for(const char of String(text)){if(ctx.measureText(line+char).width>width&&line){ctx.fillText(line,x,y);line=char;y+=lineHeight;}else line+=char;}if(line)ctx.fillText(line,x,y);return y+lineHeight;}
 function card(){const c=$('exp-share-canvas'),ctx=c.getContext('2d'),s=E.summarize(run),e=endInfo(s);ctx.fillStyle='#12291e';ctx.fillRect(0,0,900,1200);ctx.strokeStyle='#82936a';ctx.lineWidth=2;ctx.strokeRect(30,30,840,1140);ctx.strokeStyle='#3c5840';for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(700,250,120+i*45,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#d7bc77';ctx.font='22px sans-serif';ctx.fillText('地球 ONLINE  /  山河远征',70,100);ctx.fillStyle='#a9c8aa';ctx.font='19px sans-serif';ctx.fillText('同一开局，走自己的结局。',70,143);ctx.fillStyle='#f1e7c6';ctx.font='52px "Microsoft YaHei",sans-serif';wrap(ctx,e.title,70,245,750,66);ctx.fillStyle='#e5c783';ctx.font='150px Georgia,serif';ctx.fillText(String(s.score),65,455);ctx.fillStyle='#bcd1b4';ctx.font='24px sans-serif';ctx.fillText('旅程分 · '+run.turn+' / 12 站',75,500);ctx.fillText(E.roles.find(r=>r.id===run.role).name+' / '+run.insight+' 点见识',75,542);let y=625;ctx.font='23px sans-serif';for(const k of Object.keys(names)){ctx.fillStyle='#c6d7b9';ctx.fillText(names[k],75,y);ctx.fillStyle='#3d5940';ctx.fillRect(185,y-18,470,12);ctx.fillStyle='#a1cfa8';ctx.fillRect(185,y-18,4.7*run.resources[k],12);ctx.fillStyle='#eddfaf';ctx.fillText(String(run.resources[k]),700,y);y+=53;}ctx.font='24px "Microsoft YaHei",sans-serif';ctx.fillStyle='#dcc78f';y=wrap(ctx,run.relics.map(id=>E.relics.find(r=>r.id===id)?.name||id).join(' / '),75,825,750,36);ctx.font='17px sans-serif';ctx.fillStyle='#a8bea0';ctx.fillText('同图口令 · 在游戏中粘贴即可接力',75,935);ctx.font='16px monospace';wrap(ctx,shareData.code,75,972,750,25);ctx.font='18px sans-serif';ctx.fillStyle='#d3c398';ctx.fillText('EARTH ONLINE / 原创游戏 · 本机战报',75,1120);}
 function openShare(){if(!run||run.phase!=='ending')return;const code=encodeChallenge(run);const sum=E.summarize(run);shareData={code,seed:run.seed,url:challengeURL(code),text:'我在「山河远征」走出了「'+endInfo(sum).title+'」，'+sum.score+' 分。同一开局，你能走多远？'};$('exp-native-share').hidden=typeof navigator.share!=='function';$('exp-share-link').value=shareData.url;$('exp-replay-link').value=challengeURL(window.EarthExpeditionReplay.encode(run),'replay');$('exp-share-status').textContent='';$('exp-download-card').disabled=false;card();$('exp-share-dialog').showModal();}
@@ -5551,7 +5636,7 @@ async function downloadShareCard() {
  }
 }
 window.EarthExpeditionShare=Object.freeze({encode:encodeChallenge,decode:decodeChallenge});
-const replay=window.EarthExpeditionReplay.mount((seed,role)=>requestAction(()=>setup('shared',seed,role)));
+const replay=window.EarthExpeditionReplay.mount((seed,role)=>requestAction(()=>setup('shared',seed,role)),new URL('./',publicGameURL()));
 const inputWrap=node('details','exp-code-entry'), inputLabel=node('label','','朋友的口令或分享链接'), codeInput=node('input');
 codeInput.id='exp-code-input';
 codeInput.maxLength=1200;

@@ -90,6 +90,7 @@ readme = '''地球 Online · 山河远征 v__GAME_VERSION__ / 游戏与完整典
 33. 从首页进入“我的游程”，查看今天的辨典和个人排简答了几题，也可以打开日历、错题复习或辨典存档。离线时双击 index.html 即可进入。
 34. 远征选好路线后，可展开“行动账本”比较三种行动的旅费、书印和结余。确认后在回声页再看实际账目。回放内的练习也能逐项核账。
 35. 远征结算或打开朋友回放后，展开“远征行势图”。选择体力、补给或声望，查看最低值和最大单站跌幅，点站点可回看实际行动。
+36. 从正式结算记录或朋友回放选中一站，可复制本站链接，或展开本站二维码。朋友打开链接，或在离线游戏粘贴链接，就会进入相同站点。
 
 经典剧情与原典
 1. 点击“进入经典剧情 · 33场故事”，仍可探索十境与归途终章，共33场原创情境、99个选项；每境三题，达到4/6点领悟即可解锁下一境。
@@ -105,7 +106,7 @@ readme = '''地球 Online · 山河远征 v__GAME_VERSION__ / 游戏与完整典
 readme = readme.replace('__GAME_VERSION__', version).replace('__GAME_DATE__', release_date)
 (out / '使用说明.txt').write_text(readme, encoding='utf-8', newline='\n')
 archive = out / 'earth-online-offline-library.zip'
-files = [out / 'index.html', out / 'earth-online-game.html', out / 'earth-online-manual.html', out / '使用说明.txt', out / 'github-optimization-report.html', out / 'github-optimization-report.md', out / 'github-optimization-evidence.json', out / 'deep-optimization-checklist.html', out / 'deep-optimization-checklist.md', out / 'search-normalization-sources.json', out / '第三方许可-检索字表.txt', out / 'github-review-v2.19.html', out / 'github-review-v2.18.html', out / 'github-review-v2.17.html', out / 'github-review-v2.16.html', out / 'github-review-v2.15.html', out / 'github-review-v2.14.html', out / 'github-review-v2.13.html', out / 'github-review-v2.12.html', out / 'github-review-v2.11.html', out / 'github-review-v2.10.html', out / 'github-review-v2.9.html', out / 'github-review-v2.8.html', out / 'github-review-v2.7.html', out / 'github-review-v2.6.html', out / 'github-review-v2.5.html', out / 'github-review-v2.4.html', out / 'github-review-v2.3.html', out / 'game-research-v2.html', out / 'game-research-v2.json', out / 'game-third-party-notices.txt']
+files = [out / 'index.html', out / 'earth-online-game.html', out / 'earth-online-manual.html', out / '使用说明.txt', out / 'github-optimization-report.html', out / 'github-optimization-report.md', out / 'github-optimization-evidence.json', out / 'deep-optimization-checklist.html', out / 'deep-optimization-checklist.md', out / 'search-normalization-sources.json', out / '第三方许可-检索字表.txt', out / 'github-review-v2.20.html', out / 'github-review-v2.19.html', out / 'github-review-v2.18.html', out / 'github-review-v2.17.html', out / 'github-review-v2.16.html', out / 'github-review-v2.15.html', out / 'github-review-v2.14.html', out / 'github-review-v2.13.html', out / 'github-review-v2.12.html', out / 'github-review-v2.11.html', out / 'github-review-v2.10.html', out / 'github-review-v2.9.html', out / 'github-review-v2.8.html', out / 'github-review-v2.7.html', out / 'github-review-v2.6.html', out / 'github-review-v2.5.html', out / 'github-review-v2.4.html', out / 'github-review-v2.3.html', out / 'game-research-v2.html', out / 'game-research-v2.json', out / 'game-third-party-notices.txt']
 files += [p for p in (out / 'books').rglob('*') if p.is_file() and not p.name.endswith('.part')]
 files += list((out / 'html').glob('*.html'))
 files.sort(key=lambda p: p.relative_to(out).as_posix())

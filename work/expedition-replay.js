@@ -45,19 +45,63 @@
     } catch { throw invalid(); }
   }
 
-  function mount(onChallenge) {
+  function stationFragment(code, turn) {
+    return '#replay=' + code + '&station=' + turn;
+  }
+
+  function mount(onChallenge, publicRoot) {
     const $ = id => document.getElementById(id);
     const dialog = $('exp-replay-dialog');
     const jump = $('exp-replay-jump');
+    const field = $('exp-station-link');
+    const shareStatus = $('exp-station-share-status');
+    const qr = $('exp-station-qr');
+    const canvas = $('exp-station-qr-image');
     const practice = window.EarthExpeditionPractice.mount();
+    let sourceLink = null;
+    let code = '';
     let viewed = null;
     let trend = null;
     let station = 0;
+    function drawStationQR() {
+      canvas.hidden = true;
+      const message = $('exp-station-qr-message');
+      message.textContent = '';
+      if (!qr.open || !viewed || !dialog.open || practice.active) return;
+      try {
+        window.EarthShareQR.draw(canvas, field.value);
+        canvas.hidden = false;
+        canvas.setAttribute('aria-label', '第 ' + (station + 1) + ' 站的回放二维码');
+      } catch {
+        message.textContent = '二维码生成失败，请复制本站链接。';
+      }
+    }
+    qr.addEventListener('toggle', drawStationQR);
+    $('exp-copy-station').addEventListener('click', async () => {
+      const url = field.value;
+      const turn = station + 1;
+      try {
+        await navigator.clipboard.writeText(url);
+        if (!dialog.open || practice.active || field.value !== url) return;
+        field.hidden = true;
+        shareStatus.textContent = '已复制第 ' + turn + ' 站的回放链接。';
+      } catch {
+        if (!dialog.open || practice.active || field.value !== url) return;
+        field.hidden = false;
+        field.focus();
+        field.select();
+        shareStatus.textContent = '已选中第 ' + turn + ' 站的链接，可以手动复制。';
+      }
+    });
     function showStation(index) {
       if (!viewed) return;
       const previousFocus = document.activeElement;
       station = Math.max(0, Math.min(index, viewed.turn - 1));
       const step = viewed.history[station];
+      field.value = new URL(stationFragment(code, step.turn), publicRoot).href;
+      field.hidden = true;
+      shareStatus.textContent = '';
+      drawStationQR();
       trend?.setCurrentTurn(step.turn);
       $('exp-practice-start').textContent = '从第 ' + step.turn + ' 站练习';
       jump.value = String(station);
@@ -91,21 +135,31 @@
       showStation(station);
       $('exp-practice-start').focus();
     }
-    function open(code) {
+    function open(fragment) {
       resetPractice();
+      qr.open = false;
+      field.hidden = canvas.hidden = true;
+      field.value = shareStatus.textContent = '';
       trend?.element.remove();
       trend = null;
       try {
+        // Keep the R1 token opaque: form-query parsing would turn its '+' into a space.
+        const separator = fragment.indexOf('&');
+        code = separator < 0 ? fragment : fragment.slice(0, separator);
         viewed = decode(code);
+        const stations = separator < 0 ? [] : new URLSearchParams(fragment.slice(separator + 1)).getAll('station');
+        const requested = stations.length ? Number(stations[0]) : 1;
+        const valid = !stations.length || (stations.length === 1 && /^[1-9]\d*$/.test(stations[0]) && requested <= viewed.turn);
         const summary = engine.summarize(viewed);
         $('exp-replay-summary').textContent = summary.roleName + ' · ' + summary.title + ' · ' + summary.score + ' 分';
+        if (!valid) $('exp-replay-summary').append('。链接中的站号无效，此局共有 ' + viewed.turn + ' 站，已显示第 1 站。');
         jump.replaceChildren(...viewed.history.map((step, i) => new Option('第 ' + step.turn + ' 站 · ' + step.title, String(i))));
         trend = window.EarthExpeditionTrend.build(viewed, 'exp-trend-replay', turn => {
           showStation(turn - 1);
           $('exp-replay-position').focus();
         });
         $('exp-replay-view').prepend(trend.element);
-        showStation(0);
+        showStation(valid ? requested - 1 : 0);
       } catch (error) {
         viewed = null;
         $('exp-replay-summary').textContent = error.message;
@@ -132,7 +186,7 @@
       returnToStation();
     });
     dialog.addEventListener('keydown', event => {
-      if (!viewed || practice.active || event.target === jump || event.target.closest('.exp-trend') || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!viewed || practice.active || event.target === jump || event.target === field || event.target.closest('.exp-trend') || event.ctrlKey || event.metaKey || event.altKey) return;
       const targets = {ArrowLeft: station - 1, ArrowRight: station + 1, Home: 0, End: viewed.turn - 1};
       if (!Object.hasOwn(targets, event.key)) return;
       event.preventDefault();
@@ -141,19 +195,30 @@
     $('exp-replay-challenge').addEventListener('click', () => {
       if (!viewed) return;
       const seed = viewed.seed, role = viewed.role;
+      sourceLink = null;
       dialog.close();
       onChallenge(seed, role);
     });
     $('exp-replay-close').addEventListener('click', () => practice.active ? returnToStation() : dialog.close());
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a.exp-station-replay');
+      if (link && event.button === 0 && !event.defaultPrevented && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        sourceLink = {link, url:location.href};
+      }
+    });
     dialog.addEventListener('close', () => {
       if (dialog.open) return;
       resetPractice();
       viewed = null;
+      qr.open = false;
+      field.value = '';
       if (location.hash.startsWith('#replay=')) {
-        try { history.replaceState(history.state, '', '#expedition'); } catch { /* file URLs can restrict history. */ }
+        try { history.replaceState(history.state, '', sourceLink?.url || '#expedition'); } catch { /* file URLs can restrict history. */ }
       }
+      if (sourceLink?.link.isConnected && location.href === sourceLink.url) sourceLink.link.focus({preventScroll:true});
+      sourceLink = null;
     });
     return {open, close() { if (dialog.open) dialog.close(); }};
   }
-  window.EarthExpeditionReplay = Object.freeze({encode, decode, mount});
+  window.EarthExpeditionReplay = Object.freeze({encode, decode, mount, stationFragment});
 })();
