@@ -191,7 +191,7 @@
     }
     const replayLink = element('a', 'exp-station-replay', '从本站回放');
     replayLink.href = window.EarthExpeditionReplay.stationFragment(replayCode, outcome.turn);
-    replayLink.setAttribute('aria-label', '从第 ' + outcome.turn + ' 站回放：' + outcome.title);
+    replayLink.setAttribute('aria-label', '从本站回放，第 ' + outcome.turn + ' 站，' + outcome.title);
     station.append(heading, route, decision, changes, element('p', 'exp-recap-insight', '见识 +' + outcome.insight), replayLink, alternateChoices(run, outcome));
     return station;
   }
